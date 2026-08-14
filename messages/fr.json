@@ -1,0 +1,120 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À Propos",
+    "events": "Événements",
+    "contact": "Contact",
+    "getInTouch": "Me Contacter"
+  },
+  "home": {
+    "meta": {
+      "title": "Nfor Nde Nyambi | Ingénieur Logiciel Senior & Entrepreneur Tech",
+      "description": "Portfolio officiel de Nfor Nde Nyambi — Ingénieur Logiciel Senior avec plus de 6 ans d'expérience, PDG & Fondateur de NdeTek, et diplômé MTech de l'Université de Buea."
+    },
+    "hero": {
+      "greeting": "Bonjour, je suis",
+      "name": "Nfor Nde Nyambi",
+      "title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
+      "subtitle": "PDG & Fondateur de NdeTek",
+      "bio": "Je construis des logiciels scalables et des solutions propulsées par l'IA. Fondateur de NdeTek Papers, servant plus de 2 400 étudiants universitaires au Cameroun. Master MTech en Génie Logiciel — Université de Buea.",
+      "cta_events": "Voir Mes Travaux",
+      "cta_contact": "Me Contacter",
+      "badge_experience": "6+ Ans d'Expérience",
+      "badge_mtech": "MTech en Génie Logiciel",
+      "badge_ceo": "PDG & Fondateur, NdeTek"
+    },
+    "featured": {
+      "title": "Événements & Publications à la Une",
+      "view_all": "Voir Tous les Événements"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "À Propos de Nfor Nde Nyambi | Ingénieur Logiciel Senior",
+      "description": "Découvrez le parcours, la carrière en génie logiciel, la recherche MTech à l'Université de Buea, et l'entrepreneuriat tech de Nfor Nde Nyambi avec NdeTek."
+    },
+    "heading": "À Propos de Moi",
+    "subheading": "Ingénieur Logiciel Senior basé à Buea, Cameroun",
+    "bio_1": "Je suis Nfor Nde Nyambi, Ingénieur Logiciel Senior et Entrepreneur Tech originaire du Cameroun, avec plus de 6 ans d'expérience dans la conception et la livraison de systèmes logiciels à fort impact.",
+    "bio_2": "Je suis le Fondateur et PDG de NdeTek — une entreprise technologique que j'ai créée pour développer des solutions numériques pour les étudiants et entreprises africains. Notre produit phare, NdeTek Papers, est une plateforme numérique donnant aux étudiants universitaires un accès instantané aux épreuves d'examens, utilisée par plus de 2 400 étudiants dans quatre universités au Cameroun.",
+    "bio_3": "En juillet 2026, j'ai soutenu mon Master of Technology (MTech) en Génie Logiciel au College of Technology de l'Université de Buea — avec la plus haute distinction possible. Mes recherches ont porté sur l'intégration CRM propulsée par l'IA, les interactions par chatbot et les moteurs de recommandation personnalisés (le système EduPulse).",
+    "metrics": {
+      "years": "Ans d'Expérience",
+      "users": "Utilisateurs Plateforme",
+      "events": "Événements & Reconnaissances",
+      "distinction": "Plus Haute Distinction"
+    },
+    "highlights_title": "Domaines Clés",
+    "highlights": [
+      "Ingénierie Full-Stack : Next.js, TypeScript, Python, MySQL, Prisma ORM",
+      "IA & Machine Learning : Chatbots CRM, moteurs de recommandation, NLP",
+      "Leadership Technique : Encadrement de développeurs, animation de formations",
+      "Entrepreneuriat : Fondation et développement de NdeTek Papers à 2 400+ utilisateurs"
+    ],
+    "cta_events": "Voir les Événements de Carrière",
+    "cta_contact": "Me Contacter"
+  },
+  "events": {
+    "meta": {
+      "title": "Événements & Publications | Nfor Nde Nyambi",
+      "description": "Explorez les étapes clés de la carrière, la soutenance de thèse, les sessions de formation, les interviews TV et les événements de jury de Nfor Nde Nyambi."
+    },
+    "heading": "Événements & Publications",
+    "subheading": "Étapes clés, soutenance de recherche, sessions de formation, apparitions médiatiques et jurys.",
+    "filter_all": "Tous",
+    "filter_research": "Recherche",
+    "filter_mentorship": "Mentorat",
+    "filter_interviews": "Interviews",
+    "filter_jury": "Jury",
+    "read_more": "Lire l'Article Complet"
+  },
+  "event_detail": {
+    "back": "Retour aux Événements",
+    "overview": "Aperçu",
+    "tools_used": "Outils & Technologies",
+    "links": "Liens & Références",
+    "references": "Personnes Clés & Contacts",
+    "media_title": "Photos & Médias",
+    "pdf_view": "Voir le Document PDF",
+    "pdf_download": "Télécharger le PDF",
+    "pptx_download": "Télécharger la Présentation",
+    "video_title": "Vidéo",
+    "linkedin_embed": "Regarder sur LinkedIn",
+    "social_label": "Réseaux Sociaux",
+    "contact_label": "Contact"
+  },
+  "contact": {
+    "meta": {
+      "title": "Contacter Nfor Nde Nyambi | WhatsApp, Email & Réseaux",
+      "description": "Contactez Nfor Nde Nyambi via WhatsApp, Email, TikTok, LinkedIn ou GitHub. Disponible pour du conseil, de la collaboration et des demandes médias."
+    },
+    "heading": "Me Contacter",
+    "subheading": "Contactez-moi directement via l'un des canaux ci-dessous. Pas de formulaire — juste une communication directe.",
+    "phone_label": "Téléphone / WhatsApp",
+    "email_label": "Email",
+    "location_label": "Localisation",
+    "location_value": "Buea, Région du Sud-Ouest, Cameroun",
+    "tiktok_label": "TikTok",
+    "linkedin_label": "LinkedIn",
+    "github_label": "GitHub",
+    "whatsapp_cta": "Discuter sur WhatsApp",
+    "email_cta": "Envoyer un Email"
+  },
+  "footer": {
+    "tagline": "Ingénieur Logiciel Senior & PDG de NdeTek",
+    "rights": "Tous droits réservés.",
+    "built_by": "Construit par Nfor Nde Nyambi"
+  },
+  "common": {
+    "lang_en": "EN",
+    "lang_fr": "FR",
+    "date": "Date",
+    "category": "Catégorie",
+    "view_live": "Voir en direct",
+    "view_github": "GitHub",
+    "view_linkedin": "LinkedIn",
+    "view_tiktok": "TikTok",
+    "open_new_tab": "Ouvrir dans un nouvel onglet",
+    "download": "Télécharger"
+  }
+}
