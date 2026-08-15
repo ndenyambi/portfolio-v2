@@ -15,7 +15,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
     { number: '6+', label: t('metrics.years') },
     { number: '2,400+', label: t('metrics.users') },
     { number: '7+', label: t('metrics.events') },
-    { number: '★★★★★', label: t('metrics.distinction') },
+    { number: 'Highest', label: t('metrics.distinction') },
   ];
 
   const highlights = t.raw('highlights') as string[];

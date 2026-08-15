@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { Menu, X, Globe } from 'lucide-react';
 
 interface NavbarProps {
   lang: string;
@@ -17,13 +18,12 @@ export default function Navbar({ lang }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const otherLang = lang === 'en' ? 'fr' : 'en';
-
-  // Build alternate locale path: swap /en → /fr in current pathname
   const alternatePath = pathname.replace(`/${lang}`, `/${otherLang}`);
 
   const navItems = [
     { href: `/${lang}`, label: t('home') },
     { href: `/${lang}/about`, label: t('about') },
+    { href: `/${lang}/experience`, label: t('experience') },
     { href: `/${lang}/events`, label: t('events') },
     { href: `/${lang}/contact`, label: t('contact') },
   ];
@@ -37,18 +37,31 @@ export default function Navbar({ lang }: NavbarProps) {
     <>
       <nav className="nav">
         <div className="container nav-inner">
-          {/* Logo */}
-          <Link href={`/${lang}`} className="nav-logo">
-            <Image
-              src="/images/logo.png"
-              alt="NdeTek logo"
-              width={32}
-              height={32}
-              style={{ objectFit: 'contain' }}
-            />
-            <span>
-              <span className="nav-logo-text">Nfor Nde Nyambi</span>
-              <span className="nav-logo-sub">Senior Software Engineer</span>
+          {/* Logo matching PHP Navbar style (Badge N + NDE NYAMBI) */}
+          <Link href={`/${lang}`} className="nav-logo" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{
+              width: 38,
+              height: 38,
+              borderRadius: 10,
+              background: 'linear-gradient(135deg, #2563eb, #6366f1)',
+              color: '#ffffff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontWeight: 800,
+              fontSize: '1.2rem',
+              boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
+              flexShrink: 0
+            }}>
+              N
+            </span>
+            <span style={{ display: 'flex', flexDirection: 'column' }}>
+              <span className="nav-logo-text" style={{ whiteSpace: 'nowrap', fontWeight: 800, letterSpacing: '-0.02em', fontSize: '1.1rem' }}>
+                NDE NYAMBI
+              </span>
+              <span className="nav-logo-sub" style={{ whiteSpace: 'nowrap', fontSize: '0.72rem', color: '#64748b' }}>
+                Senior Software Engineer
+              </span>
             </span>
           </Link>
 
@@ -66,9 +79,10 @@ export default function Navbar({ lang }: NavbarProps) {
             ))}
           </ul>
 
-          {/* Right side: lang switch + CTA */}
-          <div className="nav-right">
-            <div className="lang-switch" aria-label="Language switcher">
+          {/* Right side: lang switch */}
+          <div className="nav-right" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div className="lang-switch" aria-label="Language switcher" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <Globe size={14} style={{ color: '#6b7280', marginLeft: '4px' }} />
               <Link
                 href={lang === 'en' ? pathname : alternatePath}
                 className={lang === 'en' ? 'active' : ''}
@@ -85,24 +99,15 @@ export default function Navbar({ lang }: NavbarProps) {
               </Link>
             </div>
 
-            <Link href={`/${lang}/contact`} className="btn btn-primary" style={{ display: 'none' }}>
-              {t('getInTouch')}
-            </Link>
+            {/* Mobile toggle */}
+            <button
+              className="nav-mobile-toggle"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle navigation"
+            >
+              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
-
-          {/* Mobile toggle */}
-          <button
-            className="nav-mobile-toggle"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
-            style={{ display: 'flex' }}
-          >
-            {mobileOpen ? (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            ) : (
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            )}
-          </button>
         </div>
       </nav>
 
@@ -117,25 +122,23 @@ export default function Navbar({ lang }: NavbarProps) {
             {label}
           </Link>
         ))}
-        <div style={{ display: 'flex', gap: 12, padding: '14px 24px', borderBottom: '1px solid #f3f4f6' }}>
+        <div style={{ display: 'flex', gap: 16, padding: '14px 24px', borderBottom: '1px solid #f3f4f6', alignItems: 'center' }}>
+          <Globe size={16} style={{ color: '#6b7280' }} />
           <Link
             href={lang === 'en' ? pathname : alternatePath}
             style={{ fontWeight: 600, fontSize: '0.85rem', color: lang === 'en' ? '#2563eb' : '#6b7280' }}
             onClick={() => setMobileOpen(false)}
           >
-            EN
+            {tCommon('lang_english_label')}
           </Link>
           <Link
             href={lang === 'fr' ? pathname : alternatePath}
             style={{ fontWeight: 600, fontSize: '0.85rem', color: lang === 'fr' ? '#2563eb' : '#6b7280' }}
             onClick={() => setMobileOpen(false)}
           >
-            FR
+            {tCommon('lang_french_label')}
           </Link>
         </div>
-        <Link href={`/${lang}/contact`} style={{ padding: '14px 24px', color: '#2563eb', fontWeight: 600 }} onClick={() => setMobileOpen(false)}>
-          {t('getInTouch')}
-        </Link>
       </div>
     </>
   );

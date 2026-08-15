@@ -2,6 +2,7 @@
   "nav": {
     "home": "Accueil",
     "about": "À Propos",
+    "experience": "Expérience",
     "events": "Événements",
     "contact": "Contact",
     "getInTouch": "Me Contacter"
@@ -54,6 +55,68 @@
     "cta_events": "Voir les Événements de Carrière",
     "cta_contact": "Me Contacter"
   },
+  "experience": {
+    "meta": {
+      "title": "Expérience Professionnelle & Éducation | Nfor Nde Nyambi",
+      "description": "Découvrez le parcours professionnel et académique de Nfor Nde Nyambi — Ingénieur Logiciel Senior, Fondateur de NdeTek et diplômé MTech de l'Université de Buea."
+    },
+    "heading": "Expérience Professionnelle & Éducation",
+    "subheading": "Parcours académique, postes d'ingénierie et leadership technique de Nfor Nde Nyambi.",
+    "work_title": "Expérience Professionnelle",
+    "edu_title": "Éducation & Diplômes",
+    "jobs": [
+      {
+        "role": "Lead Full Stack Engineer",
+        "company": "NdeTek",
+        "location": "Buea, Cameroun",
+        "period": "Fév 2024 – Présent",
+        "description": "Direction d'une équipe de 10 personnes pour la construction de NdeTek Papers, une plateforme servant aujourd'hui plus de 2 500 étudiants universitaires dans 4 universités au Cameroun. Développement d'une bibliothèque de plus de 3 000 anciens sujets et corrigés. Intégration d'un modèle d'IA pour générer automatiquement les solutions, réduisant les délais de production de 30%. Gestion du cycle de vie complet du produit — architecture, frontend, backend, déploiement et encadrement des stagiaires.",
+        "skills": ["Next.js", "TypeScript", "Prisma ORM", "MySQL", "Python ML", "Leadership d'équipe"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Yaakyi",
+        "location": "Royaume-Uni (À distance)",
+        "period": "Juin 2023 – Mai 2025",
+        "description": "Livraison de la version 2 de Kelanie Designs (page temporaire et plateforme e-commerce), améliorant les performances et l'efficacité du site de 60%. Développement de fonctionnalités frontend en Next.js, TypeScript et Tailwind CSS dans un flux Agile. Intégration de Strapi comme CMS headless, offrant aux équipes non techniques une autonomie totale de gestion.",
+        "skills": ["Next.js", "TypeScript", "Tailwind CSS", "Strapi CMS", "GitLab CI/CD"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Zinger Systems",
+        "location": "Buea, Cameroun",
+        "period": "Mar 2022 – Avr 2024",
+        "description": "Maintenance du site de production de River Pools (USA) et de l'application Lead Rotator sur la stack MERN, au service d'un réseau de 17 franchises et 5 000+ clients. Direction d'une équipe de 6 personnes pour créer Academia V2, un SaaS de gestion scolaire adopté par 20+ établissements secondaires au Cameroun (10 000+ étudiants).",
+        "skills": ["Stack MERN", "React", "Node.js", "Express", "MongoDB", "Architecture SaaS"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Wandaprep",
+        "location": "Buea, Cameroun",
+        "period": "Oct 2020 – Déc 2022",
+        "description": "Conception et développement d'une plateforme de préparation aux interviews techniques DevOps/Cloud, utilisée par plus de 1 000 utilisateurs dans 20 pays. Amélioration des performances de 25% grâce à des optimisations ciblées frontend et backend.",
+        "skills": ["Next.js", "NestJS", "PostgreSQL", "TypeScript", "Mentorat DevOps"]
+      }
+    ],
+    "degrees": [
+      {
+        "degree": "Master of Technology (MTech), Génie Logiciel",
+        "institution": "Université de Buea",
+        "location": "Buea, Cameroun",
+        "period": "10/2024 – 06/2026",
+        "grade": "Mention Très Bien avec la Plus Haute Distinction",
+        "description": "Recherche avancée et étude pratique des paradigmes de génie logiciel, des architectures distribuées, de l'intégration CRM et des systèmes de recommandation propulsés par l'IA (EduPulse)."
+      },
+      {
+        "degree": "Bachelor of Technology (BTech), Génie Logiciel",
+        "institution": "Université de Buea",
+        "location": "Buea, Cameroun",
+        "period": "10/2020 – 06/2023",
+        "grade": "Diplômé avec Mention",
+        "description": "Bases solides en informatique, systèmes de bases de données, modèles de conception logicielle et méthodologies de programmation."
+      }
+    ]
+  },
   "events": {
     "meta": {
       "title": "Événements & Publications | Nfor Nde Nyambi",
@@ -66,7 +129,12 @@
     "filter_mentorship": "Mentorat",
     "filter_interviews": "Interviews",
     "filter_jury": "Jury",
-    "read_more": "Lire l'Article Complet"
+    "read_more": "Lire l'article complet",
+    "page": "Page",
+    "of": "sur",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "no_events": "Aucun événement trouvé pour cette catégorie."
   },
   "event_detail": {
     "back": "Retour aux Événements",
@@ -74,14 +142,21 @@
     "tools_used": "Outils & Technologies",
     "links": "Liens & Références",
     "references": "Personnes Clés & Contacts",
-    "media_title": "Photos & Médias",
+    "media_title": "Galerie Médias",
+    "documents_title": "Documents & Diffusions",
     "pdf_view": "Voir le Document PDF",
     "pdf_download": "Télécharger le PDF",
     "pptx_download": "Télécharger la Présentation",
     "video_title": "Vidéo",
     "linkedin_embed": "Regarder sur LinkedIn",
     "social_label": "Réseaux Sociaux",
-    "contact_label": "Contact"
+    "contact_label": "Contact",
+    "category_label": "Catégorie"
+  },
+  "gallery": {
+    "play_video": "Lire la Vidéo",
+    "prev": "Préc",
+    "next": "Suiv"
   },
   "contact": {
     "meta": {
@@ -103,11 +178,14 @@
   "footer": {
     "tagline": "Ingénieur Logiciel Senior & PDG de NdeTek",
     "rights": "Tous droits réservés.",
-    "built_by": "Construit par Nfor Nde Nyambi"
+    "built_by": "Construit par Nfor Nde Nyambi",
+    "powered_by": "Propulsé par"
   },
   "common": {
     "lang_en": "EN",
     "lang_fr": "FR",
+    "lang_english_label": "English (EN)",
+    "lang_french_label": "Français (FR)",
     "date": "Date",
     "category": "Catégorie",
     "view_live": "Voir en direct",

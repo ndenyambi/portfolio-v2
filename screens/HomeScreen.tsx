@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { portfolioEvents } from '@/lib/eventsData';
+import { ArrowRight, Award, Briefcase, GraduationCap } from 'lucide-react';
 
 interface HomeScreenProps {
   lang: string;
@@ -16,17 +17,10 @@ const categoryColors: Record<string, string> = {
   jury: 'badge-jury',
 };
 
-const categoryIcons: Record<string, string> = {
-  research: '🎓',
-  mentorship: '👨‍🏫',
-  interviews: '🎙️',
-  jury: '⚖️',
-};
-
 export default function HomeScreen({ lang }: HomeScreenProps) {
   const t = useTranslations('home');
 
-  // Show only 3 featured events (most recent/impactful)
+  // Show 3 featured events
   const featured = portfolioEvents.slice(0, 3);
 
   return (
@@ -37,7 +31,6 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           {/* Left: Text content */}
           <div>
             <div className="hero-eyebrow">
-              <span>👋</span>
               {t('hero.greeting')}
             </div>
 
@@ -47,14 +40,20 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             <p className="hero-bio">{t('hero.bio')}</p>
 
             <div className="hero-badges">
-              <span className="hero-badge">🏆 {t('hero.badge_mtech')}</span>
-              <span className="hero-badge">⏱️ {t('hero.badge_experience')}</span>
-              <span className="hero-badge">🚀 {t('hero.badge_ceo')}</span>
+              <span className="hero-badge">
+                <GraduationCap size={15} className="text-blue-600" /> {t('hero.badge_mtech')}
+              </span>
+              <span className="hero-badge">
+                <Briefcase size={15} className="text-blue-600" /> {t('hero.badge_experience')}
+              </span>
+              <span className="hero-badge">
+                <Award size={15} className="text-blue-600" /> {t('hero.badge_ceo')}
+              </span>
             </div>
 
             <div className="hero-actions">
               <Link href={`/${lang}/events`} className="btn btn-primary">
-                {t('hero.cta_events')} →
+                {t('hero.cta_events')} <ArrowRight size={16} />
               </Link>
               <Link href={`/${lang}/contact`} className="btn btn-secondary">
                 {t('hero.cta_contact')}
@@ -84,7 +83,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <h2 className="section-heading">{t('featured.title')}</h2>
             </div>
             <Link href={`/${lang}/events`} className="btn btn-ghost" style={{ fontWeight: 600 }}>
-              {t('featured.view_all')} →
+              {t('featured.view_all')} <ArrowRight size={16} />
             </Link>
           </div>
 
@@ -101,7 +100,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 <div className="event-card-cover">
                   {event.featuredImage ? (
                     <Image
-                      src={event.featuredImage}
+                      src={event.featuredImage.startsWith('/media') ? `/api/video?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage}
                       alt={event.title[lang as 'en' | 'fr']}
                       fill
                       sizes="(max-width: 768px) 100vw, 350px"
@@ -109,8 +108,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     />
                   ) : (
                     <div className="event-card-cover-placeholder">
-                      <span style={{ fontSize: '2rem' }}>{categoryIcons[event.category]}</span>
-                      <span>{event.category}</span>
+                      <span style={{ textTransform: 'capitalize' }}>{event.category}</span>
                     </div>
                   )}
                 </div>
@@ -125,7 +123,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   <h3 className="event-card-title">{event.title[lang as 'en' | 'fr']}</h3>
                   <p className="event-card-summary">{event.summary[lang as 'en' | 'fr']}</p>
                   <span className="event-card-cta">
-                    Read more →
+                    Read more <ArrowRight size={14} />
                   </span>
                 </div>
               </Link>

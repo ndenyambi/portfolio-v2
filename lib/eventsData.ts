@@ -149,6 +149,33 @@ Le projet a abouti à EduPulse, un système numérique avancé utilisant Next.js
       },
       {
         type: 'image',
+        url: '/media/mtech_defence/media/Nde_greeting_jury.jpeg',
+        caption: {
+          en: 'Nfor Nde Nyambi greeting the academic jury panel',
+          fr: 'Nfor Nde Nyambi saluant le panel du jury académique',
+        },
+        alt: 'Nfor Nde Nyambi greeting jury',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/media/Nde_greeting_jury_2.jpeg',
+        caption: {
+          en: 'Exchange with jury during defense Q&A session',
+          fr: 'Échange avec le jury pendant la session de questions-réponses',
+        },
+        alt: 'Nfor Nde Nyambi answering jury questions',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/media/nde_with_thesis.jpeg',
+        caption: {
+          en: 'Nfor Nde Nyambi holding bound copy of MTech thesis',
+          fr: 'Nfor Nde Nyambi tenant l\'exemplaire relié de sa thèse de MTech',
+        },
+        alt: 'Nfor Nde Nyambi with printed thesis book',
+      },
+      {
+        type: 'image',
         url: '/media/mtech_defence/screenshots/home_with_chatbot.png',
         caption: {
           en: 'EduPulse Platform - Interactive AI Chatbot Interface',
@@ -164,6 +191,51 @@ Le projet a abouti à EduPulse, un système numérique avancé utilisant Next.js
           fr: 'Aperçu du tableau de bord CRM EduPulse',
         },
         alt: 'EduPulse CRM dashboard screenshot',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/screenshots/student_directory.png',
+        caption: {
+          en: 'EduPulse Student Directory Management Module',
+          fr: 'Module de gestion de l\'annuaire étudiant EduPulse',
+        },
+        alt: 'EduPulse student directory screenshot',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/screenshots/finance_and_clearance.png',
+        caption: {
+          en: 'EduPulse Financial Clearance Verification Module',
+          fr: 'Module de vérification des quitus financiers EduPulse',
+        },
+        alt: 'EduPulse finance clearance screenshot',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/screenshots/campaign.png',
+        caption: {
+          en: 'EduPulse Marketing Campaign & Notification Module',
+          fr: 'Module de campagne marketing et notifications EduPulse',
+        },
+        alt: 'EduPulse campaign module screenshot',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/screenshots/support.png',
+        caption: {
+          en: 'EduPulse Automated Support & Ticket System',
+          fr: 'Système de support automatisé et tickets EduPulse',
+        },
+        alt: 'EduPulse support ticket screenshot',
+      },
+      {
+        type: 'image',
+        url: '/media/mtech_defence/screenshots/resources.png',
+        caption: {
+          en: 'EduPulse Resource Distribution & Academic File Repository',
+          fr: 'Dépôt de fichiers académiques et ressources EduPulse',
+        },
+        alt: 'EduPulse resources page screenshot',
       },
     ],
   },
@@ -236,12 +308,102 @@ Concepts clés enseignés:
       },
       {
         type: 'image',
+        url: '/media/odc_php/media/1785976922706.jpeg',
+        caption: {
+          en: 'Nfor Nde Nyambi conducting code review with trainees',
+          fr: 'Nfor Nde Nyambi effectuant la revue de code avec les stagiaires',
+        },
+        alt: 'Nfor Nde Nyambi code review at ODC',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/media/1785976922827.jpeg',
+        caption: {
+          en: 'ODC trainees collaborating on PHP database schema design',
+          fr: 'Stagiaires ODC collaborant sur le schéma de base de données PHP',
+        },
+        alt: 'ODC trainees database schema workshop',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/media/1785976923131.jpeg',
+        caption: {
+          en: 'Hands-on debugging session during ODC training',
+          fr: 'Session de débogage pratique pendant la formation ODC',
+        },
+        alt: 'Debugging session during PHP training',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/media/1785976923998.jpeg',
+        caption: {
+          en: 'Demonstrating session security & authentication flow',
+          fr: 'Démonstration de la sécurité de session et d\'authentification',
+        },
+        alt: 'Demonstrating PHP authentication',
+      },
+      {
+        type: 'image',
         url: '/media/odc_php/media/1785976925593.jpeg',
         caption: {
           en: 'Trainees engaged during hands-on coding workshop',
           fr: 'Stagiaires attentifs pendant l\'atelier pratique de programmation',
         },
         alt: 'ODC internship trainees building PHP app',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/media/1785976925903.jpeg',
+        caption: {
+          en: 'Live deployment walk-through on cloud hosting',
+          fr: 'Présentation du déploiement en direct sur hébergement cloud',
+        },
+        alt: 'Live PHP deployment workshop',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/screenshots/home.jpeg',
+        caption: {
+          en: 'Deployed PHP Web App - Live Homepage',
+          fr: 'Application Web PHP déployée - Page d\'accueil en direct',
+        },
+        alt: 'Deployed PHP web app homepage',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/screenshots/login.jpeg',
+        caption: {
+          en: 'Deployed PHP Web App - User Login Interface',
+          fr: 'Application Web PHP déployée - Interface de connexion',
+        },
+        alt: 'Deployed PHP app login page',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/screenshots/signup.jpeg',
+        caption: {
+          en: 'Deployed PHP Web App - User Registration Page',
+          fr: 'Application Web PHP déployée - Page d\'inscription',
+        },
+        alt: 'Deployed PHP app signup page',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/screenshots/dashboard.jpeg',
+        caption: {
+          en: 'Deployed PHP Web App - Admin Dashboard',
+          fr: 'Application Web PHP déployée - Tableau de bord administration',
+        },
+        alt: 'Deployed PHP app dashboard',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_php/screenshots/products.jpeg',
+        caption: {
+          en: 'Deployed PHP Web App - Product Catalog Management',
+          fr: 'Application Web PHP déployée - Gestion du catalogue de produits',
+        },
+        alt: 'Deployed PHP app product list screenshot',
       },
     ],
   },
@@ -294,12 +456,48 @@ Lors de la présentation finale, le jury présidé par le Prof. Ekonde Sone Mich
       },
       {
         type: 'image',
+        url: '/media/odc_final_internship_day/media/1786640034645.jpeg',
+        caption: {
+          en: 'Coordinators & jury members assessing intern team presentations',
+          fr: 'Coordinateurs et membres du jury évaluant les présentations des stagiaires',
+        },
+        alt: 'Jury panel reviewing intern projects',
+      },
+      {
+        type: 'image',
         url: '/media/odc_final_internship_day/media/1786640034802.jpeg',
         caption: {
           en: 'Group photo of interns and coordinators on final day',
           fr: 'Photo de groupe des stagiaires et encadrants le jour final',
         },
         alt: 'ODC internship cohort final day photo',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_final_internship_day/media/1786640034859.jpeg',
+        caption: {
+          en: 'Interns receiving official certificates of completion',
+          fr: 'Stagiaires recevant les attestations officielles de fin de stage',
+        },
+        alt: 'Interns certificate presentation',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_final_internship_day/media/1786640034936.jpeg',
+        caption: {
+          en: 'Presentation of 80,000 XAF special cash award to outstanding interns',
+          fr: 'Remise du prix spécial de 80 000 XAF aux stagiaires méritants',
+        },
+        alt: 'Cash prize award presentation to interns',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_final_internship_day/media/1786640035699.jpeg',
+        caption: {
+          en: 'Nfor Nde Nyambi with co-coordinator and academic supervisor',
+          fr: 'Nfor Nde Nyambi avec son co-coordinateur et le superviseur académique',
+        },
+        alt: 'Nfor Nde Nyambi with academic supervisors',
       },
     ],
   },
@@ -332,17 +530,18 @@ During the interview, Nfor discussed:
 
 Au cours de l'interview, Nfor a abordé:
 - La genèse de NdeTek Papers: résoudre les difficultés d'accès aux sujets d'examens pour les étudiants camerounais.
-- Croissance: plus de 1 000 étudiants actifs sur 4 universités majeurs (UB, UBa, HUIB, Landmark).
+- Croissance: plus de 1 000 étudiants actifs sur 4 universités majeurs (UB, UBa, HIBMAT, Landmark).
 - Intégration de l'IA: comment NdeTek utilise l'IA pour générer des solutions vérifiées aux épreuves.
 - Vision future: expansion vers la FinTech, la HealthTech et l'EdTech en Afrique.
 - Une démonstration en direct de la version 1 de NdeTek Papers.`,
     },
     tools: ['Next.js', 'AI Platform', 'Product Demo', 'CRTV Broadcast'],
-    featuredImage: '/images/nde_in_office.jpeg',
+    featuredImage: '/media/tech_fusion_crtv_interview/Interview_with_Fame_CRTV.mp4',
     references: [
       {
         name: 'Ms. Fame Bunyui Ayiseh',
         role: 'CEO of TechFusion | TechTalkWithFame, Journalist at CRTV Cameroon',
+        contact: '+237 6 70 00 00 00',
         socials: [
           { label: 'LinkedIn', url: 'https://cm.linkedin.com/in/fame-bunyui-0457345b' },
           { label: 'Instagram', url: 'https://www.instagram.com/fameb.ayiseh/' },
@@ -541,12 +740,48 @@ Nfor a évalué les prototypes selon la faisabilité technique, la viabilité et
       },
       {
         type: 'image',
+        url: '/media/odc_hackathon/media/1782152389163.jpeg',
+        caption: {
+          en: 'Opening ceremony of Let\'s Code for the Planet Hackathon',
+          fr: 'Cérémonie d\'ouverture du hackathon Let\'s Code for the Planet',
+        },
+        alt: 'Hackathon opening ceremony ODC Buea',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_hackathon/media/1782152390072.jpeg',
+        caption: {
+          en: 'Participants working in teams during 3-day hackathon',
+          fr: 'Participants travaillant en équipe pendant le hackathon de 3 jours',
+        },
+        alt: 'Hackathon team hacking session',
+      },
+      {
+        type: 'image',
         url: '/media/odc_hackathon/media/1782152391312.jpeg',
         caption: {
           en: 'Nfor Nde Nyambi evaluating hackathon team project presentations',
           fr: 'Nfor Nde Nyambi évaluant les présentations des équipes du hackathon',
         },
         alt: 'Nfor Nde Nyambi judging hackathon participants',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_hackathon/media/1782152392084.jpeg',
+        caption: {
+          en: 'Jury deliberation session at Orange Digital Center',
+          fr: 'Session de délibération du jury au Centre Digital Orange',
+        },
+        alt: 'Jury deliberation session',
+      },
+      {
+        type: 'image',
+        url: '/media/odc_hackathon/media/1782152394984.jpeg',
+        caption: {
+          en: 'Final awards ceremony for winning green tech teams',
+          fr: 'Cérémonie de remise des prix aux équipes gagnantes en green tech',
+        },
+        alt: 'Hackathon winners awards ceremony',
       },
     ],
   },
@@ -559,4 +794,3 @@ export function getEventById(id: string): PortfolioEvent | undefined {
 export function getAllEventIds(): string[] {
   return portfolioEvents.map((evt) => evt.id);
 }
-

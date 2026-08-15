@@ -4,9 +4,9 @@ import { useState, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import { Download, ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 
-// Use CDN worker — most reliable for Next.js App Router
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
 
 interface PdfViewerProps {
   url: string;
@@ -21,12 +21,16 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
   const [error, setError] = useState(false);
   const [containerWidth, setContainerWidth] = useState(600);
 
+  // Route URL through media streaming API
+  const streamUrl = url.startsWith('/media') ? `/api/video?path=${encodeURIComponent(url)}` : url;
+
   const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
     setLoading(false);
   }, []);
 
-  const onDocumentLoadError = useCallback(() => {
+  const onDocumentLoadError = useCallback((err: any) => {
+    console.error('PDF load error:', err);
     setError(true);
     setLoading(false);
   }, []);
@@ -48,7 +52,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
           >
-            ← Prev
+            <ChevronLeft size={16} /> Prev
           </button>
           <span className="pdf-page-info">
             {loading ? '…' : `${currentPage} / ${numPages}`}
@@ -59,44 +63,49 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
             onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
             aria-label="Next page"
           >
-            Next →
+            Next <ChevronRight size={16} />
           </button>
         </div>
 
         <a
-          href={url}
+          href={streamUrl}
           download
           className="btn btn-secondary"
           style={{ fontSize: '0.78rem', padding: '5px 12px' }}
           aria-label={downloadLabel}
         >
-          ↓ {downloadLabel}
+          <Download size={14} /> {downloadLabel}
         </a>
       </div>
 
-      {/* PDF Canvas */}
+      {/* PDF Canvas or Fallback iframe */}
       <div className="pdf-canvas-area" ref={containerRef}>
         {error ? (
-          <div style={{ textAlign: 'center', color: '#6b7280', padding: '32px' }}>
-            <p style={{ marginBottom: 12 }}>Unable to load PDF in browser.</p>
-            <a href={url} download className="btn btn-primary">Download to View</a>
+          <div style={{ width: '100%', height: '600px' }}>
+            <iframe
+              src={`${streamUrl}#toolbar=1`}
+              width="100%"
+              height="100%"
+              style={{ border: 'none', borderRadius: '4px' }}
+              title={title ?? 'PDF Document'}
+            />
           </div>
         ) : (
           <Document
-            file={url}
+            file={streamUrl}
             onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={onDocumentLoadError}
             loading={
-              <div style={{ padding: '40px', color: '#6b7280', textAlign: 'center' }}>
-                Loading PDF…
+              <div style={{ padding: '40px', color: '#6b7280', textAlign: 'center', display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
+                <FileText size={20} className="animate-pulse" /> Loading PDF Document…
               </div>
             }
           >
             <Page
               pageNumber={currentPage}
               width={Math.min(containerWidth, 800)}
-              renderAnnotationLayer
-              renderTextLayer
+              renderAnnotationLayer={false}
+              renderTextLayer={false}
             />
           </Document>
         )}

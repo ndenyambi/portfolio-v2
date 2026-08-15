@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { portfolioEvents, PortfolioEvent } from '@/lib/eventsData';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface EventsScreenProps {
   lang: string;
@@ -19,17 +20,12 @@ const categoryColors: Record<string, string> = {
   jury: 'badge-jury',
 };
 
-const categoryIcons: Record<string, string> = {
-  research: '🎓',
-  mentorship: '👨‍🏫',
-  interviews: '🎙️',
-  jury: '⚖️',
-};
+const ITEMS_PER_PAGE = 6;
 
 export default function EventsScreen({ lang }: EventsScreenProps) {
   const t = useTranslations('events');
-  const tDetail = useTranslations('event_detail');
   const [activeFilter, setActiveFilter] = useState<Category>('all');
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   const locale = lang as 'en' | 'fr';
 
@@ -45,6 +41,17 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
     activeFilter === 'all'
       ? portfolioEvents
       : portfolioEvents.filter((e) => e.category === activeFilter);
+
+  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
+  const paginatedEvents = filtered.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handleFilterChange = (cat: Category) => {
+    setActiveFilter(cat);
+    setCurrentPage(1);
+  };
 
   return (
     <>
@@ -64,65 +71,99 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
               <button
                 key={key}
                 className={`filter-tab ${activeFilter === key ? 'active' : ''}`}
-                onClick={() => setActiveFilter(key)}
+                onClick={() => handleFilterChange(key)}
                 role="tab"
                 aria-selected={activeFilter === key}
               >
-                {key !== 'all' && categoryIcons[key]} {label}
+                {label}
               </button>
             ))}
           </div>
 
-          {/* ── Events Grid ── */}
+          {/* ── Events Grid (Max 6 per page) ── */}
           <div className="events-grid">
-            {filtered.map((event) => (
-              <Link
-                key={event.id}
-                href={`/${lang}/events/${event.id}`}
-                className="card event-card"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
-                aria-label={event.title[locale]}
-              >
-                {/* Cover */}
-                <div className="event-card-cover">
-                  {event.featuredImage ? (
-                    <Image
-                      src={event.featuredImage}
-                      alt={event.title[locale]}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 350px"
-                      style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                    />
-                  ) : (
-                    <div className="event-card-cover-placeholder">
-                      <span style={{ fontSize: '2.5rem' }}>{categoryIcons[event.category]}</span>
-                      <span style={{ textTransform: 'capitalize' }}>{event.category}</span>
-                    </div>
-                  )}
-                </div>
+            {paginatedEvents.map((event) => {
+              const coverSrc = event.featuredImage
+                ? (event.featuredImage.startsWith('/media') ? `/api/video?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage)
+                : undefined;
 
-                {/* Body */}
-                <div className="event-card-body">
-                  <div className="event-card-meta">
-                    <span className={`badge ${categoryColors[event.category]}`}>
-                      {categoryIcons[event.category]} {event.category}
-                    </span>
-                    <span className="event-card-date">{event.date}</span>
+              return (
+                <Link
+                  key={event.id}
+                  href={`/${lang}/events/${event.id}`}
+                  className="card event-card"
+                  style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
+                  aria-label={event.title[locale]}
+                >
+                  {/* Cover */}
+                  <div className="event-card-cover">
+                    {coverSrc ? (
+                      <Image
+                        src={coverSrc}
+                        alt={event.title[locale]}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 350px"
+                        style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                      />
+                    ) : (
+                      <div className="event-card-cover-placeholder">
+                        <span style={{ textTransform: 'capitalize' }}>{event.category}</span>
+                      </div>
+                    )}
                   </div>
 
-                  <h2 className="event-card-title">{event.title[locale]}</h2>
-                  <p className="event-card-summary">{event.summary[locale]}</p>
+                  {/* Body */}
+                  <div className="event-card-body">
+                    <div className="event-card-meta">
+                      <span className={`badge ${categoryColors[event.category]}`}>
+                        {event.category}
+                      </span>
+                      <span className="event-card-date">{event.date}</span>
+                    </div>
 
-                  <span className="event-card-cta">{tDetail('back')} · Read full article →</span>
-                </div>
-              </Link>
-            ))}
+                    <h2 className="event-card-title">{event.title[locale]}</h2>
+                    <p className="event-card-summary">{event.summary[locale]}</p>
+
+                    <span className="event-card-cta">{t('read_more')} <ArrowRight size={14} /></span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
 
           {filtered.length === 0 && (
             <p style={{ color: '#6b7280', textAlign: 'center', padding: '40px 0' }}>
-              No events found for this category.
+              {t('no_events')}
             </p>
+          )}
+
+          {/* ── Pagination Controls (Max 6 items/page) ── */}
+          {totalPages > 1 && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginTop: '48px' }}>
+              <button
+                disabled={currentPage <= 1}
+                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                className="btn btn-secondary"
+                style={{ opacity: currentPage <= 1 ? 0.5 : 1, cursor: currentPage <= 1 ? 'not-allowed' : 'pointer' }}
+                aria-label="Previous Page"
+              >
+                <ChevronLeft size={16} /> {t('prev')}
+              </button>
+
+              <span style={{ fontSize: '0.9rem', color: '#4b5563', fontWeight: 600 }}>
+                {t('page')} {currentPage} {t('of')} {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage >= totalPages}
+                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                className="btn btn-secondary"
+                style={{ opacity: currentPage >= totalPages ? 0.5 : 1, cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer' }}
+                aria-label="Next Page"
+              >
+                {t('next')} <ChevronRight size={16} />
+              </button>
+            </div>
           )}
         </div>
       </section>

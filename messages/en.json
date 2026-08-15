@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "about": "About",
+    "experience": "Experience",
     "events": "Events",
     "contact": "Contact",
     "getInTouch": "Get in Touch"
@@ -54,6 +55,68 @@
     "cta_events": "View Career Events",
     "cta_contact": "Contact Me"
   },
+  "experience": {
+    "meta": {
+      "title": "Work Experience & Educational Background | Nfor Nde Nyambi",
+      "description": "Explore Nfor Nde Nyambi's work experience at NdeTek, Yaakyi UK, Zinger Systems, and Wandaprep alongside his MTech and BTech degrees from University of Buea."
+    },
+    "heading": "Work Experience & Educational Background",
+    "subheading": "Detailed engineering positions, technical leadership, and academic degrees earned by Nfor Nde Nyambi.",
+    "work_title": "Professional Work Experience",
+    "edu_title": "Education & Qualifications",
+    "jobs": [
+      {
+        "role": "Lead Full Stack Engineer",
+        "company": "NdeTek",
+        "location": "Buea, Cameroon",
+        "period": "Feb 2024 – Present",
+        "description": "Lead a 10-person team building NdeTek Papers, a platform now serving 2,500+ university students across 4 universities in Cameroon. Grew the platform's content library to 3,000+ past university examination papers, each paired with proposed solutions. Integrated an AI model to auto-generate paper solutions, cutting content-production turnaround and increasing team efficiency by 30%. Own the full product lifecycle — architecture, frontend, backend, deployment, and technical leadership across all NdeTek projects.",
+        "skills": ["Next.js", "TypeScript", "Prisma ORM", "MySQL", "Python ML", "Team Leadership"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Yaakyi",
+        "location": "United Kingdom (Remote)",
+        "period": "Jun 2023 – May 2025",
+        "description": "Delivered the Kelanie Designs V2 platform, achieving a 60% improvement in site performance and rendering efficiency. Built production frontend features in Next.js, TypeScript, and Tailwind CSS in an Agile workflow with PM and design teams. Integrated Strapi as a headless CMS, giving non-technical stakeholders self-serve control over content.",
+        "skills": ["Next.js", "TypeScript", "Tailwind CSS", "Strapi CMS", "GitLab CI/CD"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Zinger Systems",
+        "location": "Buea, Cameroon",
+        "period": "Mar 2022 – Apr 2024",
+        "description": "Maintained River Pools' (USA) production website and Lead Rotator app on the MERN stack, supporting a network of 17 franchise locations serving 5,000+ clients. Led a 6-person team to build Academia V2, a school management SaaS adopted by 20+ secondary schools in Cameroon serving 10,000+ students.",
+        "skills": ["MERN Stack", "React", "Node.js", "Express", "MongoDB", "SaaS Architecture"]
+      },
+      {
+        "role": "Full Stack Engineer",
+        "company": "Wandaprep",
+        "location": "Buea, Cameroon",
+        "period": "Oct 2020 – Dec 2022",
+        "description": "Built and scaled a platform preparing DevOps and Cloud Experts for technical interviews, now used by 1,000+ users across 20 countries. Improved platform performance and load time by 25% through targeted frontend and backend optimizations.",
+        "skills": ["Next.js", "NestJS", "PostgreSQL", "TypeScript", "DevOps Mentorship"]
+      }
+    ],
+    "degrees": [
+      {
+        "degree": "Master of Technology (MTech), Computer Software Engineering",
+        "institution": "University of Buea",
+        "location": "Buea, Cameroon",
+        "period": "10/2024 – 06/2026",
+        "grade": "Defended with Highest Distinction",
+        "description": "Advanced research and practical study in software engineering paradigms, distributed architectures, CRM AI chatbots, and personalized recommendation engines (EduPulse system)."
+      },
+      {
+        "degree": "Bachelor of Technology (BTech), Computer Software Engineering",
+        "institution": "University of Buea",
+        "location": "Buea, Cameroon",
+        "period": "10/2020 – 06/2023",
+        "grade": "Graduated with Honors",
+        "description": "Solid foundation in computer science principles, database systems, software design patterns, and programming methodology."
+      }
+    ]
+  },
   "events": {
     "meta": {
       "title": "Career Events & Publications | Nfor Nde Nyambi",
@@ -66,7 +129,12 @@
     "filter_mentorship": "Mentorship",
     "filter_interviews": "Interviews",
     "filter_jury": "Jury",
-    "read_more": "Read Full Article"
+    "read_more": "Read full article",
+    "page": "Page",
+    "of": "of",
+    "prev": "Previous",
+    "next": "Next",
+    "no_events": "No events found for this category."
   },
   "event_detail": {
     "back": "Back to Events",
@@ -74,14 +142,21 @@
     "tools_used": "Tools & Technologies",
     "links": "Links & References",
     "references": "Key People & Contacts",
-    "media_title": "Photos & Media",
+    "media_title": "Media Gallery",
+    "documents_title": "Documents & Broadcasts",
     "pdf_view": "View PDF Document",
     "pdf_download": "Download PDF",
     "pptx_download": "Download Presentation",
     "video_title": "Video",
     "linkedin_embed": "Watch on LinkedIn",
     "social_label": "Socials",
-    "contact_label": "Contact"
+    "contact_label": "Contact",
+    "category_label": "Category"
+  },
+  "gallery": {
+    "play_video": "Play Video",
+    "prev": "Prev",
+    "next": "Next"
   },
   "contact": {
     "meta": {
@@ -103,11 +178,14 @@
   "footer": {
     "tagline": "Senior Software Engineer & CEO of NdeTek",
     "rights": "All rights reserved.",
-    "built_by": "Built by Nfor Nde Nyambi"
+    "built_by": "Built by Nfor Nde Nyambi",
+    "powered_by": "Powered by"
   },
   "common": {
     "lang_en": "EN",
     "lang_fr": "FR",
+    "lang_english_label": "English (EN)",
+    "lang_french_label": "Français (FR)",
     "date": "Date",
     "category": "Category",
     "view_live": "View Live",
