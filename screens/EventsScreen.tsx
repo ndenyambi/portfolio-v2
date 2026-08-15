@@ -56,10 +56,10 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
   return (
     <>
       {/* ── Page Header ── */}
-      <div style={{ padding: '56px 0 40px', borderBottom: '1px solid #e5e7eb' }}>
+      <div className="border-b border-gray-200 py-10 sm:py-14">
         <div className="container">
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 8 }}>{t('heading')}</h1>
-          <p style={{ color: '#6b7280', fontSize: '1rem' }}>{t('subheading')}</p>
+          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
+          <p className="text-base text-gray-500">{t('subheading')}</p>
         </div>
       </div>
 
@@ -91,8 +91,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
                 <Link
                   key={event.id}
                   href={`/${lang}/events/${event.id}`}
-                  className="card event-card"
-                  style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
+                  className="card event-card flex flex-col no-underline"
                   aria-label={event.title[locale]}
                 >
                   {/* Cover */}
@@ -103,11 +102,11 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
                         alt={event.title[locale]}
                         fill
                         sizes="(max-width: 768px) 100vw, 350px"
-                        style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                        className="object-cover object-top"
                       />
                     ) : (
                       <div className="event-card-cover-placeholder">
-                        <span style={{ textTransform: 'capitalize' }}>{event.category}</span>
+                        <span className="capitalize">{event.category}</span>
                       </div>
                     )}
                   </div>
@@ -132,33 +131,31 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
           </div>
 
           {filtered.length === 0 && (
-            <p style={{ color: '#6b7280', textAlign: 'center', padding: '40px 0' }}>
+            <p className="py-10 text-center text-gray-500">
               {t('no_events')}
             </p>
           )}
 
           {/* ── Pagination Controls (Max 6 items/page) ── */}
           {totalPages > 1 && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginTop: '48px' }}>
+            <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
               <button
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="btn btn-secondary"
-                style={{ opacity: currentPage <= 1 ? 0.5 : 1, cursor: currentPage <= 1 ? 'not-allowed' : 'pointer' }}
+                className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Previous Page"
               >
                 <ChevronLeft size={16} /> {t('prev')}
               </button>
 
-              <span style={{ fontSize: '0.9rem', color: '#4b5563', fontWeight: 600 }}>
+              <span className="text-sm font-semibold text-gray-600">
                 {t('page')} {currentPage} {t('of')} {totalPages}
               </span>
 
               <button
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="btn btn-secondary"
-                style={{ opacity: currentPage >= totalPages ? 0.5 : 1, cursor: currentPage >= totalPages ? 'not-allowed' : 'pointer' }}
+                className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
                 aria-label="Next Page"
               >
                 {t('next')} <ChevronRight size={16} />

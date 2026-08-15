@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 
 interface GalleryItem {
   type: 'image' | 'video' | 'linkedin-embed';
@@ -42,21 +43,21 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
 
   return (
     <>
-      {/* Grid: 2 columns layout */}
-      <div style={{ display: 'grid', gridTemplateColumns: items.length > 1 ? '1fr 1fr' : '1fr', gap: '12px' }}>
-        
+      {/* Grid: stacks to a single column on mobile, 2 columns from sm up */}
+      <div className={`grid gap-3 ${items.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
+
         {/* Left Column: First Primary Item */}
-        <div 
+        <div
           onClick={() => openLightbox(0)}
-          style={{ height: '320px', borderRadius: '10px', overflow: 'hidden', cursor: 'pointer', position: 'relative', border: '1px solid #e5e7eb', background: '#0f172a' }}
+          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-gray-200 bg-slate-900 sm:h-72 md:h-80"
         >
           {firstItem.type === 'video' ? (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#020617', color: '#fff' }}>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#2563eb', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <div className="flex h-full w-full items-center justify-center bg-slate-950 text-white">
+              <div className="text-center">
+                <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600">
+                  <Play size={22} className="translate-x-0.5 fill-current" />
                 </div>
-                <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{t('play_video')}</div>
+                <div className="text-sm font-semibold">{t('play_video')}</div>
               </div>
             </div>
           ) : (
@@ -65,14 +66,14 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
               alt={firstItem.alt}
               fill
               sizes="(max-width: 768px) 100vw, 500px"
-              style={{ objectFit: 'cover' }}
+              className="object-cover"
             />
           )}
         </div>
 
         {/* Right Column: 2x2 grid of remainders */}
         {remainingItems.length > 0 && (
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridTemplateRows: '1fr 1fr', gap: '12px', height: '320px' }}>
+          <div className="grid h-56 grid-cols-2 grid-rows-2 gap-3 sm:h-72 md:h-80">
             {displayRemainders.map((item, idx) => {
               const itemIndex = idx + 1;
               const isLastCard = idx === 3 && hiddenCount > 0;
@@ -81,17 +82,17 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
                 <div
                   key={item.url + idx}
                   onClick={() => openLightbox(itemIndex)}
-                  style={{ borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', position: 'relative', border: '1px solid #e5e7eb', background: '#0f172a', height: '100%' }}
+                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-slate-900"
                 >
                   <Image
                     src={getItemUrl(item.url)}
                     alt={item.alt}
                     fill
                     sizes="250px"
-                    style={{ objectFit: 'cover' }}
+                    className="object-cover"
                   />
                   {isLastCard && (
-                    <div style={{ position: 'absolute', inset: 0, background: 'rgba(15, 23, 42, 0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '1.25rem', fontWeight: 700 }}>
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-900/75 text-lg font-bold text-white sm:text-xl">
                       +{hiddenCount + 1}
                     </div>
                   )}
@@ -111,26 +112,39 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
           aria-modal="true"
         >
           <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button className="lightbox-close" onClick={closeLightbox} aria-label="Close lightbox">✕</button>
+            <button className="lightbox-close" onClick={closeLightbox} aria-label="Close lightbox">
+              <X size={22} />
+            </button>
 
             {items[lightboxIndex].type === 'video' ? (
-              <video controls autoPlay src={getItemUrl(items[lightboxIndex].url)} style={{ maxWidth: '90vw', maxHeight: '80vh', borderRadius: 8 }} />
+              <video
+                controls
+                autoPlay
+                muted
+                playsInline
+                preload="metadata"
+                src={getItemUrl(items[lightboxIndex].url)}
+                className="block max-h-[80vh] w-[min(90vw,960px)] rounded-lg bg-slate-950 aspect-video"
+              />
             ) : (
               <Image
                 src={getItemUrl(items[lightboxIndex].url)}
                 alt={items[lightboxIndex].alt}
                 width={1200}
                 height={900}
-                className="lightbox-img"
-                style={{ objectFit: 'contain', maxWidth: '88vw', maxHeight: '80vh', borderRadius: 8 }}
+                className="lightbox-img max-h-[80vh] max-w-[88vw] rounded-lg object-contain"
               />
             )}
 
             {items.length > 1 && (
-              <div className="lightbox-nav" style={{ marginTop: 12 }}>
-                <button className="lightbox-btn" onClick={prev}>← {t('prev')}</button>
+              <div className="lightbox-nav mt-3">
+                <button className="lightbox-btn" onClick={prev}>
+                  <ChevronLeft size={16} /> {t('prev')}
+                </button>
                 <span className="lightbox-counter">{lightboxIndex + 1} / {items.length}</span>
-                <button className="lightbox-btn" onClick={next}>{t('next')} →</button>
+                <button className="lightbox-btn" onClick={next}>
+                  {t('next')} <ChevronRight size={16} />
+                </button>
               </div>
             )}
           </div>

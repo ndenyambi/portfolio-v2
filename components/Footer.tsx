@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 interface FooterProps {
@@ -35,78 +34,83 @@ const WhatsAppIcon = () => (
 export default function Footer({ lang }: FooterProps) {
   const t = useTranslations('footer');
   const tNav = useTranslations('nav');
-  const tExp = useTranslations('experience');
   const year = new Date().getFullYear();
 
+  const navLinks = [
+    { href: `/${lang}`, label: tNav('home') },
+    { href: `/${lang}/about`, label: tNav('about') },
+    { href: `/${lang}/experience`, label: tNav('experience') },
+    { href: `/${lang}/events`, label: tNav('events') },
+    { href: `/${lang}/contact`, label: tNav('contact') },
+  ];
+
+  const socials = [
+    { href: 'https://www.linkedin.com/in/nfor-nde/', label: 'LinkedIn', Icon: LinkedinIcon },
+    { href: 'https://github.com/nfor-nde', label: 'GitHub', Icon: GithubIcon },
+    { href: 'https://www.tiktok.com/@nfornde', label: 'TikTok', Icon: TikTokIcon },
+    { href: 'https://wa.me/237675874066', label: 'WhatsApp', Icon: WhatsAppIcon },
+  ];
+
   return (
-    <footer style={{ backgroundColor: '#0f172a', color: '#94a3b8', borderTop: '1px solid #1e293b', padding: '36px 0 24px' }}>
+    <footer className="border-t border-slate-800 bg-slate-900 py-10 text-slate-400 sm:py-12">
       <div className="container">
-        {/* Desktop Single Row Layout */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
-          
-          {/* Logo & Brand matching PHP Footer */}
-          <Link href={`/${lang}`} style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none' }}>
-            <span style={{
-              width: 36,
-              height: 36,
-              borderRadius: 10,
-              background: 'linear-gradient(135deg, #2563eb, #6366f1)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 800,
-              fontSize: '1.1rem',
-              boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
-              flexShrink: 0
-            }}>
-              N
-            </span>
-            <span style={{ fontWeight: 800, color: '#ffffff', fontSize: '1.05rem', letterSpacing: '-0.02em' }}>
-              NDE NYAMBI
-            </span>
-          </Link>
+        {/* Top row: stacks on mobile, spreads out from md up */}
+        <div className="flex flex-col items-start gap-8 md:flex-row md:flex-wrap md:items-start md:justify-between">
+
+          {/* Logo & Tagline */}
+          <div className="max-w-[280px]">
+            <Link href={`/${lang}`} className="mb-2.5 flex items-center gap-3 no-underline">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-blue-600 text-lg font-extrabold text-white">
+                N
+              </span>
+              <span className="text-[1.05rem] font-extrabold tracking-tight text-white">
+                NDE NYAMBI
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              {t('tagline')}
+            </p>
+          </div>
 
           {/* Nav Links */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            <Link href={`/${lang}`} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 500 }}>
-              {tNav('home')}
-            </Link>
-            <Link href={`/${lang}/about`} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 500 }}>
-              {tNav('about')}
-            </Link>
-            <Link href={`/${lang}/experience`} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 500 }}>
-              {tNav('experience')}
-            </Link>
-            <Link href={`/${lang}/events`} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 500 }}>
-              {tNav('events')}
-            </Link>
-            <Link href={`/${lang}/contact`} style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: '0.88rem', fontWeight: 500 }}>
-              {tNav('contact')}
-            </Link>
+          <nav className="flex flex-wrap items-start gap-x-6 gap-y-2">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-slate-300 no-underline transition-colors hover:text-white"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
 
-          {/* Social Media Icons in a single row */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <a href="https://www.linkedin.com/in/nfor-nde/" target="_blank" rel="noopener noreferrer" style={{ width: 36, height: 36, borderRadius: '8px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} aria-label="LinkedIn">
-              <LinkedinIcon />
-            </a>
-            <a href="https://github.com/nfor-nde" target="_blank" rel="noopener noreferrer" style={{ width: 36, height: 36, borderRadius: '8px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} aria-label="GitHub">
-              <GithubIcon />
-            </a>
-            <a href="https://www.tiktok.com/@nfornde" target="_blank" rel="noopener noreferrer" style={{ width: 36, height: 36, borderRadius: '8px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} aria-label="TikTok">
-              <TikTokIcon />
-            </a>
-            <a href="https://wa.me/237675874066" target="_blank" rel="noopener noreferrer" style={{ width: 36, height: 36, borderRadius: '8px', background: 'rgba(255,255,255,0.08)', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }} aria-label="WhatsApp">
-              <WhatsAppIcon />
-            </a>
+          {/* Social Media Icons */}
+          <div className="flex items-center gap-3">
+            {socials.map(({ href, label, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.08] text-white transition-colors hover:bg-white/[0.16]"
+                aria-label={label}
+              >
+                <Icon />
+              </a>
+            ))}
           </div>
 
         </div>
 
-        <div style={{ borderTop: '1px solid #1e293b', marginTop: '24px', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', fontSize: '0.8rem', color: '#64748b' }}>
+        <div className="mt-6 flex flex-col items-start gap-3 border-t border-slate-800 pt-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} Nfor Nde Nyambi. {t('rights')}</span>
-          <span>{t('powered_by')} <a href="https://ndetek.com" target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', textDecoration: 'none', fontWeight: 600 }}>NdeTek</a></span>
+          <span>
+            {t('powered_by')}{' '}
+            <a href="https://ndetek.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-500 no-underline hover:text-blue-400">
+              NdeTek
+            </a>
+          </span>
         </div>
       </div>
     </footer>

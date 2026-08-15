@@ -78,11 +78,11 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       {/* ── Featured Events ── */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 40, flexWrap: 'wrap', gap: 16 }}>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="section-heading">{t('featured.title')}</h2>
             </div>
-            <Link href={`/${lang}/events`} className="btn btn-ghost" style={{ fontWeight: 600 }}>
+            <Link href={`/${lang}/events`} className="btn btn-ghost font-semibold">
               {t('featured.view_all')} <ArrowRight size={16} />
             </Link>
           </div>
@@ -92,8 +92,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <Link
                 key={event.id}
                 href={`/${lang}/events/${event.id}`}
-                className="card event-card"
-                style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column' }}
+                className="card event-card flex flex-col no-underline"
                 aria-label={event.title[lang as 'en' | 'fr']}
               >
                 {/* Cover image */}
@@ -104,11 +103,11 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                       alt={event.title[lang as 'en' | 'fr']}
                       fill
                       sizes="(max-width: 768px) 100vw, 350px"
-                      style={{ objectFit: 'cover', objectPosition: 'center' }}
+                      className="object-cover object-center"
                     />
                   ) : (
                     <div className="event-card-cover-placeholder">
-                      <span style={{ textTransform: 'capitalize' }}>{event.category}</span>
+                      <span className="capitalize">{event.category}</span>
                     </div>
                   )}
                 </div>
@@ -123,7 +122,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   <h3 className="event-card-title">{event.title[lang as 'en' | 'fr']}</h3>
                   <p className="event-card-summary">{event.summary[lang as 'en' | 'fr']}</p>
                   <span className="event-card-cta">
-                    Read more <ArrowRight size={14} />
+                    {t('featured.read_more')} <ArrowRight size={14} />
                   </span>
                 </div>
               </Link>

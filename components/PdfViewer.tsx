@@ -70,8 +70,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
         <a
           href={streamUrl}
           download
-          className="btn btn-secondary"
-          style={{ fontSize: '0.78rem', padding: '5px 12px' }}
+          className="btn btn-secondary px-3 py-1.5 text-[0.78rem]"
           aria-label={downloadLabel}
         >
           <Download size={14} /> {downloadLabel}
@@ -81,12 +80,12 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
       {/* PDF Canvas or Fallback iframe */}
       <div className="pdf-canvas-area" ref={containerRef}>
         {error ? (
-          <div style={{ width: '100%', height: '600px' }}>
+          <div className="h-[600px] w-full">
             <iframe
               src={`${streamUrl}#toolbar=1`}
               width="100%"
               height="100%"
-              style={{ border: 'none', borderRadius: '4px' }}
+              className="rounded border-0"
               title={title ?? 'PDF Document'}
             />
           </div>
@@ -96,7 +95,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
             onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={onDocumentLoadError}
             loading={
-              <div style={{ padding: '40px', color: '#6b7280', textAlign: 'center', display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
+              <div className="flex items-center justify-center gap-2 p-10 text-center text-gray-500">
                 <FileText size={20} className="animate-pulse" /> Loading PDF Document…
               </div>
             }

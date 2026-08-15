@@ -38,30 +38,11 @@ export default function Navbar({ lang }: NavbarProps) {
       <nav className="nav">
         <div className="container nav-inner">
           {/* Logo matching PHP Navbar style (Badge N + NDE NYAMBI) */}
-          <Link href={`/${lang}`} className="nav-logo" style={{ flexShrink: 0, display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{
-              width: 38,
-              height: 38,
-              borderRadius: 10,
-              background: 'linear-gradient(135deg, #2563eb, #6366f1)',
-              color: '#ffffff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontWeight: 800,
-              fontSize: '1.2rem',
-              boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
-              flexShrink: 0
-            }}>
-              N
-            </span>
-            <span style={{ display: 'flex', flexDirection: 'column' }}>
-              <span className="nav-logo-text" style={{ whiteSpace: 'nowrap', fontWeight: 800, letterSpacing: '-0.02em', fontSize: '1.1rem' }}>
-                NDE NYAMBI
-              </span>
-              <span className="nav-logo-sub" style={{ whiteSpace: 'nowrap', fontSize: '0.72rem', color: '#64748b' }}>
-                Senior Software Engineer
-              </span>
+          <Link href={`/${lang}`} className="nav-logo">
+            <span className="nav-logo-badge">N</span>
+            <span className="nav-logo-labels">
+              <span className="nav-logo-text">NDE NYAMBI</span>
+              <span className="nav-logo-sub">Senior Software Engineer</span>
             </span>
           </Link>
 
@@ -80,9 +61,9 @@ export default function Navbar({ lang }: NavbarProps) {
           </ul>
 
           {/* Right side: lang switch */}
-          <div className="nav-right" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div className="lang-switch" aria-label="Language switcher" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <Globe size={14} style={{ color: '#6b7280', marginLeft: '4px' }} />
+          <div className="nav-right flex items-center gap-4">
+            <div className="lang-switch flex items-center gap-1" aria-label="Language switcher">
+              <Globe size={14} className="ml-1 text-gray-500" />
               <Link
                 href={lang === 'en' ? pathname : alternatePath}
                 className={lang === 'en' ? 'active' : ''}
@@ -122,18 +103,18 @@ export default function Navbar({ lang }: NavbarProps) {
             {label}
           </Link>
         ))}
-        <div style={{ display: 'flex', gap: 16, padding: '14px 24px', borderBottom: '1px solid #f3f4f6', alignItems: 'center' }}>
-          <Globe size={16} style={{ color: '#6b7280' }} />
+        <div className="flex items-center gap-4 border-b border-gray-100 px-6 py-3.5">
+          <Globe size={16} className="text-gray-500" />
           <Link
             href={lang === 'en' ? pathname : alternatePath}
-            style={{ fontWeight: 600, fontSize: '0.85rem', color: lang === 'en' ? '#2563eb' : '#6b7280' }}
+            className={`text-sm font-semibold ${lang === 'en' ? 'text-blue-600' : 'text-gray-500'}`}
             onClick={() => setMobileOpen(false)}
           >
             {tCommon('lang_english_label')}
           </Link>
           <Link
             href={lang === 'fr' ? pathname : alternatePath}
-            style={{ fontWeight: 600, fontSize: '0.85rem', color: lang === 'fr' ? '#2563eb' : '#6b7280' }}
+            className={`text-sm font-semibold ${lang === 'fr' ? 'text-blue-600' : 'text-gray-500'}`}
             onClick={() => setMobileOpen(false)}
           >
             {tCommon('lang_french_label')}

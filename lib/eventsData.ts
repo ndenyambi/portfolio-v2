@@ -60,22 +60,48 @@ export const portfolioEvents: PortfolioEvent[] = [
       fr: 'Nfor Nde Nyambi a soutenu avec succès sa thèse de Master intitulée "Conception et mise en œuvre d\'une intégration CRM propulsée par l\'IA avec Chatbot et moteurs de recommandation personnalisés", obtenant la plus haute mention.',
     },
     fullWriteUp: {
-      en: `Wednesday, 29 July 2026 — A monumental day marking the completion of an intense academic and research journey. Nfor Nde Nyambi defended his Master of Technology (MTech) in Software Engineering at the College of Technology, University of Buea.
+      en: `Wednesday, 29 July 2026, marked the close of one of the most demanding chapters of Nfor Nde Nyambi's academic journey. At the College of Technology (COT), University of Buea, he formally defended his Master of Technology (MTech) in Software Engineering before an academic jury, and walked away with the highest possible grade the programme awards.
 
 Research Topic:
+
 "The Design and Implementation of an AI-Powered CRM Integration Chatbot, Interaction and Personalized Recommendation Engines."
 
-After months of rigorous architectural design, full-stack implementation, testing, machine learning integration, and performance benchmarking, Nfor Nde Nyambi defended his research before an esteemed jury and walked out with the HIGHEST POSSIBLE GRADE.
+What the Research Set Out to Solve:
 
-The project culminated in EduPulse, an advanced digital system leveraging Next.js, Prisma ORM, MySQL, and Python-driven ML models for dynamic recommendation and intelligent chatbot routing.`,
-      fr: `Mercredi 29 juillet 2026 — Une journée monumentale marquant l'aboutissement d'un parcours académique et de recherche intense. Nfor Nde Nyambi a soutenu son Master of Technology (MTech) en Génie Logiciel au College of Technology de l'Université de Buea.
+The thesis addressed a problem familiar to any organization managing large volumes of customer or student relationships: how to combine a traditional CRM workflow with real-time conversational support and recommendations that actually reflect each user's history, rather than generic, one-size-fits-all suggestions. Nfor's research proposed an architecture where a chatbot is not bolted onto a CRM as an afterthought, but integrated directly into its data layer, so every interaction the system handles can inform the recommendations it generates next.
 
-Sujet de Recherche:
-"Conception et mise en œuvre d'une intégration CRM propulsée par l'IA avec Chatbot et moteurs de recommandation personnalisés."
+From Research to a Working System:
 
-Après des mois de conception architecturale rigoureuse, de développement full-stack, de tests, d'intégration du machine learning et d'analyse des performances, Nfor Nde Nyambi a présenté ses travaux devant un jury distingué et s'est vu attribuer la PLUS HAUTE MENTION.
+Over several months, the work moved through architectural design, full-stack implementation, iterative testing, machine learning integration, and performance benchmarking. The result was EduPulse, a production-grade platform built on Next.js and TypeScript for the frontend and API layer, Prisma ORM over MySQL for structured data, and Python-driven machine learning models handling the recommendation and chatbot-routing logic. EduPulse was designed to manage the full lifecycle of an academic CRM: student directories, financial clearance tracking, marketing campaigns and notifications, an automated support and ticketing system, and a resource repository, all wired into a single AI-assisted interface.
 
-Le projet a abouti à EduPulse, un système numérique avancé utilisant Next.js, Prisma ORM, MySQL et des modèles ML Python pour la recommandation dynamique et le routage intelligent par chatbot.`,
+The Defense:
+
+Before the jury, Nfor presented and justified each architectural decision, from database schema design to how the recommendation engine weighs signals to personalize its output, and fielded detailed technical questioning on the system's design trade-offs. The jury's assessment reflected the depth of the implementation: the highest possible grade awarded under the MTech programme.
+
+Beyond the Grade:
+
+For Nfor, the defense capped a period defined by late nights, difficult debugging sessions, and a great deal of revision, alongside consistent support from supervisors, lecturers, and peers at the University of Buea. The full 60+ page thesis document and the presentation slides used during the defense are available below for anyone who wants to go deeper into the system's architecture, methodology, or evaluation results.`,
+      fr: `Le mercredi 29 juillet 2026 a marqué la fin de l'un des chapitres les plus exigeants du parcours académique de Nfor Nde Nyambi. Au College of Technology (COT) de l'Université de Buea, il a formellement soutenu son Master of Technology (MTech) en Génie Logiciel devant un jury académique, et en est ressorti avec la plus haute mention que décerne le programme.
+
+Sujet de Recherche :
+
+« Conception et mise en œuvre d'une intégration CRM propulsée par l'IA avec Chatbot, interactions et moteurs de recommandation personnalisés. »
+
+Le Problème Adressé :
+
+La thèse s'attaquait à un défi bien connu de toute organisation gérant un grand volume de relations clients ou étudiants : comment combiner un flux de travail CRM classique avec un support conversationnel en temps réel et des recommandations qui reflètent réellement l'historique de chaque utilisateur, plutôt que des suggestions génériques. La recherche de Nfor proposait une architecture où le chatbot n'est pas ajouté après coup au CRM, mais intégré directement à sa couche de données, afin que chaque interaction traitée par le système alimente les recommandations suivantes.
+
+De la Recherche à un Système Fonctionnel :
+
+Sur plusieurs mois, le travail a traversé les étapes de conception architecturale, d'implémentation full-stack, de tests itératifs, d'intégration du machine learning et d'analyse des performances. Le résultat est EduPulse, une plateforme de qualité production construite avec Next.js et TypeScript pour le frontend et la couche API, Prisma ORM sur MySQL pour les données structurées, et des modèles de machine learning en Python pour la logique de recommandation et de routage du chatbot. EduPulse a été conçu pour gérer l'ensemble du cycle de vie d'un CRM académique : annuaires étudiants, suivi des quitus financiers, campagnes marketing et notifications, système de support et de tickets automatisé, ainsi qu'un dépôt de ressources, le tout relié à une interface unique assistée par IA.
+
+La Soutenance :
+
+Devant le jury, Nfor a présenté et justifié chaque choix architectural, du schéma de base de données à la manière dont le moteur de recommandation pondère les signaux pour personnaliser ses résultats, et a répondu à des questions techniques approfondies sur les compromis de conception du système. L'évaluation du jury a reflété la profondeur de cette implémentation : la plus haute mention possible dans le cadre du programme MTech.
+
+Au-delà de la Note :
+
+Pour Nfor, cette soutenance a couronné une période marquée par des nuits tardives, des sessions de débogage difficiles et de nombreuses révisions, soutenue par l'accompagnement constant de ses superviseurs, enseignants et pairs à l'Université de Buea. Le document de thèse complet (plus de 60 pages) ainsi que les diapositives utilisées lors de la soutenance sont disponibles ci-dessous pour quiconque souhaite approfondir l'architecture, la méthodologie ou les résultats d'évaluation du système.`,
     },
     tools: ['Next.js', 'Tailwind CSS', 'TypeScript', 'MySQL', 'Prisma ORM', 'Python (Machine Learning)', 'AI Chatbot APIs'],
     featuredImage: '/media/mtech_defence/media/nde_mtech_defence.jpeg',
@@ -256,26 +282,40 @@ Le projet a abouti à EduPulse, un système numérique avancé utilisant Next.js
       fr: 'Nfor Nde Nyambi a dirigé une formation pratique en développement backend au Centre Digital Orange (ODC), guidant les stagiaires dans la création et le déploiement d\'un système complet PHP & MySQL.',
     },
     fullWriteUp: {
-      en: `On Tuesday, 4th August 2026, Nfor Nde Nyambi facilitated an intensive internship training session at the Orange Digital Center (ODC), University of Buea, owned by Orange Cameroun.
+      en: `On Tuesday, 4 August 2026, Nfor Nde Nyambi facilitated a hands-on backend web development training session at the Orange Digital Center (ODC), University of Buea, guiding a cohort of internship trainees through the fundamentals of PHP and MySQL.
 
-Rather than remaining purely theoretical, Nfor structured the session around building a real-world application from scratch: a PHP Authentication & Product Management System.
+Why a Project-Based Approach:
 
-Key concepts taught & demonstrated:
-- Secure User Authentication Flow (Signup, session guards, password hashing)
-- Live inventory statistics & dashboard
-- Complete CRUD operations for product catalogs with client-side image preview
-- Clean PHP project architecture separating configuration, includes, and handlers
-- Full deployment to production web server during the workshop.`,
-      fr: `Le mardi 4 août 2026, Nfor Nde Nyambi a animé une session de formation intensive au Centre Digital Orange (ODC) de l'Université de Buea, propulsé par Orange Cameroun.
+Rather than teaching backend concepts in the abstract, Nfor structured the entire session around a single, real application built from scratch during the workshop: a PHP Authentication & Product Management System. The goal was for trainees to see how the pieces of a backend, authentication, session handling, and data management, actually fit together in a working codebase, not just in slides.
 
-Au lieu de rester théorique, Nfor a structuré la session autour de la construction d'une application réelle: un système d'authentification et de gestion de produits en PHP.
+What Trainees Built:
 
-Concepts clés enseignés:
-- Flux d'authentification sécurisé (Inscription, contrôle de session, hachage)
-- Tableau de bord avec statistiques en direct
-- Opérations CRUD avec prévisualisation d'images côté client
-- Architecture PHP propre séparant configuration, fichiers inclus et processeurs
-- Déploiement en direct sur serveur de production à la fin de la séance.`,
+The session walked through designing a secure user authentication flow, including signup, login, and session-based route guards, followed by a dashboard displaying live inventory statistics. From there, trainees implemented full CRUD (create, read, update, delete) operations for a product catalog, complete with image uploads and client-side previews. Nfor also covered how to structure a maintainable PHP codebase by cleanly separating configuration, shared includes, and request handlers, a pattern that scales well beyond a single training exercise.
+
+Live Deployment:
+
+By the end of the session, the application wasn't just running locally; it was deployed to a live production server so trainees could see and use the finished product outside the classroom. The deployed app and its source code are both linked below.
+
+Why It Matters:
+
+For Nfor, sessions like this reinforce a belief that technical leadership isn't only about writing code, it's about breaking down complex systems clearly enough that others can build real, working software with confidence. The Orange Digital Center at the University of Buea, operated by Orange Cameroun, continues to be a recurring venue for this kind of practical, project-first mentorship.`,
+      fr: `Le mardi 4 août 2026, Nfor Nde Nyambi a animé une session de formation pratique en développement backend au Centre Digital Orange (ODC) de l'Université de Buea, guidant un groupe de stagiaires à travers les fondamentaux de PHP et MySQL.
+
+Une Approche par le Projet :
+
+Plutôt que d'enseigner les concepts backend de façon abstraite, Nfor a structuré toute la session autour d'une application réelle construite de zéro pendant l'atelier : un système d'authentification et de gestion de produits en PHP. L'objectif était que les stagiaires voient concrètement comment les différentes briques d'un backend, authentification, gestion de session et gestion des données, s'assemblent dans une base de code fonctionnelle, et non seulement sur des diapositives.
+
+Ce que les Stagiaires ont Construit :
+
+La session a couvert la conception d'un flux d'authentification sécurisé (inscription, connexion, contrôle d'accès par session), suivi d'un tableau de bord affichant des statistiques d'inventaire en temps réel. Les stagiaires ont ensuite implémenté des opérations CRUD complètes (création, lecture, mise à jour, suppression) pour un catalogue de produits, avec téléversement d'images et prévisualisation côté client. Nfor a également montré comment structurer une base de code PHP maintenable en séparant clairement la configuration, les fichiers inclus partagés et les gestionnaires de requêtes, une architecture qui reste pertinente bien au-delà d'un simple exercice de formation.
+
+Déploiement en Direct :
+
+À la fin de la session, l'application ne tournait pas seulement en local : elle a été déployée sur un serveur de production afin que les stagiaires puissent voir et utiliser le produit fini en dehors de la salle de classe. L'application déployée et son code source sont tous deux accessibles ci-dessous.
+
+Pourquoi Cela Compte :
+
+Pour Nfor, ce type de session renforce une conviction : le leadership technique ne consiste pas seulement à écrire du code, mais à décomposer des systèmes complexes de façon suffisamment claire pour que d'autres puissent construire, avec confiance, des logiciels réellement fonctionnels. Le Centre Digital Orange de l'Université de Buea, opéré par Orange Cameroun, demeure un lieu récurrent pour ce type de mentorat pratique, centré sur le projet.`,
     },
     tools: ['PHP', 'MySQL', 'JavaScript', 'HTML5/CSS3', 'Web Hosting & Deployment'],
     featuredImage: '/media/odc_php/media/1785976926313.jpeg',
@@ -424,16 +464,40 @@ Concepts clés enseignés:
       fr: 'Nfor Nde Nyambi a co-conçu, coordonné et dirigé le premier stage en développement logiciel full-stack hébergé à l\'ODC Université de Buea, récompensé par un prix de 80 000 XAF.',
     },
     fullWriteUp: {
-      en: `On August 8, 2023, right after earning his BTech in Software Engineering, Nfor Nde Nyambi stepped directly into technical leadership by co-founding and co-coordinating the first intensive 1-month Full Stack (MERN Stack: MongoDB, Express, React, Node.js) Internship at Orange Digital Center, University of Buea.
+      en: `On 8 August 2023, days after completing his BTech in Software Engineering, Nfor Nde Nyambi stood in front of 20 interns, university leadership, and three co-founders to launch something that had never existed at the University of Buea before: a structured, full-stack internship program hosted at the Orange Digital Center (ODC).
 
-Nfor supervised project teams through ideation, architecture, and live development, while mentoring interns on CV preparation and tech market readiness.
+Building the Program from Scratch:
 
-At the final assessment, the panel led by Prof. Ekonde Sone Michael (PhD) was so impressed by the young leaders and output that an exceptional cash prize of 80,000 XAF was awarded to the interns.`,
-      fr: `Le 8 août 2023, juste après l'obtention de son BTech en génie logiciel, Nfor Nde Nyambi a endossé le leadership technique en co-fondant et co-coordonnant le tout premier stage intensif d'un mois en Full Stack (Stack MERN) au Centre Digital Orange de l'Université de Buea.
+Rather than stepping directly into the job market, Nfor chose to co-design and co-coordinate a one-month intensive bootcamp centered on the MERN stack, MongoDB, Express, React, and Node.js, built from the ground up alongside three fellow colleagues. As one of the team leads, he supervised a cohort of interns through the complete product cycle: idea validation, project selection, and hands-on development of a working digital solution.
 
-Nfor a supervisé les équipes de projet, de l'idée à la livraison, tout en encadrant les étudiants sur la rédaction de CV et le marché du travail.
+Mentorship Beyond the Codebase:
 
-Lors de la présentation finale, le jury présidé par le Prof. Ekonde Sone Michael (PhD) a décerné un prix de 80 000 XAF aux stagiaires en reconnaissance de l'excellence de leurs travaux.`,
+The program's scope extended past technical instruction. Nfor also mentored interns on professional CV writing and job-market readiness, preparing them not just to ship code, but to present themselves credibly to future employers, a detail that mattered given many were about to enter the tech job market for the first time.
+
+Final Assessment and Recognition:
+
+On the closing day, the cohort's work was evaluated by a panel led by Prof. Ekonde Sone Michael, PhD, then Director of the College of Technology, University of Buea, and now the university's Deputy Vice-Chancellor in charge of Teaching, Professionalization and ICT. The panel was impressed enough by the interns' output that an exceptional cash prize of 80,000 XAF was awarded in recognition of their work.
+
+A First Test in Technical Leadership:
+
+Looking back, Nfor describes this program as his first real test of managing people, timelines, and outcomes, not just writing code, and says it shaped how he has approached every engineering team he has led since. It also marked the very first internship cohort ever hosted at the ODC, University of Buea, a program that has continued to run in subsequent years.`,
+      fr: `Le 8 août 2023, quelques jours après avoir achevé son BTech en Génie Logiciel, Nfor Nde Nyambi se tenait devant 20 stagiaires, la direction universitaire et trois co-fondateurs pour lancer un programme inédit à l'Université de Buea : un stage structuré en développement full-stack, hébergé au Centre Digital Orange (ODC).
+
+Construire le Programme de Zéro :
+
+Plutôt que de rejoindre immédiatement le marché du travail, Nfor a choisi de co-concevoir et de co-coordonner un bootcamp intensif d'un mois centré sur la stack MERN (MongoDB, Express, React, Node.js), bâti de A à Z avec trois autres collègues. En tant que l'un des responsables d'équipe, il a supervisé une cohorte de stagiaires à travers l'ensemble du cycle produit : validation d'idée, sélection de projet et développement pratique d'une solution numérique fonctionnelle.
+
+Un Mentorat qui Dépasse le Code :
+
+La portée du programme allait au-delà de l'enseignement technique. Nfor a également encadré les stagiaires sur la rédaction de CV professionnels et la préparation au marché de l'emploi, les préparant non seulement à livrer du code, mais à se présenter avec crédibilité auprès de futurs employeurs, un détail important puisque beaucoup s'apprêtaient à entrer pour la première fois dans le secteur technologique.
+
+Évaluation Finale et Reconnaissance :
+
+Le jour de clôture, le travail de la cohorte a été évalué par un panel présidé par le Prof. Ekonde Sone Michael, PhD, alors Directeur du College of Technology de l'Université de Buea, et aujourd'hui Vice-Chancelier Adjoint chargé de l'Enseignement, de la Professionnalisation et des TIC de l'université. Le panel a été suffisamment impressionné par le travail des stagiaires pour leur attribuer un prix exceptionnel de 80 000 XAF.
+
+Un Premier Test de Leadership Technique :
+
+Avec du recul, Nfor décrit ce programme comme son premier véritable test de gestion de personnes, de délais et de résultats, au-delà de la simple écriture de code, et affirme qu'il a façonné sa façon d'aborder chaque équipe d'ingénierie qu'il a dirigée depuis. Ce fut également la toute première cohorte de stage jamais organisée à l'ODC de l'Université de Buea, un programme qui s'est poursuivi les années suivantes.`,
     },
     tools: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Technical Leadership'],
     featuredImage: '/media/odc_final_internship_day/media/1786640034715.jpeg',
@@ -518,30 +582,55 @@ Lors de la présentation finale, le jury présidé par le Prof. Ekonde Sone Mich
       fr: 'Nfor Nde Nyambi a été interviewé à la télévision nationale (CRTV TechFusion) par la journaliste tech Ms. Fame Bunyui Ayiseh pour discuter de son parcours et présenter NdeTek Papers.',
     },
     fullWriteUp: {
-      en: `Broadcasted on CRTV national television and across TechFusion media channels, Nfor Nde Nyambi (CEO & Founder of NdeTek) shared his inspiring software engineering journey, which began in 2020 at the University of Buea.
+      en: `Sometime between April and June 2025, Nfor Nde Nyambi, CEO and Founder of NdeTek, sat down for a television interview broadcast on CRTV, Cameroon's national broadcaster, and shared across TechFusion's media channels, to talk through his journey in software engineering and the company he had built.
 
-During the interview, Nfor discussed:
-- The origin story of NdeTek Papers: solving student exam preparation struggles across Cameroon.
-- Growth metrics: reaching 1,000+ active university students across UB, UBa, HUIB, and Landmark Metropolitan University.
-- AI Integration: how NdeTek leverages AI tools to generate verified solutions for complex past examination papers.
-- Future vision: expanding NdeTek into FinTech, HealthTech, and EdTech solutions tailored for Africa and global markets.
-- A live product demo of NdeTek Papers V1.`,
-      fr: `Diffusée sur la chaîne nationale CRTV et sur les réseaux sociaux de TechFusion, Nfor Nde Nyambi (PDG et fondateur de NdeTek) a partagé son parcours inspirant en génie logiciel initié en 2020 à l'Université de Buea.
+From Student Developer to Founder:
 
-Au cours de l'interview, Nfor a abordé:
-- La genèse de NdeTek Papers: résoudre les difficultés d'accès aux sujets d'examens pour les étudiants camerounais.
-- Croissance: plus de 1 000 étudiants actifs sur 4 universités majeurs (UB, UBa, HIBMAT, Landmark).
-- Intégration de l'IA: comment NdeTek utilise l'IA pour générer des solutions vérifiées aux épreuves.
-- Vision future: expansion vers la FinTech, la HealthTech et l'EdTech en Afrique.
-- Une démonstration en direct de la version 1 de NdeTek Papers.`,
+Nfor traced his path back to 2020, when he enrolled at the College of Technology, University of Buea to study software engineering. Over the course of his degree, he worked with several companies, locally and abroad, as well as on a freelance basis, building a range of technical solutions. It was during his undergraduate years that he identified a recurring problem: students across the university struggled to access past continuous assessment (CA) and exam papers to prepare efficiently. That observation, made while still a student himself, became the starting point for NdeTek Papers.
+
+The Product and Its Growth:
+
+By the time of the interview, NdeTek Papers had already reached more than 1,000 active users across four major institutions: the University of Buea, the University of Bamenda, HIBMAT University Institute of Buea (HUIB), and Landmark Metropolitan University Institute of Buea. The platform serves past continuous assessment and examination papers, along with proposed solutions, to Cameroonian university students.
+
+Where AI Fits In:
+
+Nfor also discussed how his team uses AI to shape and speed up their engineering work, specifically how they leverage AI tools to generate proposed solutions for the past papers hosted on the platform, a detail that speaks directly to how NdeTek approaches building at a small team's scale.
+
+Looking Beyond EdTech:
+
+Beyond the current product, Nfor spoke about NdeTek's ambitions to expand into other sectors, including FinTech and HealthTech, pointing to the broader market potential he sees across Africa and internationally. The segment closed with a live walkthrough of NdeTek Papers V1, the version of the platform in production at the time.
+
+The Interviewer:
+
+The interview was conducted by Ms. Fame Bunyui Ayiseh, CEO of TechFusion and host of TechTalkWithFame, and, at the time of the interview, the only dedicated tech journalist working at CRTV Cameroon.`,
+      fr: `Entre avril et juin 2025, Nfor Nde Nyambi, PDG et fondateur de NdeTek, a accordé une interview télévisée diffusée sur CRTV, la chaîne nationale camerounaise, et relayée sur les réseaux de TechFusion, pour revenir sur son parcours en génie logiciel et sur l'entreprise qu'il a bâtie.
+
+D'Étudiant Développeur à Fondateur :
+
+Nfor a retracé son parcours depuis 2020, année où il a intégré le College of Technology de l'Université de Buea pour étudier le génie logiciel. Au fil de sa formation, il a travaillé avec plusieurs entreprises, au Cameroun comme à l'étranger, ainsi qu'en freelance, développant diverses solutions techniques. C'est durant ses années de licence qu'il a identifié un problème récurrent : les étudiants de l'université peinaient à accéder aux épreuves de contrôle continu (CA) et d'examens passées pour préparer efficacement leurs évaluations. Cette observation, faite alors qu'il était encore étudiant, est devenue le point de départ de NdeTek Papers.
+
+Le Produit et sa Croissance :
+
+Au moment de l'interview, NdeTek Papers comptait déjà plus de 1 000 utilisateurs actifs répartis sur quatre établissements majeurs : l'Université de Buea, l'Université de Bamenda, HIBMAT University Institute of Buea (HUIB) et Landmark Metropolitan University Institute of Buea. La plateforme met à disposition des épreuves de contrôle continu et d'examens passées, accompagnées de solutions proposées, pour les étudiants universitaires camerounais.
+
+La Place de l'IA :
+
+Nfor a également expliqué comment son équipe utilise l'IA pour façonner et accélérer son travail d'ingénierie, en particulier comment ils exploitent des outils d'IA pour générer des solutions proposées aux épreuves hébergées sur la plateforme, un détail qui illustre bien la manière dont NdeTek conçoit son développement à l'échelle d'une petite équipe.
+
+Au-delà de l'EdTech :
+
+Au-delà du produit actuel, Nfor a évoqué les ambitions de NdeTek de s'étendre vers d'autres secteurs, notamment la FinTech et la HealthTech, soulignant le vaste potentiel de marché qu'il perçoit en Afrique comme à l'international. Le segment s'est conclu par une démonstration en direct de NdeTek Papers V1, la version de la plateforme alors en production.
+
+La Journaliste :
+
+L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et animatrice de TechTalkWithFame, et, au moment de l'interview, la seule journaliste tech en poste à CRTV Cameroun.`,
     },
     tools: ['Next.js', 'AI Platform', 'Product Demo', 'CRTV Broadcast'],
-    featuredImage: '/media/tech_fusion_crtv_interview/Interview_with_Fame_CRTV.mp4',
+    featuredImage: '/images/nde_in_office.jpeg',
     references: [
       {
         name: 'Ms. Fame Bunyui Ayiseh',
         role: 'CEO of TechFusion | TechTalkWithFame, Journalist at CRTV Cameroon',
-        contact: '+237 6 70 00 00 00',
         socials: [
           { label: 'LinkedIn', url: 'https://cm.linkedin.com/in/fame-bunyui-0457345b' },
           { label: 'Instagram', url: 'https://www.instagram.com/fameb.ayiseh/' },
@@ -579,20 +668,40 @@ Au cours de l'interview, Nfor a abordé:
       fr: 'Dans une interview exclusive réalisée à Wandaprep Buea, Nfor Nde Nyambi revient sur son mentorat et partage ses conseils pour réussir sa transition dans le secteur technologique.',
     },
     fullWriteUp: {
-      en: `In March 2026, Nfor Nde Nyambi (CEO of NdeTek) sat down for an engaging interview with Eyong Nelvine at Wandaprep coworking space in Great Soppo, Buea, South West Region, Cameroon.
+      en: `In March 2026, Nfor Nde Nyambi, CEO of NdeTek, sat down with Eyong Nelvine (known online as Nel Smith) at Wandaprep, a coworking space in Great Soppo, Buea, South West Region, Cameroon, for a conversation about his path through software engineering and into tech entrepreneurship.
 
-Key topics covered:
-- His journey from student software developer at University of Buea to CEO of NdeTek.
-- Crucial guidance received from mentor Mr. Gwei Michael Wawa (Cloud Platform Engineer).
-- Building NdeTek Papers from concept to market leader.
-- Actionable tips for professionals transitioning into software engineering and tech leadership.`,
-      fr: `En mars 2026, Nfor Nde Nyambi (PDG de NdeTek) a accordé une interview captivante à Eyong Nelvine à Wandaprep (Buea, Cameroun).
+A Journey Rooted in Mentorship:
 
-Thèmes abordés:
-- Son parcours de développeur étudiant à l'Université de Buea jusqu'à son rôle de PDG de NdeTek.
-- Les conseils précieux de son mentor Mr. Gwei Michael Wawa (Cloud Platform Engineer).
-- Le développement et le succès de NdeTek Papers.
-- Conseils pratiques pour réussir sa reconversion et sa croissance en ingénierie logicielle.`,
+Nfor traced his story back to his early days at the College of Technology, University of Buea, where he first learned to build software, and credited much of his early direction to the guidance of Mr. Gwei Michael Wawa, a Cloud Platform Engineer who mentored him during that period. It's a detail Nfor returns to often: the emphasis that technical skill alone rarely gets someone from student developer to founder without someone further along the path pointing the way.
+
+Building NdeTek Papers:
+
+The conversation moved into how NdeTek Papers, the company's first product, went from concept to a platform used by thousands of students, and what that build-out actually looked like from the inside: the technical decisions, the early iterations, and the practical realities of running a product used daily by a real user base.
+
+Advice for Career Changers:
+
+A significant part of the interview focused on people transitioning into tech from other backgrounds, whether as senior professionals switching careers or first-time entrepreneurs. Nfor shared practical, experience-based guidance for that transition, drawing directly from his own path from student developer to startup CEO.
+
+Where to Watch:
+
+The full conversation was published as a LinkedIn video post and cross-posted to TikTok; both are linked below, along with an embedded player for the LinkedIn version.`,
+      fr: `En mars 2026, Nfor Nde Nyambi, PDG de NdeTek, s'est entretenu avec Eyong Nelvine (connu en ligne sous le nom de Nel Smith) à Wandaprep, un espace de coworking situé à Great Soppo, Buea, dans la Région du Sud-Ouest du Cameroun, pour une conversation sur son parcours en génie logiciel et son entrée dans l'entrepreneuriat technologique.
+
+Un Parcours Ancré dans le Mentorat :
+
+Nfor est revenu sur ses débuts au College of Technology de l'Université de Buea, où il a appris à développer des logiciels, et a attribué une grande partie de son orientation initiale aux conseils de M. Gwei Michael Wawa, ingénieur en plateformes cloud qui l'a encadré durant cette période. C'est un point sur lequel Nfor revient souvent : la compétence technique seule suffit rarement à faire passer quelqu'un du statut d'étudiant développeur à celui de fondateur, sans quelqu'un de plus expérimenté pour indiquer la voie.
+
+Construire NdeTek Papers :
+
+La conversation a ensuite porté sur la manière dont NdeTek Papers, le premier produit de l'entreprise, est passé du concept à une plateforme utilisée par des milliers d'étudiants, et sur ce que ce développement a réellement impliqué en coulisses : les choix techniques, les premières itérations et les réalités pratiques de la gestion d'un produit utilisé quotidiennement par une véritable base d'utilisateurs.
+
+Conseils pour une Reconversion :
+
+Une part importante de l'interview a été consacrée aux personnes en reconversion vers le secteur technologique, qu'il s'agisse de professionnels seniors changeant de carrière ou d'entrepreneurs à leurs débuts. Nfor a partagé des conseils pratiques, issus de sa propre expérience, tirés directement de son parcours d'étudiant développeur devenu PDG de start-up.
+
+Où Regarder :
+
+L'intégralité de la conversation a été publiée sous forme de vidéo LinkedIn et republiée sur TikTok ; les deux liens sont disponibles ci-dessous, accompagnés d'un lecteur intégré pour la version LinkedIn.`,
     },
     featuredImage: '/images/nde_in_office.jpeg',
     references: [
@@ -646,24 +755,52 @@ Thèmes abordés:
       fr: 'À la une de la première édition du journal The Curioscope par Esunge Melvin Akella & Nah Emmanuella, détaillant l\'essor de NdeTek Papers auprès de 2 400+ étudiants.',
     },
     fullWriteUp: {
-      en: `"Success is not a straight line: How Nfor Nde Nyambi Built NdeTek Papers."
+      en: `"Success Is Not a Straight Line: How Nfor Nde Nyambi Built NdeTek Papers" ran as the front-page interview feature in The Curioscope's First Edition, written by journalists Esunge Melvin Akella and Nah Emmanuella.
 
-This comprehensive article written by journalists Esunge Melvin Akella and Nah Emmanuella highlights how Nfor Nde Nyambi addressed the chronic shortage of past examination papers across Cameroon universities.
+A Problem Every Student Recognizes:
 
-Key highlights:
-- Founded in 2023 and officially launched in 2024, NdeTek Papers serves students across University of Buea, University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Metropolitan University.
-- Over 2,400 registered students actively preparing for exams.
-- Subscription model (1,050 FCFA/semester) and crowdsourced incentive model paying 50 FCFA to students per uploaded verified paper.
-- Nfor's background growing up in Ndop/Mamfe and his message: "Never see failure as the end. Keep moving."`,
-      fr: `"Le succès n'est pas une ligne droite: Comment Nfor Nde Nyambi a créé NdeTek Papers."
+The article opens with a scene familiar to almost any university student: exam season arriving alongside the scramble to find past questions, students moving hostel to hostel asking classmates for materials, spending money photocopying worn-out papers, or carrying thick bundles of documents while trying to prepare. Nfor experienced that reality firsthand as a student himself, and it became the seed for NdeTek Papers.
 
-Cet article approfondi rédigé par les journalistes Esunge Melvin Akella et Nah Emmanuella retrace comment Nfor Nde Nyambi a pallié le manque récurrent d'épreuves d'examen dans les universités camerounaises.
+From Idea to Platform:
 
-Points forts:
-- Fondée en 2023 et lancée en 2024, NdeTek Papers dessert les étudiants de l'Université de Buea, Bamenda, HIBMAT et Landmark.
-- Plus de 2 400 étudiants inscrits préparant leurs examens.
-- Modèle d'abonnement (1 050 FCFA/semestre) et incitation des étudiants par rémunération de 50 FCFA par épreuve vérifiée.
-- Message d'espoir: "Ne voyez jamais l'échec comme une fin. Avancez toujours."`,
+NdeTek Papers was founded in 2023 and officially launched in 2024. By the time of this interview, it served students at the University of Buea, the University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Buea, with more than 2,400 registered users. Access runs on a semester-based subscription: 1,050 FCFA to unlock past questions from a student's department and other departments within the same faculty. To keep the paper archive growing, the platform also pays contributors 50 FCFA per verified paper uploaded, a crowdsourcing model that makes the archive a shared effort rather than something maintained by one team alone.
+
+"My inspiration was the fact that, during exam periods, there was no easy way to get past questions," Nyambi told the journalists. "Those who managed to get them often had to buy them, while others had to carry around large bundles of papers."
+
+Before NdeTek: Where the Journey Started:
+
+The article traces Nfor's roots back to Mamfe, where he was born, and the North-West Region, where he was raised. He began his education at GNS Mbonkoh-Kake in Ndop, before moving to CBNPS Ndop, where he obtained his First School Leaving Certificate in 2013. He later attended GBHS Ndop, earning his GCE Ordinary Level certificate in the Science stream, and continued to CBI Dschang for his Advanced Level studies in the S1 Science stream, a path that laid the groundwork long before he ever wrote a line of code professionally.
+
+On Resilience:
+
+"Never see failure as the end. Keep moving," Nyambi said. "It is important to understand how to manage your staff and finances, and to know when and how to invest. The race to the goal is not about who wins first, but about who lasts in the race."
+
+Why the Feature Matters:
+
+The Curioscope frames NdeTek Papers as part of a broader shift in Cameroon's university system toward student-driven academic tools, solutions built by people who lived the problem firsthand rather than observed it from the outside. The full nine-page feature, including the complete interview text, is available as a PDF below.`,
+      fr: `« Le succès n'est pas une ligne droite : comment Nfor Nde Nyambi a créé NdeTek Papers » a fait la une de la première édition de The Curioscope, sous la plume des journalistes Esunge Melvin Akella et Nah Emmanuella.
+
+Un Problème que Chaque Étudiant Reconnaît :
+
+L'article s'ouvre sur une scène familière à presque tout étudiant universitaire : la période des examens qui s'accompagne de la course aux sujets d'années passées, des étudiants allant d'auberge en auberge demander des documents à leurs camarades, dépensant de l'argent en photocopies de vieilles épreuves, ou transportant d'épaisses liasses de documents pour se préparer. Nfor a vécu cette réalité de première main en tant qu'étudiant, et c'est devenu le point de départ de NdeTek Papers.
+
+De l'Idée à la Plateforme :
+
+NdeTek Papers a été fondée en 2023 et officiellement lancée en 2024. Au moment de cette interview, la plateforme desservait des étudiants de l'Université de Buea, de l'Université de Bamenda, de HIBMAT (HUIB) Buea et de Landmark Buea, avec plus de 2 400 utilisateurs inscrits. L'accès fonctionne sur un modèle d'abonnement semestriel : 1 050 FCFA pour débloquer les épreuves passées de son département et des autres départements de la même faculté. Pour continuer à enrichir les archives, la plateforme rémunère également les contributeurs à hauteur de 50 FCFA par épreuve vérifiée téléversée, un modèle participatif qui fait de l'archive un effort collectif plutôt qu'une tâche gérée par une seule équipe.
+
+« Mon inspiration venait du fait que, pendant les périodes d'examens, il n'y avait aucun moyen simple d'obtenir les épreuves passées », a confié Nyambi aux journalistes. « Ceux qui parvenaient à les obtenir devaient souvent les acheter, tandis que d'autres devaient transporter de grosses liasses de documents. »
+
+Avant NdeTek : Aux Origines du Parcours :
+
+L'article retrace les origines de Nfor à Mamfe, où il est né, et dans la Région du Nord-Ouest, où il a grandi. Il a débuté sa scolarité à GNS Mbonkoh-Kake à Ndop, avant de rejoindre CBNPS Ndop, où il a obtenu son First School Leaving Certificate en 2013. Il a ensuite fréquenté GBHS Ndop, y obtenant son GCE Ordinary Level en filière scientifique, avant de poursuivre au CBI Dschang pour ses études d'Advanced Level en filière S1 Science, un parcours qui a posé les bases bien avant qu'il n'écrive sa première ligne de code professionnelle.
+
+Sur la Résilience :
+
+« Ne voyez jamais l'échec comme une fin. Avancez toujours », a déclaré Nyambi. « Il est important de savoir gérer son personnel et ses finances, et de savoir quand et comment investir. La course vers l'objectif ne consiste pas à être le premier à gagner, mais à être celui qui tient le plus longtemps. »
+
+Pourquoi ce Portrait Compte :
+
+The Curioscope situe NdeTek Papers dans un mouvement plus large au sein du système universitaire camerounais vers des outils académiques conçus par les étudiants eux-mêmes, des solutions bâties par des personnes ayant vécu le problème plutôt que par des observateurs extérieurs. L'article complet de neuf pages, incluant l'intégralité de l'interview, est disponible en PDF ci-dessous.`,
     },
     featuredImage: '/media/interview_with_emmanuella/nde_in_office.jpeg',
     references: [
@@ -702,22 +839,32 @@ Points forts:
       fr: 'Nfor Nde Nyambi a siégé en tant que Membre du Jury lors du hackathon de 3 jours organisé par Orange Cameroun, évaluant les solutions écologiques et durables.',
     },
     fullWriteUp: {
-      en: `For three days (June 18-20, 2026), Nfor Nde Nyambi was honored to serve as an official Jury Member at the "Let's Code for the Planet" Hackathon, organized by Orange Cameroun at the Orange Digital Center (ODC), University of Buea.
+      en: `For three days, 18–20 June 2026, Nfor Nde Nyambi served as an official Jury Member at the "Let's Code for the Planet" Hackathon, organized by Orange Cameroun at the Orange Digital Center (ODC), University of Buea.
 
-The competition convened young developers, UI/UX designers, and innovators pitching software solutions to solve local environmental challenges, including:
-- Smart waste management systems
-- Energy resource optimization
-- Circular economy and sustainability applications
+The Format:
 
-As a jury member, Nfor evaluated projects based on technical feasibility, market viability, scalability, and code architecture, providing critical feedback to emerging African tech talent.`,
-      fr: `Pendant trois jours (18-20 juin 2026), Nfor Nde Nyambi a eu le privilège de servir comme Membre officiel du Jury lors du Hackathon "Let's Code for the Planet", organisé par Orange Cameroun à l'ODC de l'Université de Buea.
+The hackathon brought together young developers, UI/UX designers, and problem-solvers, all tasked with proposing digital solutions to environmental challenges facing local communities. Over the three days, teams worked through smart waste management systems, energy resource optimization tools, and circular-economy applications, translating environmental concerns into working software prototypes under real time pressure.
 
-L'événement a rassemblé de jeunes développeurs et innovateurs présentant des solutions numériques face aux défis environnementaux:
-- Gestion intelligente des déchets
-- Optimisation des ressources énergétiques
-- Applications d'économie circulaire et de développement durable
+What Stood Out:
 
-Nfor a évalué les prototypes selon la faisabilité technique, la viabilité et l'architecture logicielle.`,
+Nfor described the level of innovation, creativity, and technical skill on display as genuinely impressive, noting the range of approaches teams took to similar problems and the polish many managed to reach within a compressed three-day window. As a jury member, he evaluated submissions on technical feasibility, market viability, scalability, and code architecture, going beyond surface-level demos to assess whether each solution could realistically be built out further.
+
+Why This Kind of Event Matters:
+
+Beyond the competition itself, Nfor pointed to hackathons like this as a meaningful platform for young African innovators to get direct, constructive feedback on their work from people with industry experience, feedback that's often harder to access outside of structured events like this one. He extended his appreciation to Orange Cameroun and the Orange Digital Center, University of Buea for creating that platform, and to every participant who showed up ready to build.`,
+      fr: `Pendant trois jours, du 18 au 20 juin 2026, Nfor Nde Nyambi a siégé en tant que Membre officiel du Jury lors du Hackathon « Let's Code for the Planet », organisé par Orange Cameroun au Centre Digital Orange (ODC) de l'Université de Buea.
+
+Le Format :
+
+Le hackathon a rassemblé de jeunes développeurs, designers UI/UX et résolveurs de problèmes, tous chargés de proposer des solutions numériques face aux défis environnementaux rencontrés par les communautés locales. Sur les trois jours, les équipes ont travaillé sur des systèmes intelligents de gestion des déchets, des outils d'optimisation des ressources énergétiques et des applications d'économie circulaire, transformant des préoccupations environnementales en prototypes logiciels fonctionnels, sous une réelle contrainte de temps.
+
+Ce qui a Marqué :
+
+Nfor a décrit le niveau d'innovation, de créativité et de compétence technique observé comme réellement impressionnant, soulignant la diversité des approches adoptées par les équipes face à des problèmes similaires, ainsi que le degré de finition atteint par beaucoup d'entre elles en seulement trois jours. En tant que membre du jury, il a évalué les projets sur la faisabilité technique, la viabilité commerciale, la scalabilité et l'architecture logicielle, allant au-delà des démonstrations superficielles pour juger si chaque solution pouvait raisonnablement être développée davantage.
+
+Pourquoi ce Type d'Événement Compte :
+
+Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme celui-ci offrent aux jeunes innovateurs africains une plateforme précieuse pour recevoir un retour direct et constructif sur leur travail de la part de personnes ayant une expérience du secteur, un retour souvent plus difficile à obtenir en dehors d'événements structurés comme celui-ci. Il a exprimé sa gratitude envers Orange Cameroun et le Centre Digital Orange de l'Université de Buea pour avoir créé cette plateforme, ainsi qu'envers chaque participant venu prêt à construire.`,
     },
     tools: ['Jury Evaluation', 'Technical Assessment', 'Sustainability Tech', 'Orange Cameroun'],
     featuredImage: '/media/odc_hackathon/media/1782152392260.jpeg',

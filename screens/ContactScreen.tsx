@@ -77,10 +77,10 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
   return (
     <>
       {/* ── Page Header ── */}
-      <div style={{ padding: '56px 0 40px', borderBottom: '1px solid #e5e7eb' }}>
+      <div className="border-b border-gray-200 py-10 sm:py-14">
         <div className="container">
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 8 }}>{t('heading')}</h1>
-          <p style={{ color: '#6b7280', fontSize: '1rem', maxWidth: 560 }}>{t('subheading')}</p>
+          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
+          <p className="max-w-xl text-base text-gray-500">{t('subheading')}</p>
         </div>
       </div>
 
@@ -106,7 +106,7 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
                       {value}
                     </a>
                   ) : (
-                    <span className="contact-channel-value" style={{ color: '#111827', fontWeight: 600 }}>
+                    <span className="contact-channel-value font-semibold text-gray-900">
                       {value}
                     </span>
                   )}

@@ -100,16 +100,16 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
       <div className="detail-header">
         <div className="container">
           <div className="detail-breadcrumb">
-            <Link href={`/${lang}/events`} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <Link href={`/${lang}/events`} className="inline-flex items-center gap-1.5">
               <ArrowLeft size={16} /> {t('back')}
             </Link>
           </div>
 
-          <div className="detail-meta" style={{ marginBottom: 16 }}>
+          <div className="detail-meta mb-4">
             <span className={`badge ${categoryColors[event.category]}`}>
               {event.category}
             </span>
-            <span style={{ fontSize: '0.85rem', color: '#6b7280', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <span className="inline-flex items-center gap-1 text-sm text-gray-500">
               <Calendar size={14} /> {event.date}
             </span>
           </div>
@@ -128,13 +128,13 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
             {/* ── Main Content ── */}
             <div>
               {/* Write-up */}
-              <div className="detail-prose" style={{ marginBottom: 40 }}>
+              <div className="detail-prose mb-10">
                 {writeUpParagraphs.map((para, i) => {
                   const isHeader = para.length < 80 && !para.includes('.') && (para === para.toUpperCase() || para.endsWith(':'));
                   return isHeader ? (
                     <h3
                       key={i}
-                      style={{ fontSize: '1rem', fontWeight: 700, color: '#111827', marginTop: 24, marginBottom: 8 }}
+                      className="mb-2 mt-6 text-base font-bold text-gray-900"
                     >
                       {para}
                     </h3>
@@ -146,9 +146,9 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
               {/* ── Tools Used ── */}
               {event.tools && event.tools.length > 0 && (
-                <div style={{ marginBottom: 40 }}>
-                  <div className="divider" style={{ marginBottom: 20 }} />
-                  <h2 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: 12 }}>{t('tools_used')}</h2>
+                <div className="mb-10">
+                  <div className="divider mb-5" />
+                  <h2 className="mb-3 text-base font-bold sm:text-lg">{t('tools_used')}</h2>
                   <div className="tool-tags">
                     {event.tools.map((tool) => (
                       <span key={tool} className="tool-tag">{tool}</span>
@@ -159,9 +159,9 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
               {/* ── Media Gallery Section (1 primary + 2x2 grid) ── */}
               {mediaItems.length > 0 && (
-                <div className="media-section" style={{ marginBottom: 40 }}>
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 20, paddingBottom: 12, borderBottom: '1px solid #e5e7eb', display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <ImageIcon size={18} className="text-blue-600" /> {t('media_title')}
+                <div className="media-section mb-10">
+                  <h2 className="mb-5 flex items-center gap-2 border-b border-gray-200 pb-3 text-lg font-bold">
+                    <ImageIcon size={18} className="shrink-0 text-blue-600" /> {t('media_title')}
                   </h2>
                   <ImageGallery items={mediaItems} />
                 </div>
@@ -170,15 +170,15 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {/* ── Documents & Embeds ── */}
               {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
                 <div className="media-section">
-                  <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 24, paddingBottom: 12, borderBottom: '1px solid #e5e7eb' }}>
+                  <h2 className="mb-6 border-b border-gray-200 pb-3 text-lg font-bold">
                     {t('documents_title')}
                   </h2>
 
                   {/* Videos */}
                   {videos.map((v) => (
-                    <div key={v.url} style={{ marginBottom: 24 }}>
-                      <h3 style={{ fontSize: '0.9rem', fontWeight: 600, color: '#374151', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <VideoIcon size={18} className="text-blue-600" /> {t('video_title')}
+                    <div key={v.url} className="mb-6">
+                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
+                        <VideoIcon size={18} className="shrink-0 text-blue-600" /> {t('video_title')}
                       </h3>
                       <VideoPlayer src={v.url} title={v.caption[locale]} />
                     </div>
@@ -186,15 +186,15 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
                   {/* LinkedIn Embeds */}
                   {linkedinEmbeds.map((embed) => (
-                    <div key={embed.url} style={{ marginBottom: 24 }}>
-                      <h3 style={{ fontSize: '0.9rem', fontWeight: 600, color: '#374151', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div key={embed.url} className="mb-6">
+                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
                         <LinkedinIcon size={18} /> {t('linkedin_embed')}
                       </h3>
                       <div className="linkedin-embed">
                         <iframe
                           src={embed.url}
                           height="399"
-                          style={{ width: '100%', border: 'none' }}
+                          className="w-full border-0"
                           allowFullScreen
                           title={embed.caption[locale]}
                           aria-label={embed.alt}
@@ -205,9 +205,9 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
                   {/* PDFs */}
                   {pdfs.map((pdf) => (
-                    <div key={pdf.url} style={{ marginBottom: 24 }}>
-                      <h3 style={{ fontSize: '0.9rem', fontWeight: 600, color: '#374151', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <FileText size={18} className="text-blue-600" /> {t('pdf_view')}
+                    <div key={pdf.url} className="mb-6">
+                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
+                        <FileText size={18} className="shrink-0 text-blue-600" /> {t('pdf_view')}
                       </h3>
                       <PdfViewer
                         url={pdf.url}
@@ -219,7 +219,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
                   {/* PPTX */}
                   {pptxFiles.map((pptx) => (
-                    <div key={pptx.url} style={{ marginBottom: 24 }}>
+                    <div key={pptx.url} className="mb-6">
                       <PptxViewer
                         url={pptx.url}
                         title={pptx.caption[locale]}
@@ -259,13 +259,13 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {event.references && event.references.length > 0 && (
                 <div className="sidebar-card">
                   <h4>{t('references')}</h4>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div className="flex flex-col gap-3">
                     {event.references.map((ref) => (
                       <div key={ref.name} className="reference-card">
                         <div className="reference-name">{ref.name}</div>
                         <div className="reference-role">{ref.role}</div>
                         {ref.contact && (
-                          <div className="reference-contact" style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                          <div className="reference-contact flex items-center gap-1">
                             <Phone size={13} /> <a href={`tel:${ref.contact.replace(/\s/g, '')}`}>{ref.contact}</a>
                           </div>
                         )}
@@ -293,7 +293,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {/* Category */}
               <div className="sidebar-card">
                 <h4>{t('category_label')}</h4>
-                <span className={`badge ${categoryColors[event.category]}`} style={{ textTransform: 'capitalize' }}>
+                <span className={`badge ${categoryColors[event.category]} capitalize`}>
                   {event.category}
                 </span>
               </div>

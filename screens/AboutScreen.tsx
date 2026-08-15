@@ -23,10 +23,10 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
   return (
     <>
       {/* ── Page Header ── */}
-      <div style={{ padding: '56px 0 40px', borderBottom: '1px solid #e5e7eb' }}>
+      <div className="border-b border-gray-200 py-10 sm:py-14">
         <div className="container">
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 8 }}>{t('heading')}</h1>
-          <p style={{ color: '#6b7280', fontSize: '1rem' }}>{t('subheading')}</p>
+          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
+          <p className="text-base text-gray-500">{t('subheading')}</p>
         </div>
       </div>
 
@@ -35,9 +35,9 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
           <div className="about-grid">
             {/* ── Left: Text ── */}
             <div>
-              <p style={{ marginBottom: 20 }}>{t('bio_1')}</p>
-              <p style={{ marginBottom: 20 }}>{t('bio_2')}</p>
-              <p style={{ marginBottom: 32 }}>{t('bio_3')}</p>
+              <p className="mb-5">{t('bio_1')}</p>
+              <p className="mb-5">{t('bio_2')}</p>
+              <p className="mb-8">{t('bio_3')}</p>
 
               {/* Metrics */}
               <div className="about-metrics">
@@ -50,8 +50,8 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               </div>
 
               {/* Highlights */}
-              <div style={{ marginTop: 32 }}>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 16 }}>{t('highlights_title')}</h2>
+              <div className="mt-8">
+                <h2 className="mb-4 text-lg font-bold">{t('highlights_title')}</h2>
                 <ul className="about-highlights">
                   {highlights.map((h, i) => (
                     <li key={i}>{h}</li>
@@ -59,7 +59,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                 </ul>
               </div>
 
-              <div style={{ marginTop: 36, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <div className="mt-9 flex flex-wrap gap-3">
                 <Link href={`/${lang}/events`} className="btn btn-primary">
                   {t('cta_events')}
                 </Link>
@@ -76,8 +76,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                 alt="Nfor Nde Nyambi, Senior Software Engineer and CEO of NdeTek, photographed in office"
                 width={320}
                 height={420}
-                className="about-photo"
-                style={{ objectFit: 'cover', objectPosition: 'center top', borderRadius: 12, border: '1px solid #e5e7eb', width: '100%', height: 'auto', aspectRatio: '3/4' }}
+                className="about-photo aspect-[3/4] h-auto w-full rounded-xl border border-gray-200 object-cover object-top"
               />
             </div>
           </div>

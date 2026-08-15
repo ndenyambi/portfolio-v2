@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Briefcase, GraduationCap, Award } from 'lucide-react';
 
 interface ExperienceScreenProps {
   lang: string;
@@ -30,12 +31,12 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
   return (
     <>
       {/* ── Header ── */}
-      <div style={{ padding: '56px 0 40px', borderBottom: '1px solid #e5e7eb' }}>
+      <div className="border-b border-gray-200 py-10 sm:py-14">
         <div className="container">
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: 8 }}>
+          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">
             {t('heading')}
           </h1>
-          <p style={{ color: '#6b7280', fontSize: '1rem', maxWidth: 640 }}>
+          <p className="max-w-xl text-base text-gray-500">
             {t('subheading')}
           </p>
         </div>
@@ -44,25 +45,27 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
       <section className="section">
         <div className="container">
           {/* ── Experience Timeline ── */}
-          <div style={{ marginBottom: 64 }}>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 28, color: '#111827' }}>
-              💼 {t('work_title')}
+          <div className="mb-16">
+            <h2 className="mb-7 flex items-center gap-2.5 text-xl font-extrabold text-gray-900 sm:text-2xl">
+              <Briefcase size={22} className="shrink-0 text-blue-600" /> {t('work_title')}
             </h2>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <div className="flex flex-col gap-6">
               {jobs.map((exp, idx) => (
-                <div key={idx} className="card" style={{ padding: '28px', borderLeft: '4px solid #2563eb' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
+                <div key={idx} className="card border-l-4 border-blue-600 p-5 sm:p-7">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827' }}>{exp.role}</h3>
-                      <div style={{ fontSize: '0.9rem', color: '#2563eb', fontWeight: 600 }}>{exp.company} • <span style={{ color: '#6b7280', fontWeight: 400 }}>{exp.location}</span></div>
+                      <h3 className="text-lg font-bold text-gray-900">{exp.role}</h3>
+                      <div className="text-sm font-semibold text-blue-600">
+                        {exp.company} • <span className="font-normal text-gray-500">{exp.location}</span>
+                      </div>
                     </div>
-                    <span className="badge badge-research" style={{ fontSize: '0.8rem', padding: '4px 12px' }}>
+                    <span className="badge badge-research whitespace-nowrap text-xs">
                       {exp.period}
                     </span>
                   </div>
 
-                  <p style={{ color: '#4b5563', fontSize: '0.95rem', lineHeight: 1.75, marginBottom: 16 }}>
+                  <p className="mb-4 text-[0.95rem] leading-relaxed text-gray-600">
                     {exp.description}
                   </p>
 
@@ -78,29 +81,31 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
 
           {/* ── Education Timeline ── */}
           <div>
-            <h2 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: 28, color: '#111827' }}>
-              🎓 {t('edu_title')}
+            <h2 className="mb-7 flex items-center gap-2.5 text-xl font-extrabold text-gray-900 sm:text-2xl">
+              <GraduationCap size={22} className="shrink-0 text-green-600" /> {t('edu_title')}
             </h2>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            <div className="flex flex-col gap-6">
               {degrees.map((edu, idx) => (
-                <div key={idx} className="card" style={{ padding: '28px', borderLeft: '4px solid #16a34a' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
+                <div key={idx} className="card border-l-4 border-green-600 p-5 sm:p-7">
+                  <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#111827' }}>{edu.degree}</h3>
-                      <div style={{ fontSize: '0.9rem', color: '#16a34a', fontWeight: 600 }}>{edu.institution} • <span style={{ color: '#6b7280', fontWeight: 400 }}>{edu.location}</span></div>
+                      <h3 className="text-lg font-bold text-gray-900">{edu.degree}</h3>
+                      <div className="text-sm font-semibold text-green-600">
+                        {edu.institution} • <span className="font-normal text-gray-500">{edu.location}</span>
+                      </div>
                     </div>
-                    <span className="badge badge-mentorship" style={{ fontSize: '0.8rem', padding: '4px 12px' }}>
+                    <span className="badge badge-mentorship whitespace-nowrap text-xs">
                       {edu.period}
                     </span>
                   </div>
 
-                  <p style={{ color: '#4b5563', fontSize: '0.95rem', lineHeight: 1.75, marginBottom: 12 }}>
+                  <p className="mb-3 text-[0.95rem] leading-relaxed text-gray-600">
                     {edu.description}
                   </p>
 
-                  <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#2563eb' }}>
-                    🏆 {edu.grade}
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+                    <Award size={16} /> {edu.grade}
                   </div>
                 </div>
               ))}
