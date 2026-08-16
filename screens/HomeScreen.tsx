@@ -51,7 +51,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               </span>
             </div>
 
-            <div className="hero-actions">
+            <div className="hero-actions mt-2">
               <Link href={`/${lang}/events`} className="btn btn-primary">
                 {t('hero.cta_events')} <ArrowRight size={16} />
               </Link>
@@ -78,7 +78,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       {/* ── Featured Events ── */}
       <section className="section">
         <div className="container">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="section-heading">{t('featured.title')}</h2>
             </div>
@@ -103,7 +103,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                       alt={event.title[lang as 'en' | 'fr']}
                       fill
                       sizes="(max-width: 768px) 100vw, 350px"
-                      className="object-cover object-center"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <div className="event-card-cover-placeholder">

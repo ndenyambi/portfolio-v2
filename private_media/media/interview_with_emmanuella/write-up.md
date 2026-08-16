@@ -14,7 +14,7 @@ For many university students, examination periods come with a familiar kind of s
 
 Nfor Nde Nyambi experienced that reality firsthand.
 
-Today, the young software engineer is the founder of NdeTek Papers, a digital platform that allows students to access past examination questions online. Founded in 2023 and officially launched in 2024, the platform now serves students at the University of Buea, the University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Buea, with more than 2,400 registered users.
+Today, the young software engineer is the founder of NdeTek Papers, a digital platform that allows students to access past examination questions online. Founded in 2023 and officially launched in 2024, the platform now serves students at the University of Buea, the University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Buea, with more than 2,500 registered users.
 
 What started as a simple response to a common student problem is gradually growing into a larger educational technology platform.
 

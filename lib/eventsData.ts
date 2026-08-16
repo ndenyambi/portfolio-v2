@@ -31,7 +31,10 @@ export interface PortfolioEvent {
       en: string;
       fr: string;
     };
-    alt: string;
+    alt: {
+      en: string;
+      fr: string;
+    };
   }[];
   featuredImage?: string;
   references?: {
@@ -135,7 +138,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Complete MTech Thesis Document - Nfor Nde Nyambi',
           fr: 'Document complet de thèse MTech - Nfor Nde Nyambi',
         },
-        alt: 'MTech Thesis PDF by Nfor Nde Nyambi',
+        alt: {
+          en: 'MTech Thesis PDF by Nfor Nde Nyambi',
+          fr: 'Document PDF de thèse MTech de Nfor Nde Nyambi',
+        },
       },
       {
         type: 'pptx',
@@ -144,7 +150,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'MTech Thesis Defense Presentation Slides',
           fr: 'Diapositives de présentation de soutien MTech',
         },
-        alt: 'MTech Presentation Slides by Nfor Nde Nyambi',
+        alt: {
+          en: 'MTech Presentation Slides by Nfor Nde Nyambi',
+          fr: 'Diapositives de présentation MTech de Nfor Nde Nyambi',
+        },
       },
       {
         type: 'image',
@@ -153,7 +162,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Nfor Nde Nyambi presenting MTech thesis at University of Buea',
           fr: 'Nfor Nde Nyambi soutenant sa thèse de MTech à l\'Université de Buea',
         },
-        alt: 'Nfor Nde Nyambi MTech defense main photo',
+        alt: {
+          en: 'Nfor Nde Nyambi at his MTech defense',
+          fr: 'Nfor Nde Nyambi lors de sa soutenance de MTech',
+        },
       },
       {
         type: 'image',
@@ -162,7 +174,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Nfor Nde Nyambi demonstrating system architecture to jury',
           fr: 'Nfor Nde Nyambi démontrant l\'architecture du système au jury',
         },
-        alt: 'Nfor Nde Nyambi presenting system architecture',
+        alt: {
+          en: 'Nfor Nde Nyambi presenting his system architecture',
+          fr: 'Nfor Nde Nyambi présentant l\'architecture de son système',
+        },
       },
       {
         type: 'image',
@@ -171,7 +186,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Nfor Nde Nyambi with academic jury members after defense',
           fr: 'Nfor Nde Nyambi avec les membres du jury après la soutenance',
         },
-        alt: 'Nfor Nde Nyambi with academic jury',
+        alt: {
+          en: 'Nfor Nde Nyambi with the academic jury panel',
+          fr: 'Nfor Nde Nyambi avec le jury académique',
+        },
       },
       {
         type: 'image',
@@ -180,7 +198,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Nfor Nde Nyambi greeting the academic jury panel',
           fr: 'Nfor Nde Nyambi saluant le panel du jury académique',
         },
-        alt: 'Nfor Nde Nyambi greeting jury',
+        alt: {
+          en: 'Nfor Nde Nyambi greeting the jury members',
+          fr: 'Nfor Nde Nyambi saluant les membres du jury',
+        },
       },
       {
         type: 'image',
@@ -189,7 +210,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Exchange with jury during defense Q&A session',
           fr: 'Échange avec le jury pendant la session de questions-réponses',
         },
-        alt: 'Nfor Nde Nyambi answering jury questions',
+        alt: {
+          en: 'Nfor Nde Nyambi answering jury questions during defence',
+          fr: 'Nfor Nde Nyambi répondant aux questions du jury lors de la soutenance',
+        },
       },
       {
         type: 'image',
@@ -198,7 +222,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'Nfor Nde Nyambi holding bound copy of MTech thesis',
           fr: 'Nfor Nde Nyambi tenant l\'exemplaire relié de sa thèse de MTech',
         },
-        alt: 'Nfor Nde Nyambi with printed thesis book',
+        alt: {
+          en: 'Nfor Nde Nyambi holding his printed MTech thesis book',
+          fr: 'Nfor Nde Nyambi tenant son livre de thèse MTech imprimé',
+        },
       },
       {
         type: 'image',
@@ -207,7 +234,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Platform - Interactive AI Chatbot Interface',
           fr: 'Plateforme EduPulse - Interface Chatbot IA interactive',
         },
-        alt: 'EduPulse platform homepage screenshot with AI chatbot',
+        alt: {
+          en: 'EduPulse platform homepage with integrated AI chatbot',
+          fr: 'Page d\'accueil de la plateforme EduPulse avec chatbot IA intégré',
+        },
       },
       {
         type: 'image',
@@ -216,7 +246,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse CRM Dashboard Overview',
           fr: 'Aperçu du tableau de bord CRM EduPulse',
         },
-        alt: 'EduPulse CRM dashboard screenshot',
+        alt: {
+          en: 'EduPulse CRM dashboard interface',
+          fr: 'Tableau de bord CRM de la plateforme EduPulse',
+        },
       },
       {
         type: 'image',
@@ -225,7 +258,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Student Directory Management Module',
           fr: 'Module de gestion de l\'annuaire étudiant EduPulse',
         },
-        alt: 'EduPulse student directory screenshot',
+        alt: {
+          en: 'EduPulse student directory management screen',
+          fr: 'Écran de gestion de l\'annuaire étudiant EduPulse',
+        },
       },
       {
         type: 'image',
@@ -234,7 +270,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Financial Clearance Verification Module',
           fr: 'Module de vérification des quitus financiers EduPulse',
         },
-        alt: 'EduPulse finance clearance screenshot',
+        alt: {
+          en: 'EduPulse financial clearance tracking module',
+          fr: 'Module de suivi des quitus financiers EduPulse',
+        },
       },
       {
         type: 'image',
@@ -243,7 +282,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Marketing Campaign & Notification Module',
           fr: 'Module de campagne marketing et notifications EduPulse',
         },
-        alt: 'EduPulse campaign module screenshot',
+        alt: {
+          en: 'EduPulse marketing campaign module',
+          fr: 'Module de campagnes marketing EduPulse',
+        },
       },
       {
         type: 'image',
@@ -252,7 +294,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Automated Support & Ticket System',
           fr: 'Système de support automatisé et tickets EduPulse',
         },
-        alt: 'EduPulse support ticket screenshot',
+        alt: {
+          en: 'EduPulse automated support and ticketing system',
+          fr: 'Système de support et tickets automatisé EduPulse',
+        },
       },
       {
         type: 'image',
@@ -261,7 +306,10 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
           en: 'EduPulse Resource Distribution & Academic File Repository',
           fr: 'Dépôt de fichiers académiques et ressources EduPulse',
         },
-        alt: 'EduPulse resources page screenshot',
+        alt: {
+          en: 'EduPulse resources repository page',
+          fr: 'Page du dépôt de ressources EduPulse',
+        },
       },
     ],
   },
@@ -318,7 +366,7 @@ Pourquoi Cela Compte :
 Pour Nfor, ce type de session renforce une conviction : le leadership technique ne consiste pas seulement à écrire du code, mais à décomposer des systèmes complexes de façon suffisamment claire pour que d'autres puissent construire, avec confiance, des logiciels réellement fonctionnels. Le Centre Digital Orange de l'Université de Buea, opéré par Orange Cameroun, demeure un lieu récurrent pour ce type de mentorat pratique, centré sur le projet.`,
     },
     tools: ['PHP', 'MySQL', 'JavaScript', 'HTML5/CSS3', 'Web Hosting & Deployment'],
-    featuredImage: '/media/odc_php/media/1785976926313.jpeg',
+    featuredImage: '/images/covers/odc_php_cover.jpg',
     links: [
       {
         label: 'Live Deployed PHP App',
@@ -344,7 +392,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Nfor Nde Nyambi explaining backend architecture at ODC',
           fr: 'Nfor Nde Nyambi expliquant l\'architecture backend à l\'ODC',
         },
-        alt: 'Nfor Nde Nyambi teaching PHP at Orange Digital Center',
+        alt: {
+          en: 'Nfor Nde Nyambi teaching PHP at Orange Digital Center',
+          fr: 'Nfor Nde Nyambi enseignant PHP à l\'Orange Digital Center',
+        },
       },
       {
         type: 'image',
@@ -353,7 +404,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Nfor Nde Nyambi conducting code review with trainees',
           fr: 'Nfor Nde Nyambi effectuant la revue de code avec les stagiaires',
         },
-        alt: 'Nfor Nde Nyambi code review at ODC',
+        alt: {
+          en: 'Nfor Nde Nyambi conducting a code review at ODC',
+          fr: 'Nfor Nde Nyambi effectuant une revue de code à l\'ODC',
+        },
       },
       {
         type: 'image',
@@ -362,7 +416,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'ODC trainees collaborating on PHP database schema design',
           fr: 'Stagiaires ODC collaborant sur le schéma de base de données PHP',
         },
-        alt: 'ODC trainees database schema workshop',
+        alt: {
+          en: 'ODC trainees during a database schema workshop',
+          fr: 'Stagiaires ODC lors d\'un atelier sur les schémas de base de données',
+        },
       },
       {
         type: 'image',
@@ -371,7 +428,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Hands-on debugging session during ODC training',
           fr: 'Session de débogage pratique pendant la formation ODC',
         },
-        alt: 'Debugging session during PHP training',
+        alt: {
+          en: 'Debugging session during the PHP training program',
+          fr: 'Session de débogage lors de la formation PHP',
+        },
       },
       {
         type: 'image',
@@ -380,7 +440,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Demonstrating session security & authentication flow',
           fr: 'Démonstration de la sécurité de session et d\'authentification',
         },
-        alt: 'Demonstrating PHP authentication',
+        alt: {
+          en: 'Nfor Nde Nyambi demonstrating PHP authentication',
+          fr: 'Nfor Nde Nyambi démontrant l\'authentification PHP',
+        },
       },
       {
         type: 'image',
@@ -389,7 +452,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Trainees engaged during hands-on coding workshop',
           fr: 'Stagiaires attentifs pendant l\'atelier pratique de programmation',
         },
-        alt: 'ODC internship trainees building PHP app',
+        alt: {
+          en: 'ODC internship trainees building a PHP application',
+          fr: 'Stagiaires ODC en train de développer une application PHP',
+        },
       },
       {
         type: 'image',
@@ -398,7 +464,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Live deployment walk-through on cloud hosting',
           fr: 'Présentation du déploiement en direct sur hébergement cloud',
         },
-        alt: 'Live PHP deployment workshop',
+        alt: {
+          en: 'Live PHP application deployment workshop at ODC',
+          fr: 'Atelier de déploiement d\'application PHP en direct à l\'ODC',
+        },
       },
       {
         type: 'image',
@@ -407,7 +476,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Deployed PHP Web App - Live Homepage',
           fr: 'Application Web PHP déployée - Page d\'accueil en direct',
         },
-        alt: 'Deployed PHP web app homepage',
+        alt: {
+          en: 'Homepage of the PHP web application deployed by ODC trainees',
+          fr: 'Page d\'accueil de l\'application PHP déployée par les stagiaires ODC',
+        },
       },
       {
         type: 'image',
@@ -416,7 +488,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Deployed PHP Web App - User Login Interface',
           fr: 'Application Web PHP déployée - Interface de connexion',
         },
-        alt: 'Deployed PHP app login page',
+        alt: {
+          en: 'Login page of the PHP application built during ODC training',
+          fr: 'Page de connexion de l\'application PHP développée lors de la formation ODC',
+        },
       },
       {
         type: 'image',
@@ -425,7 +500,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Deployed PHP Web App - User Registration Page',
           fr: 'Application Web PHP déployée - Page d\'inscription',
         },
-        alt: 'Deployed PHP app signup page',
+        alt: {
+          en: 'Sign-up page of the PHP web application built during ODC training',
+          fr: 'Page d\'inscription de l\'application PHP développée lors de la formation ODC',
+        },
       },
       {
         type: 'image',
@@ -434,7 +512,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Deployed PHP Web App - Admin Dashboard',
           fr: 'Application Web PHP déployée - Tableau de bord administration',
         },
-        alt: 'Deployed PHP app dashboard',
+        alt: {
+          en: 'Dashboard of the PHP application developed by ODC trainees',
+          fr: 'Tableau de bord de l\'application PHP développée par les stagiaires ODC',
+        },
       },
       {
         type: 'image',
@@ -443,7 +524,10 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
           en: 'Deployed PHP Web App - Product Catalog Management',
           fr: 'Application Web PHP déployée - Gestion du catalogue de produits',
         },
-        alt: 'Deployed PHP app product list screenshot',
+        alt: {
+          en: 'Product list page of the PHP application deployed during ODC training',
+          fr: 'Page liste des produits de l\'application PHP déployée lors de la formation ODC',
+        },
       },
     ],
   },
@@ -516,7 +600,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Nfor Nde Nyambi presenting internship results to University Leadership',
           fr: 'Nfor Nde Nyambi présentant les résultats aux responsables universitaires',
         },
-        alt: 'Nfor Nde Nyambi with ODC university leadership',
+        alt: {
+          en: 'Nfor Nde Nyambi with ODC and University of Buea leadership',
+          fr: 'Nfor Nde Nyambi avec la direction de l\'ODC et de l\'Université de Buea',
+        },
       },
       {
         type: 'image',
@@ -525,7 +612,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Coordinators & jury members assessing intern team presentations',
           fr: 'Coordinateurs et membres du jury évaluant les présentations des stagiaires',
         },
-        alt: 'Jury panel reviewing intern projects',
+        alt: {
+          en: 'Jury panel reviewing intern projects at the ODC final day',
+          fr: 'Le jury évaluant les projets des stagiaires lors du dernier jour à l\'ODC',
+        },
       },
       {
         type: 'image',
@@ -534,7 +624,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Group photo of interns and coordinators on final day',
           fr: 'Photo de groupe des stagiaires et encadrants le jour final',
         },
-        alt: 'ODC internship cohort final day photo',
+        alt: {
+          en: 'Group photo of the ODC internship cohort on the final day',
+          fr: 'Photo de groupe de la cohorte de stagiaires ODC lors du dernier jour',
+        },
       },
       {
         type: 'image',
@@ -543,7 +636,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Interns receiving official certificates of completion',
           fr: 'Stagiaires recevant les attestations officielles de fin de stage',
         },
-        alt: 'Interns certificate presentation',
+        alt: {
+          en: 'Certificate presentation ceremony for ODC internship graduates',
+          fr: 'Cérémonie de remise des certificats aux stagiaires diplômés de l\'ODC',
+        },
       },
       {
         type: 'image',
@@ -552,7 +648,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Presentation of 80,000 XAF special cash award to outstanding interns',
           fr: 'Remise du prix spécial de 80 000 XAF aux stagiaires méritants',
         },
-        alt: 'Cash prize award presentation to interns',
+        alt: {
+          en: 'Cash prize award presentation to outstanding ODC interns',
+          fr: 'Remise des prix en espèces aux meilleurs stagiaires ODC',
+        },
       },
       {
         type: 'image',
@@ -561,7 +660,10 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
           en: 'Nfor Nde Nyambi with co-coordinator and academic supervisor',
           fr: 'Nfor Nde Nyambi avec son co-coordinateur et le superviseur académique',
         },
-        alt: 'Nfor Nde Nyambi with academic supervisors',
+        alt: {
+          en: 'Nfor Nde Nyambi with his academic supervisors',
+          fr: 'Nfor Nde Nyambi avec ses superviseurs académiques',
+        },
       },
     ],
   },
@@ -626,7 +728,7 @@ La Journaliste :
 L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et animatrice de TechTalkWithFame, et, au moment de l'interview, la seule journaliste tech en poste à CRTV Cameroun.`,
     },
     tools: ['Next.js', 'AI Platform', 'Product Demo', 'CRTV Broadcast'],
-    featuredImage: '/images/nde_in_office.jpeg',
+    featuredImage: '/images/covers/crtv_interview_cover.jpg',
     references: [
       {
         name: 'Ms. Fame Bunyui Ayiseh',
@@ -647,7 +749,10 @@ L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et anim
           en: 'Full HD CRTV TechFusion Broadcast Interview with Nfor Nde Nyambi',
           fr: 'Interview complète diffusée sur CRTV TechFusion avec Nfor Nde Nyambi',
         },
-        alt: 'CRTV TechFusion video interview featuring Nfor Nde Nyambi',
+        alt: {
+          en: 'Video of Nfor Nde Nyambi interviewed on CRTV TechFusion',
+          fr: 'Vidéo de l\'interview de Nfor Nde Nyambi sur CRTV TechFusion',
+        },
       },
     ],
   },
@@ -703,7 +808,7 @@ Où Regarder :
 
 L'intégralité de la conversation a été publiée sous forme de vidéo LinkedIn et republiée sur TikTok ; les deux liens sont disponibles ci-dessous, accompagnés d'un lecteur intégré pour la version LinkedIn.`,
     },
-    featuredImage: '/images/nde_in_office.jpeg',
+    featuredImage: '/images/covers/nel_smith_cover.jpg',
     references: [
       {
         name: 'Eyong Nelvine (Nel Smith)',
@@ -734,7 +839,10 @@ L'intégralité de la conversation a été publiée sous forme de vidéo LinkedI
           en: 'LinkedIn Video Interview: Nfor Nde Nyambi at Wandaprep',
           fr: 'Vidéo LinkedIn Interview: Nfor Nde Nyambi à Wandaprep',
         },
-        alt: 'LinkedIn embedded video interview with Eyong Nelvine',
+        alt: {
+          en: 'LinkedIn video interview between Nfor Nde Nyambi and Eyong Nelvine at Wandaprep',
+          fr: 'Vidéo LinkedIn de l\'interview entre Nfor Nde Nyambi et Eyong Nelvine à Wandaprep',
+        },
       },
     ],
   },
@@ -747,11 +855,11 @@ L'intégralité de la conversation a été publiée sous forme de vidéo LinkedI
       fr: 'Interview Magazine The Curioscope: "Le Succès N\'est Pas Une Ligne Droite"',
     },
     subtitle: {
-      en: 'How Nfor Nde Nyambi Turned a Student Struggle into NdeTek Papers (2,400+ Users)',
+      en: 'How Nfor Nde Nyambi Turned a Student Struggle into NdeTek Papers (2,500+ Users)',
       fr: 'Comment Nfor Nde Nyambi a transformé une difficulté étudiante en NdeTek Papers (2 400+ Utilisateurs)',
     },
     summary: {
-      en: 'Featured on the front page of The Curioscope First Edition by journalists Esunge Melvin Akella & Nah Emmanuella, detailing the growth of NdeTek Papers to 2,400+ registered university students.',
+      en: 'Featured on the front page of The Curioscope First Edition by journalists Esunge Melvin Akella & Nah Emmanuella, detailing the growth of NdeTek Papers to 2,500+ registered university students.',
       fr: 'À la une de la première édition du journal The Curioscope par Esunge Melvin Akella & Nah Emmanuella, détaillant l\'essor de NdeTek Papers auprès de 2 400+ étudiants.',
     },
     fullWriteUp: {
@@ -763,7 +871,7 @@ The article opens with a scene familiar to almost any university student: exam s
 
 From Idea to Platform:
 
-NdeTek Papers was founded in 2023 and officially launched in 2024. By the time of this interview, it served students at the University of Buea, the University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Buea, with more than 2,400 registered users. Access runs on a semester-based subscription: 1,050 FCFA to unlock past questions from a student's department and other departments within the same faculty. To keep the paper archive growing, the platform also pays contributors 50 FCFA per verified paper uploaded, a crowdsourcing model that makes the archive a shared effort rather than something maintained by one team alone.
+NdeTek Papers was founded in 2023 and officially launched in 2024. By the time of this interview, it served students at the University of Buea, the University of Bamenda, HIBMAT (HUIB) Buea, and Landmark Buea, with more than 2,500 registered users. Access runs on a semester-based subscription: 1,050 FCFA to unlock past questions from a student's department and other departments within the same faculty. To keep the paper archive growing, the platform also pays contributors 50 FCFA per verified paper uploaded, a crowdsourcing model that makes the archive a shared effort rather than something maintained by one team alone.
 
 "My inspiration was the fact that, during exam periods, there was no easy way to get past questions," Nyambi told the journalists. "Those who managed to get them often had to buy them, while others had to carry around large bundles of papers."
 
@@ -802,7 +910,7 @@ Pourquoi ce Portrait Compte :
 
 The Curioscope situe NdeTek Papers dans un mouvement plus large au sein du système universitaire camerounais vers des outils académiques conçus par les étudiants eux-mêmes, des solutions bâties par des personnes ayant vécu le problème plutôt que par des observateurs extérieurs. L'article complet de neuf pages, incluant l'intégralité de l'interview, est disponible en PDF ci-dessous.`,
     },
-    featuredImage: '/media/interview_with_emmanuella/nde_in_office.jpeg',
+    featuredImage: '/images/covers/curioscope_cover.jpg',
     references: [
       {
         name: 'Nah Emmanuella & Esunge Melvin Akella',
@@ -818,7 +926,10 @@ The Curioscope situe NdeTek Papers dans un mouvement plus large au sein du syst�
           en: 'The Curioscope First Edition PDF Feature Article (Page 9)',
           fr: 'Article complet dans The Curioscope 1ère Édition (Page 9)',
         },
-        alt: 'The Curioscope PDF interview article with Nfor Nde Nyambi',
+        alt: {
+          en: 'The Curioscope first edition PDF featuring the interview with Nfor Nde Nyambi',
+          fr: 'PDF de la première édition de The Curioscope avec l\'interview de Nfor Nde Nyambi',
+        },
       },
     ],
   },
@@ -883,7 +994,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Nfor Nde Nyambi with Jury panel and Orange Cameroun representatives',
           fr: 'Nfor Nde Nyambi avec le panel du Jury et les représentants d\'Orange Cameroun',
         },
-        alt: 'Nfor Nde Nyambi Jury member photo Orange Digital Center',
+        alt: {
+          en: 'Nfor Nde Nyambi as jury member at Orange Digital Center hackathon',
+          fr: 'Nfor Nde Nyambi en tant que membre du jury au hackathon d\'Orange Digital Center',
+        },
       },
       {
         type: 'image',
@@ -892,7 +1006,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Opening ceremony of Let\'s Code for the Planet Hackathon',
           fr: 'Cérémonie d\'ouverture du hackathon Let\'s Code for the Planet',
         },
-        alt: 'Hackathon opening ceremony ODC Buea',
+        alt: {
+          en: 'Opening ceremony of the ODC hackathon in Buea',
+          fr: 'Cérémonie d\'ouverture du hackathon ODC à Buea',
+        },
       },
       {
         type: 'image',
@@ -901,7 +1018,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Participants working in teams during 3-day hackathon',
           fr: 'Participants travaillant en équipe pendant le hackathon de 3 jours',
         },
-        alt: 'Hackathon team hacking session',
+        alt: {
+          en: 'Teams during the hacking session at the ODC hackathon',
+          fr: 'Équipes lors de la session de développement au hackathon ODC',
+        },
       },
       {
         type: 'image',
@@ -910,7 +1030,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Nfor Nde Nyambi evaluating hackathon team project presentations',
           fr: 'Nfor Nde Nyambi évaluant les présentations des équipes du hackathon',
         },
-        alt: 'Nfor Nde Nyambi judging hackathon participants',
+        alt: {
+          en: 'Nfor Nde Nyambi evaluating hackathon participants\' projects',
+          fr: 'Nfor Nde Nyambi évaluant les projets des participants au hackathon',
+        },
       },
       {
         type: 'image',
@@ -919,7 +1042,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Jury deliberation session at Orange Digital Center',
           fr: 'Session de délibération du jury au Centre Digital Orange',
         },
-        alt: 'Jury deliberation session',
+        alt: {
+          en: 'Jury deliberation session at the ODC hackathon',
+          fr: 'Session de délibération du jury au hackathon ODC',
+        },
       },
       {
         type: 'image',
@@ -928,7 +1054,10 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
           en: 'Final awards ceremony for winning green tech teams',
           fr: 'Cérémonie de remise des prix aux équipes gagnantes en green tech',
         },
-        alt: 'Hackathon winners awards ceremony',
+        alt: {
+          en: 'Awards ceremony for winners of the ODC hackathon',
+          fr: 'Cérémonie de remise des prix aux gagnants du hackathon ODC',
+        },
       },
     ],
   },

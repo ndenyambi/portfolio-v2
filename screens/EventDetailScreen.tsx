@@ -79,7 +79,8 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
   const t = useTranslations('event_detail');
   const locale = lang as 'en' | 'fr';
 
-  const mediaItems = (event.media ?? []).filter((m) => m.type === 'image' || m.type === 'video').map(m => ({
+  // Only images go into the gallery — videos are rendered exclusively by VideoPlayer below
+  const mediaItems = (event.media ?? []).filter((m) => m.type === 'image').map(m => ({
     type: m.type as 'image' | 'video',
     url: m.url,
     alt: m.alt
@@ -100,16 +101,16 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
       <div className="detail-header">
         <div className="container">
           <div className="detail-breadcrumb">
-            <Link href={`/${lang}/events`} className="inline-flex items-center gap-1.5">
+            <Link href={`/${lang}/events`} className="inline-flex items-center gap-1.5 font-medium">
               <ArrowLeft size={16} /> {t('back')}
             </Link>
           </div>
 
-          <div className="detail-meta mb-4">
+          <div className="detail-meta mb-5">
             <span className={`badge ${categoryColors[event.category]}`}>
               {event.category}
             </span>
-            <span className="inline-flex items-center gap-1 text-sm text-gray-500">
+            <span className="inline-flex items-center gap-1.5 text-sm text-gray-500">
               <Calendar size={14} /> {event.date}
             </span>
           </div>
@@ -157,20 +158,21 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                 </div>
               )}
 
-              {/* ── Media Gallery Section (1 primary + 2x2 grid) ── */}
+              {/* ── Media Gallery Section (images only) ── */}
               {mediaItems.length > 0 && (
                 <div className="media-section mb-10">
-                  <h2 className="mb-5 flex items-center gap-2 border-b border-gray-200 pb-3 text-lg font-bold">
+                  <h2 className="mb-5 flex items-center gap-2.5 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900">
                     <ImageIcon size={18} className="shrink-0 text-blue-600" /> {t('media_title')}
                   </h2>
-                  <ImageGallery items={mediaItems} />
+                  <ImageGallery items={mediaItems} locale={locale} />
                 </div>
               )}
 
               {/* ── Documents & Embeds ── */}
               {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
                 <div className="media-section">
-                  <h2 className="mb-6 border-b border-gray-200 pb-3 text-lg font-bold">
+                  <h2 className="mb-6 flex items-center gap-2.5 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900">
+                    <VideoIcon size={18} className="shrink-0 text-blue-600" />
                     {t('documents_title')}
                   </h2>
 
@@ -197,7 +199,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                           className="w-full border-0"
                           allowFullScreen
                           title={embed.caption[locale]}
-                          aria-label={embed.alt}
+                          aria-label={embed.alt[locale]}
                         />
                       </div>
                     </div>

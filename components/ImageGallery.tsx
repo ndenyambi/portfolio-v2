@@ -8,14 +8,15 @@ import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 interface GalleryItem {
   type: 'image' | 'video' | 'linkedin-embed';
   url: string;
-  alt: string;
+  alt: { en: string; fr: string };
 }
 
 interface ImageGalleryProps {
   items: GalleryItem[];
+  locale?: 'en' | 'fr';
 }
 
-export default function ImageGallery({ items }: ImageGalleryProps) {
+export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps) {
   const t = useTranslations('gallery');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -39,7 +40,10 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
     setLightboxIndex((lightboxIndex + 1) % items.length);
   };
 
-  const getItemUrl = (url: string) => url.startsWith('/media') ? `/api/video?path=${encodeURIComponent(url)}` : url;
+  const getItemUrl = (url: string) =>
+    url.startsWith('/media') ? `/api/video?path=${encodeURIComponent(url)}` : url;
+
+  const getAlt = (item: GalleryItem) => item.alt[locale] ?? item.alt.en;
 
   return (
     <>
@@ -63,15 +67,15 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
           ) : (
             <Image
               src={getItemUrl(firstItem.url)}
-              alt={firstItem.alt}
+              alt={getAlt(firstItem)}
               fill
               sizes="(max-width: 768px) 100vw, 500px"
-              className="object-cover"
+              className="object-cover object-top"
             />
           )}
         </div>
 
-        {/* Right Column: 2x2 grid of remainders */}
+        {/* Right Column: 2×2 grid of remainders */}
         {remainingItems.length > 0 && (
           <div className="grid h-56 grid-cols-2 grid-rows-2 gap-3 sm:h-72 md:h-80">
             {displayRemainders.map((item, idx) => {
@@ -86,10 +90,10 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
                 >
                   <Image
                     src={getItemUrl(item.url)}
-                    alt={item.alt}
+                    alt={getAlt(item)}
                     fill
                     sizes="250px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   {isLastCard && (
                     <div className="absolute inset-0 flex items-center justify-center bg-slate-900/75 text-lg font-bold text-white sm:text-xl">
@@ -120,16 +124,16 @@ export default function ImageGallery({ items }: ImageGalleryProps) {
               <video
                 controls
                 autoPlay
-                muted
                 playsInline
                 preload="metadata"
                 src={getItemUrl(items[lightboxIndex].url)}
-                className="block max-h-[80vh] w-[min(90vw,960px)] rounded-lg bg-slate-950 aspect-video"
+                style={{ aspectRatio: '16/9', display: 'block' }}
+                className="w-[min(90vw,960px)] rounded-lg bg-black"
               />
             ) : (
               <Image
                 src={getItemUrl(items[lightboxIndex].url)}
-                alt={items[lightboxIndex].alt}
+                alt={getAlt(items[lightboxIndex])}
                 width={1200}
                 height={900}
                 className="lightbox-img max-h-[80vh] max-w-[88vw] rounded-lg object-contain"

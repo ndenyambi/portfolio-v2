@@ -52,62 +52,101 @@ export default function Footer({ lang }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-900 py-10 text-slate-400 sm:py-12">
-      <div className="container">
-        {/* Top row: stacks on mobile, spreads out from md up */}
-        <div className="flex flex-col items-start gap-8 md:flex-row md:flex-wrap md:items-start md:justify-between">
+    <footer className="border-t border-slate-800 bg-slate-900 text-slate-400">
+      {/* ── Main Footer Content ── */}
+      <div className="container py-12 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
 
-          {/* Logo & Tagline */}
-          <div className="max-w-[280px]">
-            <Link href={`/${lang}`} className="mb-2.5 flex items-center gap-3 no-underline">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-blue-600 text-lg font-extrabold text-white">
+          {/* Column 1: Brand */}
+          <div>
+            <Link href={`/${lang}`} className="mb-4 inline-flex items-center gap-3 no-underline">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-blue-600 text-xl font-extrabold text-white">
                 N
               </span>
-              <span className="text-[1.05rem] font-extrabold tracking-tight text-white">
+              <span className="text-[1.1rem] font-extrabold tracking-tight text-white">
                 NDE NYAMBI
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="mb-5 max-w-[260px] text-sm leading-relaxed text-slate-400">
               {t('tagline')}
             </p>
+            {/* Social icons */}
+            <div className="flex items-center gap-2.5">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.07] text-slate-300 transition-all hover:bg-blue-600 hover:text-white"
+                  aria-label={label}
+                >
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* Nav Links */}
-          <nav className="flex flex-wrap items-start gap-x-6 gap-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-slate-300 no-underline transition-colors hover:text-white"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Column 2: Navigation */}
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">
+              Navigation
+            </h3>
+            <nav className="flex flex-col gap-2.5">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="text-sm text-slate-400 no-underline transition-colors hover:text-white"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
 
-          {/* Social Media Icons */}
-          <div className="flex items-center gap-3">
-            {socials.map(({ href, label, Icon }) => (
+          {/* Column 3: Contact snapshot */}
+          <div>
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">
+              Contact
+            </h3>
+            <div className="flex flex-col gap-2.5 text-sm text-slate-400">
+              <a href="mailto:nfornde8@gmail.com" className="no-underline transition-colors hover:text-white">
+                nfornde8@gmail.com
+              </a>
+              <a href="https://wa.me/237675874066" target="_blank" rel="noopener noreferrer" className="no-underline transition-colors hover:text-white">
+                +237 6 75 87 40 66
+              </a>
+              <span className="text-slate-500">Buea, Cameroon</span>
+            </div>
+
+            <div className="mt-6">
               <a
-                key={label}
-                href={href}
+                href="https://wa.me/237675874066"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.08] text-white transition-colors hover:bg-white/[0.16]"
-                aria-label={label}
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-blue-700"
               >
-                <Icon />
+                Get in Touch
               </a>
-            ))}
+            </div>
           </div>
 
         </div>
+      </div>
 
-        <div className="mt-6 flex flex-col items-start gap-3 border-t border-slate-800 pt-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      {/* ── Bottom Bar ── */}
+      <div className="border-t border-slate-800">
+        <div className="container flex flex-col items-start gap-1.5 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <span>© {year} Nfor Nde Nyambi. {t('rights')}</span>
           <span>
             {t('powered_by')}{' '}
-            <a href="https://ndetek.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-500 no-underline hover:text-blue-400">
+            <a
+              href="https://ndetek.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-blue-500 no-underline hover:text-blue-400"
+            >
               NdeTek
             </a>
           </span>
