@@ -1,11 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Download } from 'lucide-react';
 
 interface NavbarProps {
   lang: string;
@@ -34,93 +33,130 @@ export default function Navbar({ lang }: NavbarProps) {
   };
 
   return (
-    <>
-      <nav className="nav">
-        <div className="container nav-inner">
-          {/* Logo matching PHP Navbar style (Badge N + NDE NYAMBI) */}
-          <Link href={`/${lang}`} className="nav-logo">
-            <span className="nav-logo-badge">N</span>
-            <span className="nav-logo-labels">
-              <span className="nav-logo-text">NDE NYAMBI</span>
-              <span className="nav-logo-sub">Senior Software Engineer</span>
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-20">
+          {/* Brand Logo */}
+          <Link href={`/${lang}`} className="flex items-center space-x-3 group">
+            <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
+              N
             </span>
+            <div className="flex flex-col">
+              <span className="font-black text-lg tracking-wider text-white group-hover:text-indigo-400 transition-colors">
+                NDE NYAMBI
+              </span>
+              <span className="text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1">
+                Senior Engineer & Founder
+              </span>
+            </div>
           </Link>
 
-          {/* Desktop nav links */}
-          <ul className="nav-links">
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
             {navItems.map(({ href, label }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className={isActive(href) ? 'active' : ''}
-                >
-                  {label}
-                </Link>
-              </li>
+              <Link
+                key={href}
+                href={href}
+                className={`text-sm tracking-wide font-medium transition-colors relative py-1 ${
+                  isActive(href)
+                    ? 'text-indigo-400 font-semibold'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {label}
+                {isActive(href) && (
+                  <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" />
+                )}
+              </Link>
             ))}
-          </ul>
+          </nav>
 
-          {/* Right side: lang switch */}
-          <div className="nav-right flex items-center gap-4">
-            <div className="lang-switch flex items-center gap-1" aria-label="Language switcher">
-              <Globe size={14} className="ml-1 text-gray-500" />
+          {/* Right Action Bar (Lang Switch + CV + Mobile Menu) */}
+          <div className="flex items-center space-x-4">
+            {/* Language Switcher */}
+            <div className="flex items-center bg-slate-900/80 border border-white/10 rounded-full px-3 py-1.5 space-x-1 text-xs">
+              <Globe size={13} className="text-indigo-400 mr-1" />
               <Link
                 href={lang === 'en' ? pathname : alternatePath}
-                className={lang === 'en' ? 'active' : ''}
-                hrefLang="en"
+                className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                  lang === 'en'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
               >
                 {tCommon('lang_en')}
               </Link>
+              <span className="text-slate-600">|</span>
               <Link
                 href={lang === 'fr' ? pathname : alternatePath}
-                className={lang === 'fr' ? 'active' : ''}
-                hrefLang="fr"
+                className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                  lang === 'fr'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-white'
+                }`}
               >
                 {tCommon('lang_fr')}
               </Link>
             </div>
 
-            {/* Mobile toggle */}
+            {/* Download CV CTA */}
+            <div className="hidden lg:block">
+              <a
+                href="/assets/cv/nfor_nde_nyambi_cv.pdf"
+                download
+                className="gradient-border-btn"
+              >
+                <span className="gradient-border-btn-inner text-xs">
+                  <Download size={14} /> Download CV
+                </span>
+              </a>
+            </div>
+
+            {/* Mobile Menu Button */}
             <button
-              className="nav-mobile-toggle"
               onClick={() => setMobileOpen(!mobileOpen)}
+              className="md:hidden p-2.5 rounded-xl bg-slate-900/80 text-slate-300 hover:text-white border border-white/10 focus:outline-none"
               aria-label="Toggle navigation"
             >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
-      </nav>
-
-      {/* Mobile menu */}
-      <div className={`mobile-menu ${mobileOpen ? 'open' : ''}`}>
-        {navItems.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            onClick={() => setMobileOpen(false)}
-          >
-            {label}
-          </Link>
-        ))}
-        <div className="flex items-center gap-4 border-b border-gray-100 px-6 py-3.5">
-          <Globe size={16} className="text-gray-500" />
-          <Link
-            href={lang === 'en' ? pathname : alternatePath}
-            className={`text-sm font-semibold ${lang === 'en' ? 'text-blue-600' : 'text-gray-500'}`}
-            onClick={() => setMobileOpen(false)}
-          >
-            {tCommon('lang_english_label')}
-          </Link>
-          <Link
-            href={lang === 'fr' ? pathname : alternatePath}
-            className={`text-sm font-semibold ${lang === 'fr' ? 'text-blue-600' : 'text-gray-500'}`}
-            onClick={() => setMobileOpen(false)}
-          >
-            {tCommon('lang_french_label')}
-          </Link>
-        </div>
       </div>
-    </>
+
+      {/* Mobile Menu Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl px-6 py-6 space-y-4 animate-in slide-in-from-top-4 duration-200">
+          <div className="space-y-2">
+            {navItems.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                  isActive(href)
+                    ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="pt-4 border-t border-white/10">
+            <a
+              href="/assets/cv/nfor_nde_nyambi_cv.pdf"
+              download
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all"
+            >
+              <Download size={16} />
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

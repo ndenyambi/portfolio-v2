@@ -13,11 +13,11 @@ interface EventsScreenProps {
 
 type Category = 'all' | 'research' | 'mentorship' | 'interviews' | 'jury';
 
-const categoryColors: Record<string, string> = {
-  research: 'badge-research',
-  mentorship: 'badge-mentorship',
-  interviews: 'badge-interviews',
-  jury: 'badge-jury',
+const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
+  research: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
+  mentorship: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
+  interviews: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20' },
+  jury: { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/20' },
 };
 
 const ITEMS_PER_PAGE = 6;
@@ -54,116 +54,134 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
   };
 
   return (
-    <>
-      {/* ── Page Header ── */}
-      <div className="border-b border-gray-200 py-10 sm:py-14">
-        <div className="container">
-          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
-          <p className="text-base text-gray-500">{t('subheading')}</p>
-        </div>
-      </div>
-
-      <section className="section">
-        <div className="container">
-          {/* ── Filter Tabs ── */}
-          <div className="filter-tabs" role="tablist" aria-label="Filter events by category">
-            {filters.map(({ key, label }) => (
-              <button
-                key={key}
-                className={`filter-tab ${activeFilter === key ? 'active' : ''}`}
-                onClick={() => handleFilterChange(key)}
-                role="tab"
-                aria-selected={activeFilter === key}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          {/* ── Events Grid (Max 6 per page) ── */}
-          <div className="events-grid">
-            {paginatedEvents.map((event) => {
-              const coverSrc = event.featuredImage
-                ? (event.featuredImage.startsWith('/media') ? `/api/video?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage)
-                : undefined;
-
-              return (
-                <Link
-                  key={event.id}
-                  href={`/${lang}/events/${event.id}`}
-                  className="card event-card flex flex-col no-underline"
-                  aria-label={event.title[locale]}
-                >
-                  {/* Cover */}
-                  <div className="event-card-cover">
-                    {coverSrc ? (
-                      <Image
-                        src={coverSrc}
-                        alt={event.title[locale]}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 350px"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <div className="event-card-cover-placeholder">
-                        <span className="capitalize">{event.category}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Body */}
-                  <div className="event-card-body">
-                    <div className="event-card-meta">
-                      <span className={`badge ${categoryColors[event.category]}`}>
-                        {event.category}
-                      </span>
-                      <span className="event-card-date">{event.date}</span>
-                    </div>
-
-                    <h2 className="event-card-title">{event.title[locale]}</h2>
-                    <p className="event-card-summary">{event.summary[locale]}</p>
-
-                    <span className="event-card-cta">{t('read_more')} <ArrowRight size={14} /></span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-
-          {filtered.length === 0 && (
-            <p className="py-10 text-center text-gray-500">
-              {t('no_events')}
-            </p>
-          )}
-
-          {/* ── Pagination Controls (Max 6 items/page) ── */}
-          {totalPages > 1 && (
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-              <button
-                disabled={currentPage <= 1}
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
-                aria-label="Previous Page"
-              >
-                <ChevronLeft size={16} /> {t('prev')}
-              </button>
-
-              <span className="text-sm font-semibold text-gray-600">
-                {t('page')} {currentPage} {t('of')} {totalPages}
-              </span>
-
-              <button
-                disabled={currentPage >= totalPages}
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="btn btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
-                aria-label="Next Page"
-              >
-                {t('next')} <ChevronRight size={16} />
-              </button>
+    <div className="pt-24 space-y-16 pb-20">
+      {/* Banner Header */}
+      <section className="relative py-12 border-b border-white/5 bg-slate-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+              <span>Public Accomplishments & Activities</span>
             </div>
-          )}
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+              {t('heading')}
+            </h1>
+            <p className="text-lg text-slate-400 max-w-2xl">{t('subheading')}</p>
+          </div>
         </div>
       </section>
-    </>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Category Filters */}
+        <div className="flex flex-wrap gap-2 sm:gap-3 justify-center sm:justify-start">
+          {filters.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => handleFilterChange(key)}
+              className={`px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all duration-200 border ${
+                activeFilter === key
+                  ? 'bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-500/25'
+                  : 'bg-slate-900/80 text-slate-400 hover:text-white border-white/10 hover:border-white/20'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {/* Events Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {paginatedEvents.map((event) => {
+            const categoryStyle = categoryColors[event.category] || categoryColors.research;
+            const coverSrc = event.featuredImage
+              ? (event.featuredImage.startsWith('/media') ? `/api/video?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage)
+              : undefined;
+
+            return (
+              <Link
+                key={event.id}
+                href={`/${lang}/events/${event.id}`}
+                className="glass-panel rounded-3xl border border-white/10 overflow-hidden glass-card-hover flex flex-col group"
+                aria-label={event.title[locale]}
+              >
+                {/* Cover Image */}
+                <div className="relative h-56 w-full bg-slate-900 overflow-hidden">
+                  {coverSrc ? (
+                    <Image
+                      src={coverSrc}
+                      alt={event.title[locale]}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 380px"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-xs">
+                      {event.category}
+                    </div>
+                  )}
+
+                  {/* Badge */}
+                  <div className="absolute top-4 left-4">
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border backdrop-blur-md ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}
+                    >
+                      {event.category}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <p className="text-xs text-slate-400 font-medium">{event.date}</p>
+                    <h2 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors line-clamp-2 leading-snug">
+                      {event.title[locale]}
+                    </h2>
+                    <p className="text-slate-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                      {event.summary[locale]}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex items-center text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
+                    <span>{t('read_more')}</span>
+                    <ArrowRight size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-16 glass-panel rounded-3xl border border-white/10 text-slate-400">
+            {t('no_events')}
+          </div>
+        )}
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
+            <button
+              disabled={currentPage <= 1}
+              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+              className="px-4 py-2 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition-all"
+            >
+              <ChevronLeft size={16} /> {t('prev')}
+            </button>
+
+            <span className="text-xs font-semibold text-slate-400">
+              {t('page')} {currentPage} {t('of')} {totalPages}
+            </span>
+
+            <button
+              disabled={currentPage >= totalPages}
+              onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+              className="px-4 py-2 rounded-xl bg-slate-900 border border-white/10 text-slate-300 hover:text-white font-semibold text-xs disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition-all"
+            >
+              {t('next')} <ChevronRight size={16} />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

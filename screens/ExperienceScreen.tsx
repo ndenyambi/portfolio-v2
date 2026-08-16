@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Briefcase, GraduationCap, Award } from 'lucide-react';
+import { Briefcase, GraduationCap, Award, Calendar, MapPin } from 'lucide-react';
 
 interface ExperienceScreenProps {
   lang: string;
@@ -10,110 +10,146 @@ interface ExperienceScreenProps {
 export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps) {
   const t = useTranslations('experience');
 
-  const jobs = t.raw('jobs') as Array<{
+  const jobs = (t.raw('jobs') as Array<{
     role: string;
     company: string;
     location: string;
     period: string;
     description: string;
     skills: string[];
-  }>;
+  }>) || [];
 
-  const degrees = t.raw('degrees') as Array<{
+  const degrees = (t.raw('degrees') as Array<{
     degree: string;
     institution: string;
     location: string;
     period: string;
     grade: string;
     description: string;
-  }>;
+  }>) || [];
 
   return (
-    <>
-      {/* ── Header ── */}
-      <div className="border-b border-gray-200 py-10 sm:py-14">
-        <div className="container">
-          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">
-            {t('heading')}
-          </h1>
-          <p className="max-w-xl text-base text-gray-500">
-            {t('subheading')}
-          </p>
-        </div>
-      </div>
-
-      <section className="section">
-        <div className="container">
-          {/* ── Experience Timeline ── */}
-          <div className="mb-16">
-            <h2 className="mb-7 flex items-center gap-2.5 text-xl font-extrabold text-gray-900 sm:text-2xl">
-              <Briefcase size={22} className="shrink-0 text-blue-600" /> {t('work_title')}
-            </h2>
-
-            <div className="flex flex-col gap-6">
-              {jobs.map((exp, idx) => (
-                <div key={idx} className="card border-l-4 border-blue-600 p-5 sm:p-7">
-                  <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-gray-900">{exp.role}</h3>
-                      <div className="text-sm font-semibold text-blue-600">
-                        {exp.company} • <span className="font-normal text-gray-500">{exp.location}</span>
-                      </div>
-                    </div>
-                    <span className="badge badge-research whitespace-nowrap text-xs">
-                      {exp.period}
-                    </span>
-                  </div>
-
-                  <p className="mb-4 text-[0.95rem] leading-relaxed text-gray-600">
-                    {exp.description}
-                  </p>
-
-                  <div className="tool-tags">
-                    {exp.skills.map((skill) => (
-                      <span key={skill} className="tool-tag">{skill}</span>
-                    ))}
-                  </div>
-                </div>
-              ))}
+    <div className="pt-24 space-y-16 pb-20">
+      {/* Page Banner Header */}
+      <section className="relative py-12 border-b border-white/5 bg-slate-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+              <span>Career History & Academics</span>
             </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+              {t('heading')}
+            </h1>
+            <p className="text-lg text-slate-400 max-w-2xl">{t('subheading')}</p>
           </div>
-
-          {/* ── Education Timeline ── */}
-          <div>
-            <h2 className="mb-7 flex items-center gap-2.5 text-xl font-extrabold text-gray-900 sm:text-2xl">
-              <GraduationCap size={22} className="shrink-0 text-green-600" /> {t('edu_title')}
-            </h2>
-
-            <div className="flex flex-col gap-6">
-              {degrees.map((edu, idx) => (
-                <div key={idx} className="card border-l-4 border-green-600 p-5 sm:p-7">
-                  <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-gray-900">{edu.degree}</h3>
-                      <div className="text-sm font-semibold text-green-600">
-                        {edu.institution} • <span className="font-normal text-gray-500">{edu.location}</span>
-                      </div>
-                    </div>
-                    <span className="badge badge-mentorship whitespace-nowrap text-xs">
-                      {edu.period}
-                    </span>
-                  </div>
-
-                  <p className="mb-3 text-[0.95rem] leading-relaxed text-gray-600">
-                    {edu.description}
-                  </p>
-
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-blue-600">
-                    <Award size={16} /> {edu.grade}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
         </div>
       </section>
-    </>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        {/* Work Experience Section */}
+        <section className="space-y-10">
+          <div className="flex items-center space-x-3 border-b border-white/10 pb-4">
+            <div className="p-3 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400">
+              <Briefcase size={24} />
+            </div>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('work_title')}</h2>
+              <p className="text-xs text-slate-400">6+ Years of Commercial Engineering & Leadership</p>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            {jobs.map((exp, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover space-y-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-bold text-white">{exp.role}</h3>
+                    <div className="flex items-center space-x-2 text-sm font-semibold text-indigo-400">
+                      <span>{exp.company}</span>
+                      <span className="text-slate-600">•</span>
+                      <span className="text-slate-400 font-normal flex items-center gap-1 text-xs">
+                        <MapPin size={12} /> {exp.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-300 font-semibold bg-indigo-500/10 px-3.5 py-1.5 rounded-full border border-indigo-500/20 shrink-0">
+                    <Calendar size={13} />
+                    <span>{exp.period}</span>
+                  </span>
+                </div>
+
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  {exp.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+                  {exp.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-xs bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-lg text-slate-300 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Education Timeline Section */}
+        <section className="space-y-10">
+          <div className="flex items-center space-x-3 border-b border-white/10 pb-4">
+            <div className="p-3 rounded-2xl bg-purple-600/20 border border-purple-500/30 text-purple-400">
+              <GraduationCap size={24} />
+            </div>
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('edu_title')}</h2>
+              <p className="text-xs text-slate-400">Academic Degrees & Thesis Defenses</p>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            {degrees.map((edu, idx) => (
+              <div
+                key={idx}
+                className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover space-y-5"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-bold text-white">{edu.degree}</h3>
+                    <div className="flex items-center space-x-2 text-sm font-semibold text-purple-400">
+                      <span>{edu.institution}</span>
+                      <span className="text-slate-600">•</span>
+                      <span className="text-slate-400 font-normal flex items-center gap-1 text-xs">
+                        <MapPin size={12} /> {edu.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center space-x-1.5 text-xs text-purple-300 font-semibold bg-purple-500/10 px-3.5 py-1.5 rounded-full border border-purple-500/20 shrink-0">
+                    <Calendar size={13} />
+                    <span>{edu.period}</span>
+                  </span>
+                </div>
+
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  {edu.description}
+                </p>
+
+                <div className="inline-flex items-center space-x-2 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-3.5 py-2 rounded-xl border border-emerald-500/20">
+                  <Award size={16} />
+                  <span>{edu.grade}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }

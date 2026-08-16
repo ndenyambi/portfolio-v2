@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { ArrowRight, CheckCircle2, Award, Briefcase, GraduationCap, Building2 } from 'lucide-react';
 
 interface AboutScreenProps {
   lang: string;
@@ -12,76 +13,117 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
   const t = useTranslations('about');
 
   const metrics = [
-    { number: '6+', label: t('metrics.years') },
-    { number: '2,500+', label: t('metrics.users') },
-    { number: '7+', label: t('metrics.events') },
-    { number: 'MTech', label: t('metrics.distinction') },
+    { number: '6+', label: t('metrics.years'), icon: <Briefcase size={20} className="text-indigo-400" /> },
+    { number: '2,500+', label: t('metrics.users'), icon: <Building2 size={20} className="text-purple-400" /> },
+    { number: '7+', label: t('metrics.events'), icon: <Award size={20} className="text-amber-400" /> },
+    { number: 'MTech', label: t('metrics.distinction'), icon: <GraduationCap size={20} className="text-emerald-400" /> },
   ];
 
-  const highlights = t.raw('highlights') as string[];
+  const highlights = (t.raw('highlights') as string[]) || [];
 
   return (
-    <>
-      {/* ── Page Header ── */}
-      <div className="border-b border-gray-200 py-10 sm:py-14">
-        <div className="container">
-          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
-          <p className="text-base text-gray-500">{t('subheading')}</p>
+    <div className="pt-24 space-y-16 pb-20">
+      {/* ── Page Header Banner ── */}
+      <section className="relative py-12 border-b border-white/5 bg-slate-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+              <span>Biography & Background</span>
+            </div>
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+              {t('heading')}
+            </h1>
+            <p className="text-lg text-slate-400">{t('subheading')}</p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="about-grid">
-            {/* ── Left: Text ── */}
-            <div>
-              <p className="mb-5">{t('bio_1')}</p>
-              <p className="mb-5">{t('bio_2')}</p>
-              <p className="mb-8">{t('bio_3')}</p>
+      {/* ── Bio & Highlights Section ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Text Column */}
+          <div className="lg:col-span-7 space-y-8">
+            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+              <p>{t('bio_1')}</p>
+              <p>{t('bio_2')}</p>
+              <p>{t('bio_3')}</p>
+            </div>
 
-              {/* Metrics */}
-              <div className="about-metrics">
-                {metrics.map((m) => (
-                  <div className="about-metric" key={m.label}>
-                    <span className="about-metric-number">{m.number}</span>
-                    <span className="about-metric-label">{m.label}</span>
+            {/* Metrics Grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {metrics.map((m) => (
+                <div key={m.label} className="glass-panel p-5 rounded-2xl border border-white/5 space-y-2 text-center flex flex-col items-center justify-center">
+                  <div className="p-2 rounded-xl bg-white/5 border border-white/10 mb-1">
+                    {m.icon}
+                  </div>
+                  <span className="text-2xl sm:text-3xl font-black text-white">{m.number}</span>
+                  <span className="text-xs text-slate-400 font-medium">{m.label}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Highlights List */}
+            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
+              <h2 className="text-2xl font-bold text-white tracking-tight">{t('highlights_title')}</h2>
+              <div className="space-y-4">
+                {highlights.map((item, idx) => (
+                  <div key={idx} className="flex items-start space-x-3 text-slate-300 text-sm sm:text-base">
+                    <CheckCircle2 size={20} className="text-indigo-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </div>
                 ))}
               </div>
-
-              {/* Highlights */}
-              <div className="mt-8">
-                <h2 className="mb-4 text-lg font-bold">{t('highlights_title')}</h2>
-                <ul className="about-highlights">
-                  {highlights.map((h, i) => (
-                    <li key={i}>{h}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href={`/${lang}/events`} className="btn btn-primary">
-                  {t('cta_events')}
-                </Link>
-                <Link href={`/${lang}/contact`} className="btn btn-secondary">
-                  {t('cta_contact')}
-                </Link>
-              </div>
             </div>
 
-            {/* ── Right: Photo ── */}
-            <div className="about-photo-wrap">
-              <Image
-                src="/images/nde_in_office.jpeg"
-                alt="Nfor Nde Nyambi, Senior Software Engineer and CEO of NdeTek, photographed in office"
-                width={320}
-                height={420}
-                className="about-photo aspect-[3/4] h-auto w-full rounded-xl border border-gray-200 object-cover object-top"
-              />
+            {/* Actions */}
+            <div className="flex flex-wrap gap-4 pt-2">
+              <Link
+                href={`/${lang}/events`}
+                className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2"
+              >
+                <span>{t('cta_events')}</span>
+                <ArrowRight size={18} />
+              </Link>
+              <Link
+                href={`/${lang}/contact`}
+                className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5"
+              >
+                {t('cta_contact')}
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Profile Photo Column */}
+          <div className="lg:col-span-5">
+            <div className="sticky top-28 space-y-6">
+              <div className="relative group">
+                <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+
+                <div className="relative glass-panel p-3 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+                  <Image
+                    src="/images/nde_in_office.jpeg"
+                    alt="Nfor Nde Nyambi — Senior Software Engineer and CEO of NdeTek"
+                    width={400}
+                    height={520}
+                    className="rounded-2xl w-full h-[450px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                    priority
+                  />
+                </div>
+              </div>
+
+              <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 text-center">
+                <h3 className="text-lg font-bold text-white">Nfor Nde Nyambi</h3>
+                <p className="text-xs text-indigo-400 font-semibold uppercase tracking-wider">
+                  Senior Full Stack Software Engineer & CEO
+                </p>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Based in Buea, South West Region, Cameroon. Founder of NdeTek & MTech Graduate from University of Buea.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

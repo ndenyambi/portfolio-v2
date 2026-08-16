@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Phone, Mail, MapPin, ArrowRight } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowRight, MessageSquare } from 'lucide-react';
 
 const LinkedinIcon = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -28,7 +28,7 @@ interface ContactScreenProps {
 const channels = [
   {
     key: 'phone',
-    icon: <Phone size={22} />,
+    icon: <Phone size={22} className="text-emerald-400" />,
     labelKey: 'phone_label',
     value: '+237 6 75 87 40 66',
     href: 'tel:+237675874066',
@@ -36,7 +36,7 @@ const channels = [
   },
   {
     key: 'email',
-    icon: <Mail size={22} />,
+    icon: <Mail size={22} className="text-indigo-400" />,
     labelKey: 'email_label',
     value: 'nfornde8@gmail.com',
     href: 'mailto:nfornde8@gmail.com',
@@ -65,7 +65,7 @@ const channels = [
   },
   {
     key: 'location',
-    icon: <MapPin size={22} />,
+    icon: <MapPin size={22} className="text-purple-400" />,
     labelKey: 'location_label',
     valueKey: 'location_value',
   },
@@ -75,57 +75,70 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
   const t = useTranslations('contact');
 
   return (
-    <>
-      {/* ── Page Header ── */}
-      <div className="border-b border-gray-200 py-10 sm:py-14">
-        <div className="container">
-          <h1 className="mb-2 text-2xl font-extrabold sm:text-3xl">{t('heading')}</h1>
-          <p className="max-w-xl text-base text-gray-500">{t('subheading')}</p>
+    <div className="pt-24 space-y-16 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Banner Header */}
+      <section className="relative py-12 border-b border-white/5 bg-slate-900/40 rounded-3xl">
+        <div className="max-w-3xl space-y-3 px-6 sm:px-8">
+          <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+            <MessageSquare size={14} />
+            <span>Direct Reach Out</span>
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            {t('heading')}
+          </h1>
+          <p className="text-lg text-slate-400 leading-relaxed">{t('subheading')}</p>
         </div>
-      </div>
+      </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="contact-grid">
-            {channels.map((ch) => {
-              const value = ch.valueKey ? t(ch.valueKey as Parameters<typeof t>[0]) : ch.value!;
-              return (
-                <div key={ch.key} className="contact-channel">
-                  <div className="contact-channel-icon">
-                    {ch.icon}
-                  </div>
-                  <div className="contact-channel-label">{t(ch.labelKey as Parameters<typeof t>[0])}</div>
+      {/* Direct Contact Cards Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {channels.map((ch) => {
+          const value = ch.valueKey ? t(ch.valueKey as Parameters<typeof t>[0]) : ch.value!;
+          return (
+            <div
+              key={ch.key}
+              className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover flex flex-col justify-between space-y-6"
+            >
+              <div className="space-y-4">
+                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200">
+                  {ch.icon}
+                </div>
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    {t(ch.labelKey as Parameters<typeof t>[0])}
+                  </p>
                   {ch.href ? (
                     <a
                       href={ch.href}
                       target={ch.href.startsWith('http') ? '_blank' : undefined}
                       rel={ch.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="contact-channel-value"
-                      aria-label={`${t(ch.labelKey as Parameters<typeof t>[0])}: ${value}`}
+                      className="text-lg font-bold text-white hover:text-indigo-400 transition-colors block mt-1 break-all"
                     >
                       {value}
                     </a>
                   ) : (
-                    <span className="contact-channel-value font-semibold text-gray-900">
-                      {value}
-                    </span>
-                  )}
-                  {ch.cta && (
-                    <a
-                      href={ch.cta.href}
-                      target={ch.cta.href.startsWith('http') ? '_blank' : undefined}
-                      rel={ch.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="contact-cta-link"
-                    >
-                      {t(ch.cta.label as Parameters<typeof t>[0])} <ArrowRight size={14} />
-                    </a>
+                    <p className="text-lg font-bold text-white mt-1">{value}</p>
                   )}
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    </>
+              </div>
+
+              {ch.cta && (
+                <div className="pt-2">
+                  <a
+                    href={ch.cta.href}
+                    target={ch.cta.href.startsWith('http') ? '_blank' : undefined}
+                    rel={ch.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-indigo-400 hover:text-indigo-300 transition-colors"
+                  >
+                    <span>{t(ch.cta.label as Parameters<typeof t>[0])}</span>
+                    <ArrowRight size={14} />
+                  </a>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }

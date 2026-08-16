@@ -52,104 +52,76 @@ export default function Footer({ lang }: FooterProps) {
   ];
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-900 text-slate-400">
-      {/* ── Main Footer Content ── */}
-      <div className="container py-12 sm:py-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-
-          {/* Column 1: Brand */}
-          <div>
-            <Link href={`/${lang}`} className="mb-4 inline-flex items-center gap-3 no-underline">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-blue-600 text-xl font-extrabold text-white">
+    <footer className="relative border-t border-white/5 bg-[#020617] py-16 z-10 overflow-hidden text-slate-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          {/* Branding */}
+          <div className="space-y-4">
+            <Link href={`/${lang}`} className="flex items-center space-x-3 text-xl font-bold tracking-wider text-white">
+              <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white font-black shadow-lg shadow-indigo-500/20">
                 N
               </span>
-              <span className="text-[1.1rem] font-extrabold tracking-tight text-white">
-                NDE NYAMBI
-              </span>
+              <span className="font-extrabold tracking-tight">NDE NYAMBI</span>
             </Link>
-            <p className="mb-5 max-w-[260px] text-sm leading-relaxed text-slate-400">
-              {t('tagline')}
+            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+              Senior Full Stack Engineer developing exceptional, high-performance web systems and AI-powered education solutions. Founder & CEO of NdeTek.
             </p>
-            {/* Social icons */}
-            <div className="flex items-center gap-2.5">
+          </div>
+
+          {/* Navigation Links */}
+          <div>
+            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
+              Navigation
+            </h4>
+            <ul className="space-y-3">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-slate-400 hover:text-white transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Connect & Socials */}
+          <div>
+            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
+              Connect
+            </h4>
+            <div className="flex space-x-3 mb-4">
               {socials.map(({ href, label, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.07] text-slate-300 transition-all hover:bg-blue-600 hover:text-white"
+                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-indigo-600/30 hover:text-indigo-400 border border-white/10 flex items-center justify-center text-slate-400 transition-all duration-300 transform hover:-translate-y-1"
                   aria-label={label}
                 >
                   <Icon />
                 </a>
               ))}
             </div>
+            <p className="text-xs text-slate-500">
+              Available for contract, fractional tech leadership & full-time roles.
+            </p>
           </div>
-
-          {/* Column 2: Navigation */}
-          <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">
-              Navigation
-            </h3>
-            <nav className="flex flex-col gap-2.5">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-slate-400 no-underline transition-colors hover:text-white"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
-          {/* Column 3: Contact snapshot */}
-          <div>
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-500">
-              Contact
-            </h3>
-            <div className="flex flex-col gap-2.5 text-sm text-slate-400">
-              <a href="mailto:nfornde8@gmail.com" className="no-underline transition-colors hover:text-white">
-                nfornde8@gmail.com
-              </a>
-              <a href="https://wa.me/237675874066" target="_blank" rel="noopener noreferrer" className="no-underline transition-colors hover:text-white">
-                +237 6 75 87 40 66
-              </a>
-              <span className="text-slate-500">Buea, Cameroon</span>
-            </div>
-
-            <div className="mt-6">
-              <a
-                href="https://wa.me/237675874066"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white no-underline transition-colors hover:bg-blue-700"
-              >
-                Get in Touch
-              </a>
-            </div>
-          </div>
-
         </div>
-      </div>
 
-      {/* ── Bottom Bar ── */}
-      <div className="border-t border-slate-800">
-        <div className="container flex flex-col items-start gap-1.5 py-4 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {year} Nfor Nde Nyambi. {t('rights')}</span>
-          <span>
+        <div className="border-t border-white/5 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+          <p>© {year} Nfor Nde Nyambi. {t('rights')}</p>
+          <p className="mt-2 sm:mt-0">
             {t('powered_by')}{' '}
             <a
               href="https://ndetek.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-blue-500 no-underline hover:text-blue-400"
+              className="text-indigo-400 font-semibold hover:underline"
             >
               NdeTek
             </a>
-          </span>
+          </p>
         </div>
       </div>
     </footer>

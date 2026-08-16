@@ -4,15 +4,17 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
 import { PortfolioEvent } from '@/lib/eventsData';
-import { 
-  ArrowLeft, 
-  Calendar, 
-  ExternalLink, 
-  Globe, 
-  Video as VideoIcon, 
-  FileText, 
-  Image as ImageIcon, 
-  Phone
+import {
+  ArrowLeft,
+  Calendar,
+  ExternalLink,
+  Globe,
+  Video as VideoIcon,
+  FileText,
+  Image as ImageIcon,
+  Phone,
+  Tag,
+  Users
 } from 'lucide-react';
 
 const LinkedinIcon = ({ size = 16 }: { size?: number }) => (
@@ -49,11 +51,11 @@ interface EventDetailScreenProps {
   lang: string;
 }
 
-const categoryColors: Record<string, string> = {
-  research: 'badge-research',
-  mentorship: 'badge-mentorship',
-  interviews: 'badge-interviews',
-  jury: 'badge-jury',
+const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
+  research: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
+  mentorship: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
+  interviews: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20' },
+  jury: { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/20' },
 };
 
 const renderLinkIcon = (type: string) => {
@@ -79,8 +81,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
   const t = useTranslations('event_detail');
   const locale = lang as 'en' | 'fr';
 
-  // Only images go into the gallery — videos are rendered exclusively by VideoPlayer below
-  const mediaItems = (event.media ?? []).filter((m) => m.type === 'image').map(m => ({
+  const mediaItems = (event.media ?? []).filter((m) => m.type === 'image').map((m) => ({
     type: m.type as 'image' | 'video',
     url: m.url,
     alt: m.alt
@@ -95,214 +96,226 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
     .split('\n\n')
     .filter((p) => p.trim().length > 0);
 
+  const categoryStyle = categoryColors[event.category] || categoryColors.research;
+
   return (
-    <>
-      {/* ── Header ── */}
-      <div className="detail-header">
-        <div className="container">
-          <div className="detail-breadcrumb">
-            <Link href={`/${lang}/events`} className="inline-flex items-center gap-1.5 font-medium">
-              <ArrowLeft size={16} /> {t('back')}
-            </Link>
+    <div className="pt-24 space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header Back Link & Meta */}
+      <div className="space-y-6 border-b border-white/5 pb-8">
+        <Link
+          href={`/${lang}/events`}
+          className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+        >
+          <ArrowLeft size={16} />
+          <span>{t('back')}</span>
+        </Link>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <span className={`text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}>
+            {event.category}
+          </span>
+          <span className="inline-flex items-center space-x-1.5 text-xs text-slate-400 font-medium">
+            <Calendar size={14} />
+            <span>{event.date}</span>
+          </span>
+        </div>
+
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+          {event.title[locale]}
+        </h1>
+
+        {event.subtitle && (
+          <p className="text-lg sm:text-xl text-slate-400 max-w-3xl leading-relaxed font-medium">
+            {event.subtitle[locale]}
+          </p>
+        )}
+      </div>
+
+      {/* Main Body Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Prose & Media */}
+        <div className="lg:col-span-8 space-y-10">
+          {/* Prose Content */}
+          <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+            {writeUpParagraphs.map((para, i) => {
+              const isHeader = para.length < 90 && !para.includes('.') && (para === para.toUpperCase() || para.endsWith(':'));
+              return isHeader ? (
+                <h3 key={i} className="text-xl font-extrabold text-white tracking-tight pt-4">
+                  {para}
+                </h3>
+              ) : (
+                <p key={i}>{para}</p>
+              );
+            })}
           </div>
 
-          <div className="detail-meta mb-5">
-            <span className={`badge ${categoryColors[event.category]}`}>
-              {event.category}
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-sm text-gray-500">
-              <Calendar size={14} /> {event.date}
-            </span>
-          </div>
+          {/* Tools Used */}
+          {event.tools && event.tools.length > 0 && (
+            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-4">
+              <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <Tag size={18} className="text-indigo-400" />
+                <span>{t('tools_used')}</span>
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {event.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="text-xs font-semibold bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-xl text-slate-300"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
-          <h1 className="detail-title">{event.title[locale]}</h1>
-          {event.subtitle && (
-            <p className="detail-subtitle">{event.subtitle[locale]}</p>
+          {/* Media Gallery (Images) */}
+          {mediaItems.length > 0 && (
+            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
+              <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
+                <ImageIcon size={20} className="text-indigo-400" />
+                <span>{t('media_title')}</span>
+              </h2>
+              <ImageGallery items={mediaItems} locale={locale} />
+            </div>
+          )}
+
+          {/* Video & Documents Section */}
+          {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
+            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-8">
+              <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
+                <VideoIcon size={20} className="text-purple-400" />
+                <span>{t('documents_title')}</span>
+              </h2>
+
+              {/* Native Videos */}
+              {videos.map((v) => (
+                <div key={v.url} className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                    <VideoIcon size={16} className="text-indigo-400" />
+                    <span>{t('video_title')} — {v.caption[locale]}</span>
+                  </h3>
+                  <VideoPlayer src={v.url} title={v.caption[locale]} />
+                </div>
+              ))}
+
+              {/* LinkedIn Embeds */}
+              {linkedinEmbeds.map((embed) => (
+                <div key={embed.url} className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                    <LinkedinIcon size={16} />
+                    <span>{t('linkedin_embed')}</span>
+                  </h3>
+                  <div className="rounded-2xl overflow-hidden border border-white/10">
+                    <iframe
+                      src={embed.url}
+                      height="400"
+                      className="w-full border-0 bg-slate-900"
+                      allowFullScreen
+                      title={embed.caption[locale]}
+                    />
+                  </div>
+                </div>
+              ))}
+
+              {/* PDFs */}
+              {pdfs.map((pdf) => (
+                <div key={pdf.url} className="space-y-3">
+                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                    <FileText size={16} className="text-indigo-400" />
+                    <span>{t('pdf_view')}</span>
+                  </h3>
+                  <PdfViewer
+                    url={pdf.url}
+                    title={pdf.caption[locale]}
+                    downloadLabel={t('pdf_download')}
+                  />
+                </div>
+              ))}
+
+              {/* PPTX Presentations */}
+              {pptxFiles.map((pptx) => (
+                <div key={pptx.url} className="space-y-3">
+                  <PptxViewer
+                    url={pptx.url}
+                    title={pptx.caption[locale]}
+                    downloadLabel={t('pptx_download')}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Right Sidebar Metadata */}
+        <div className="lg:col-span-4 space-y-6">
+          {/* External Links Card */}
+          {event.links && event.links.length > 0 && (
+            <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                {t('links')}
+              </h3>
+              <div className="space-y-2.5">
+                {event.links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-3 p-3 rounded-xl bg-white/5 hover:bg-indigo-600/20 text-slate-200 hover:text-white border border-white/5 hover:border-indigo-500/30 transition-all font-semibold text-xs"
+                  >
+                    {renderLinkIcon(link.type)}
+                    <span className="truncate">{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* References Card */}
+          {event.references && event.references.length > 0 && (
+            <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                <Users size={14} className="text-indigo-400" />
+                <span>{t('references')}</span>
+              </h3>
+              <div className="space-y-4">
+                {event.references.map((ref) => (
+                  <div key={ref.name} className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2">
+                    <p className="text-sm font-bold text-white">{ref.name}</p>
+                    <p className="text-xs text-indigo-400 font-semibold">{ref.role}</p>
+                    {ref.contact && (
+                      <a
+                        href={`tel:${ref.contact.replace(/\s/g, '')}`}
+                        className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                      >
+                        <Phone size={12} />
+                        <span>{ref.contact}</span>
+                      </a>
+                    )}
+                    {ref.socials && ref.socials.length > 0 && (
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {ref.socials.map((s) => (
+                          <a
+                            key={s.url}
+                            href={s.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white bg-white/10 px-2.5 py-1 rounded-md"
+                          >
+                            {renderSocialIcon(s.label)}
+                            <span>{s.label}</span>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           )}
         </div>
       </div>
-
-      {/* ── Body ── */}
-      <div className="section">
-        <div className="container">
-          <div className="detail-body">
-            {/* ── Main Content ── */}
-            <div>
-              {/* Write-up */}
-              <div className="detail-prose mb-10">
-                {writeUpParagraphs.map((para, i) => {
-                  const isHeader = para.length < 80 && !para.includes('.') && (para === para.toUpperCase() || para.endsWith(':'));
-                  return isHeader ? (
-                    <h3
-                      key={i}
-                      className="mb-2 mt-6 text-base font-bold text-gray-900"
-                    >
-                      {para}
-                    </h3>
-                  ) : (
-                    <p key={i}>{para}</p>
-                  );
-                })}
-              </div>
-
-              {/* ── Tools Used ── */}
-              {event.tools && event.tools.length > 0 && (
-                <div className="mb-10">
-                  <div className="divider mb-5" />
-                  <h2 className="mb-3 text-base font-bold sm:text-lg">{t('tools_used')}</h2>
-                  <div className="tool-tags">
-                    {event.tools.map((tool) => (
-                      <span key={tool} className="tool-tag">{tool}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* ── Media Gallery Section (images only) ── */}
-              {mediaItems.length > 0 && (
-                <div className="media-section mb-10">
-                  <h2 className="mb-5 flex items-center gap-2.5 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900">
-                    <ImageIcon size={18} className="shrink-0 text-blue-600" /> {t('media_title')}
-                  </h2>
-                  <ImageGallery items={mediaItems} locale={locale} />
-                </div>
-              )}
-
-              {/* ── Documents & Embeds ── */}
-              {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
-                <div className="media-section">
-                  <h2 className="mb-6 flex items-center gap-2.5 border-b border-gray-200 pb-3 text-lg font-bold text-gray-900">
-                    <VideoIcon size={18} className="shrink-0 text-blue-600" />
-                    {t('documents_title')}
-                  </h2>
-
-                  {/* Videos */}
-                  {videos.map((v) => (
-                    <div key={v.url} className="mb-6">
-                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
-                        <VideoIcon size={18} className="shrink-0 text-blue-600" /> {t('video_title')}
-                      </h3>
-                      <VideoPlayer src={v.url} title={v.caption[locale]} />
-                    </div>
-                  ))}
-
-                  {/* LinkedIn Embeds */}
-                  {linkedinEmbeds.map((embed) => (
-                    <div key={embed.url} className="mb-6">
-                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
-                        <LinkedinIcon size={18} /> {t('linkedin_embed')}
-                      </h3>
-                      <div className="linkedin-embed">
-                        <iframe
-                          src={embed.url}
-                          height="399"
-                          className="w-full border-0"
-                          allowFullScreen
-                          title={embed.caption[locale]}
-                          aria-label={embed.alt[locale]}
-                        />
-                      </div>
-                    </div>
-                  ))}
-
-                  {/* PDFs */}
-                  {pdfs.map((pdf) => (
-                    <div key={pdf.url} className="mb-6">
-                      <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-semibold text-gray-700">
-                        <FileText size={18} className="shrink-0 text-blue-600" /> {t('pdf_view')}
-                      </h3>
-                      <PdfViewer
-                        url={pdf.url}
-                        title={pdf.caption[locale]}
-                        downloadLabel={t('pdf_download')}
-                      />
-                    </div>
-                  ))}
-
-                  {/* PPTX */}
-                  {pptxFiles.map((pptx) => (
-                    <div key={pptx.url} className="mb-6">
-                      <PptxViewer
-                        url={pptx.url}
-                        title={pptx.caption[locale]}
-                        downloadLabel={t('pptx_download')}
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* ── Sidebar ── */}
-            <div className="detail-sidebar">
-              {/* Links */}
-              {event.links && event.links.length > 0 && (
-                <div className="sidebar-card">
-                  <h4>{t('links')}</h4>
-                  <div className="sidebar-links">
-                    {event.links.map((link) => (
-                      <a
-                        key={link.url}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sidebar-link"
-                        aria-label={link.label}
-                      >
-                        {renderLinkIcon(link.type)}
-                        {link.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* References */}
-              {event.references && event.references.length > 0 && (
-                <div className="sidebar-card">
-                  <h4>{t('references')}</h4>
-                  <div className="flex flex-col gap-3">
-                    {event.references.map((ref) => (
-                      <div key={ref.name} className="reference-card">
-                        <div className="reference-name">{ref.name}</div>
-                        <div className="reference-role">{ref.role}</div>
-                        {ref.contact && (
-                          <div className="reference-contact flex items-center gap-1">
-                            <Phone size={13} /> <a href={`tel:${ref.contact.replace(/\s/g, '')}`}>{ref.contact}</a>
-                          </div>
-                        )}
-                        {ref.socials && ref.socials.length > 0 && (
-                          <div className="reference-socials">
-                            {ref.socials.map((s) => (
-                              <a
-                                key={s.url}
-                                href={s.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="reference-social-link"
-                              >
-                                {renderSocialIcon(s.label)} {s.label}
-                              </a>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Category */}
-              <div className="sidebar-card">
-                <h4>{t('category_label')}</h4>
-                <span className={`badge ${categoryColors[event.category]} capitalize`}>
-                  {event.category}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
