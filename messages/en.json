@@ -28,6 +28,45 @@
       "title": "Featured Career Events & Publications",
       "view_all": "View All Events",
       "read_more": "Read more"
+    },
+    "services": {
+      "title_prefix": "What I",
+      "title_highlight": "Deliver",
+      "subtitle": "Comprehensive software engineering, AI integration, security, and hands-on technical leadership.",
+      "items": [
+        {
+          "title": "Full Stack Development",
+          "description": "End-to-end web application development using Next.js, NestJS, Laravel, and MySQL — from database design to production deployment."
+        },
+        {
+          "title": "Mobile Development",
+          "description": "Cross-platform mobile apps built with React Native, sharing a single codebase across iOS and Android without compromising on performance."
+        },
+        {
+          "title": "AI (ML & DL)",
+          "description": "Designing and integrating machine learning and deep learning models — from recommendation engines to intelligent chatbots — directly into production systems."
+        },
+        {
+          "title": "Cybersecurity",
+          "description": "Security-first engineering: secure authentication flows, vulnerability assessments, and hardening applications against common attack vectors."
+        },
+        {
+          "title": "Freelancing",
+          "description": "Available for contract and freelance engagements — building, fixing, or scaling software products for clients across industries."
+        },
+        {
+          "title": "Mentorship",
+          "description": "Guiding junior developers and career-changers through code reviews, pair programming, and structured technical mentorship."
+        },
+        {
+          "title": "IT Training",
+          "description": "Paid, structured training for individuals and teams who want to learn software engineering, web development, or a specific tech stack from the ground up."
+        }
+      ]
+    },
+    "techstack": {
+      "title": "Tools I Work With",
+      "subtitle": "Technologies and platforms I use daily to design, build, and ship production software."
     }
   },
   "about": {

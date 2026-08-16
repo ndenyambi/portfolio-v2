@@ -51,17 +51,32 @@ export default function Footer({ lang }: FooterProps) {
     { href: 'https://wa.me/237675874066', label: 'WhatsApp', Icon: WhatsAppIcon },
   ];
 
+  const expertise = [
+    'Full Stack Development',
+    'Mobile Development',
+    'AI / ML & DL',
+    'Cybersecurity',
+    'Freelancing',
+    'Mentorship',
+    'IT Training',
+  ];
+
   return (
     <footer className="relative border-t border-white/5 bg-[#020617] py-16 z-10 overflow-hidden text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Branding */}
-          <div className="space-y-4">
-            <Link href={`/${lang}`} className="flex items-center space-x-3 text-xl font-bold tracking-wider text-white">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white font-black shadow-lg shadow-indigo-500/20">
+          <div className="space-y-4 lg:col-span-1">
+            <Link href={`/${lang}`} className="flex items-center space-x-3">
+              <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white font-black shadow-lg shadow-indigo-500/20 shrink-0">
                 N
               </span>
-              <span className="font-extrabold tracking-tight">NDE NYAMBI</span>
+              <span className="flex flex-col leading-tight">
+                <span className="text-xl font-extrabold tracking-wider text-white">NDE NYAMBI</span>
+                <span className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">
+                  Engineer & Founder
+                </span>
+              </span>
             </Link>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
               Senior Full Stack Engineer developing exceptional, high-performance web systems and AI-powered education solutions. Founder & CEO of NdeTek.
@@ -82,6 +97,23 @@ export default function Footer({ lang }: FooterProps) {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Core Expertise */}
+          <div>
+            <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
+              Core Expertise
+            </h4>
+            <div className="flex flex-wrap gap-2">
+              {expertise.map((item) => (
+                <span
+                  key={item}
+                  className="text-[11px] font-medium text-slate-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-lg"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Connect & Socials */}

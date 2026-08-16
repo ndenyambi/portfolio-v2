@@ -2,6 +2,8 @@ export interface PortfolioEvent {
   id: string;
   category: 'research' | 'mentorship' | 'interviews' | 'jury';
   date: string;
+  /** ISO date (YYYY-MM-DD) used purely for sorting events latest-first. */
+  dateSort: string;
   title: {
     en: string;
     fr: string;
@@ -45,11 +47,12 @@ export interface PortfolioEvent {
   }[];
 }
 
-export const portfolioEvents: PortfolioEvent[] = [
+const rawPortfolioEvents = [
   {
     id: 'mtech-defence',
     category: 'research',
     date: 'July 29, 2026',
+    dateSort: '2026-07-29',
     title: {
       en: 'Defence of Master of Technology (MTech) in Software Engineering - University of Buea',
       fr: 'Soutenance de Master of Technology (MTech) en Génie Logiciel - Université de Buea',
@@ -317,6 +320,7 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
     id: 'odc-php-training',
     category: 'mentorship',
     date: 'August 4, 2026',
+    dateSort: '2026-08-04',
     title: {
       en: 'Leading PHP & MySQL Backend Training at Orange Digital Center',
       fr: 'Formation de développement Backend PHP & MySQL au Centre Digital Orange',
@@ -535,6 +539,7 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
     id: 'odc-internship-first-ever',
     category: 'mentorship',
     date: 'August 8, 2023',
+    dateSort: '2023-08-08',
     title: {
       en: 'Co-Coordinating the 1st Ever Internship Program at Orange Digital Center',
       fr: 'Co-coordination de la toute 1ère promotion de stage au Centre Digital Orange',
@@ -671,6 +676,7 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
     id: 'crtv-techfusion-interview',
     category: 'interviews',
     date: 'April - June 2025',
+    dateSort: '2025-06-30',
     title: {
       en: 'TechFusion Broadcast Interview on CRTV - CEO of NdeTek (Nfor Nde Nyambi)',
       fr: 'Interview TV sur TechFusion (CRTV) - PDG de NdeTek (Nfor Nde Nyambi)',
@@ -760,6 +766,7 @@ L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et anim
     id: 'interview-nel-smith',
     category: 'interviews',
     date: 'March 2026',
+    dateSort: '2026-03-15',
     title: {
       en: 'Executive Interview with Eyong Nelvine (Nel Smith) at Wandaprep',
       fr: 'Interview Executive avec Eyong Nelvine (Nel Smith) à Wandaprep',
@@ -850,6 +857,7 @@ L'intégralité de la conversation a été publiée sous forme de vidéo LinkedI
     id: 'interview-emmanuella-curioscope',
     category: 'interviews',
     date: 'May 28, 2026',
+    dateSort: '2026-05-28',
     title: {
       en: 'The Curioscope Magazine Interview: "Success Is Not a Straight Line"',
       fr: 'Interview Magazine The Curioscope: "Le Succès N\'est Pas Une Ligne Droite"',
@@ -937,6 +945,7 @@ The Curioscope situe NdeTek Papers dans un mouvement plus large au sein du syst�
     id: 'odc-hackathon-jury',
     category: 'jury',
     date: 'June 18 - 20, 2026',
+    dateSort: '2026-06-20',
     title: {
       en: 'Jury Member at Orange Cameroun "Let\'s Code for the Planet" Hackathon',
       fr: 'Membre du Jury au Hackathon Orange Cameroun "Let\'s Code for the Planet"',
@@ -1061,7 +1070,18 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
       },
     ],
   },
-];
+].sort((a, b) => b.dateSort.localeCompare(a.dateSort)) as PortfolioEvent[];
+
+export const portfolioEvents: PortfolioEvent[] = rawPortfolioEvents;
+
+export function slugifyForFilename(text: string): string {
+  return text
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '') // strip accents
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-');
+}
 
 export function getEventById(id: string): PortfolioEvent | undefined {
   return portfolioEvents.find((evt) => evt.id === id);

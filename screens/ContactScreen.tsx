@@ -83,7 +83,7 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
             <MessageSquare size={14} />
             <span>Direct Reach Out</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
             {t('heading')}
           </h1>
           <p className="text-lg text-slate-400 leading-relaxed">{t('subheading')}</p>

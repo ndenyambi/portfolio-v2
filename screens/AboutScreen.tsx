@@ -30,7 +30,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
               <span>Biography & Background</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
               {t('heading')}
             </h1>
             <p className="text-lg text-slate-400">{t('subheading')}</p>
@@ -76,17 +76,17 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             </div>
 
             {/* Actions */}
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <Link
                 href={`/${lang}/events`}
-                className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2"
+                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2"
               >
                 <span>{t('cta_events')}</span>
                 <ArrowRight size={18} />
               </Link>
               <Link
                 href={`/${lang}/contact`}
-                className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5"
+                className="w-full sm:w-auto text-center px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5"
               >
                 {t('cta_contact')}
               </Link>
@@ -114,7 +114,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 text-center">
                 <h3 className="text-lg font-bold text-white">Nfor Nde Nyambi</h3>
                 <p className="text-xs text-indigo-400 font-semibold uppercase tracking-wider">
-                  Senior Full Stack Software Engineer & CEO
+                  Engineer & Founder
                 </p>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   Based in Buea, South West Region, Cameroon. Founder of NdeTek & MTech Graduate from University of Buea.

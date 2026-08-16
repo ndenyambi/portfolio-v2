@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { PortfolioEvent } from '@/lib/eventsData';
+import { PortfolioEvent, slugifyForFilename } from '@/lib/eventsData';
 import {
   ArrowLeft,
   Calendar,
@@ -99,7 +99,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
   const categoryStyle = categoryColors[event.category] || categoryColors.research;
 
   return (
-    <div className="pt-24 space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-28 sm:pt-32 space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header Back Link & Meta */}
       <div className="space-y-6 border-b border-white/5 pb-8">
         <Link
@@ -229,6 +229,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     url={pdf.url}
                     title={pdf.caption[locale]}
                     downloadLabel={t('pdf_download')}
+                    fileName={`Nfor-Nde-Nyambi-${slugifyForFilename(pdf.caption.en)}`}
                   />
                 </div>
               ))}
@@ -240,6 +241,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     url={pptx.url}
                     title={pptx.caption[locale]}
                     downloadLabel={t('pptx_download')}
+                    fileName={`Nfor-Nde-Nyambi-${slugifyForFilename(pptx.caption.en)}`}
                   />
                 </div>
               ))}

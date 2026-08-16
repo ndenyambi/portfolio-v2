@@ -12,17 +12,22 @@ interface PdfViewerProps {
   url: string;
   title?: string;
   downloadLabel?: string;
+  /** Descriptive filename (without extension) used for the downloaded file. */
+  fileName?: string;
 }
 
-export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }: PdfViewerProps) {
+export default function PdfViewer({ url, title, downloadLabel = 'Download PDF', fileName }: PdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [containerWidth, setContainerWidth] = useState(600);
 
-  // Route URL through media streaming API
-  const streamUrl = url.startsWith('/media') ? `/api/video?path=${encodeURIComponent(url)}` : url;
+  // Route local file paths through the media streaming API, with a
+  // descriptive filename so downloads don't show up as "media.pdf".
+  const streamUrl = url.startsWith('/media')
+    ? `/api/media?path=${encodeURIComponent(url)}${fileName ? `&name=${encodeURIComponent(fileName)}` : ''}`
+    : url;
 
   const onDocumentLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
     setNumPages(numPages);
@@ -42,35 +47,35 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
   }, []);
 
   return (
-    <div className="pdf-viewer" role="region" aria-label={title ?? 'PDF Document Viewer'}>
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-950" role="region" aria-label={title ?? 'PDF Document Viewer'}>
       {/* Toolbar */}
-      <div className="pdf-toolbar">
-        <div className="pdf-toolbar-controls">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-white/5 px-4 py-3">
+        <div className="flex items-center gap-3">
           <button
-            className="pdf-page-btn"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             disabled={currentPage <= 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
           >
-            <ChevronLeft size={16} /> Prev
+            <ChevronLeft size={14} /> Prev
           </button>
-          <span className="pdf-page-info">
+          <span className="text-xs font-medium text-slate-400">
             {loading ? '…' : `${currentPage} / ${numPages}`}
           </span>
           <button
-            className="pdf-page-btn"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
             disabled={currentPage >= numPages}
             onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
             aria-label="Next page"
           >
-            Next <ChevronRight size={16} />
+            Next <ChevronRight size={14} />
           </button>
         </div>
 
         <a
           href={streamUrl}
           download
-          className="btn btn-secondary px-3 py-1.5 text-[0.78rem]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-600/20 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition-colors hover:bg-indigo-600/30 hover:text-white"
           aria-label={downloadLabel}
         >
           <Download size={14} /> {downloadLabel}
@@ -78,7 +83,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
       </div>
 
       {/* PDF Canvas or Fallback iframe */}
-      <div className="pdf-canvas-area" ref={containerRef}>
+      <div className="flex justify-center bg-slate-900/60 p-4" ref={containerRef}>
         {error ? (
           <div className="h-[600px] w-full">
             <iframe
@@ -95,7 +100,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF' }
             onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={onDocumentLoadError}
             loading={
-              <div className="flex items-center justify-center gap-2 p-10 text-center text-gray-500">
+              <div className="flex items-center justify-center gap-2 p-10 text-center text-slate-400">
                 <FileText size={20} className="animate-pulse" /> Loading PDF Document…
               </div>
             }

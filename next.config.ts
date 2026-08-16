@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
     localPatterns: [
       {
-        pathname: "/api/video",
+        pathname: "/api/media",
       },
       {
         pathname: "/images/**",

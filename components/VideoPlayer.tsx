@@ -8,11 +8,11 @@ interface VideoPlayerProps {
 
 export default function VideoPlayer({ src, title, poster }: VideoPlayerProps) {
   const streamUrl = src.startsWith('/media')
-    ? `/api/video?path=${encodeURIComponent(src)}`
+    ? `/api/media?path=${encodeURIComponent(src)}`
     : src;
   const posterUrl = poster
     ? poster.startsWith('/media')
-      ? `/api/video?path=${encodeURIComponent(poster)}`
+      ? `/api/media?path=${encodeURIComponent(poster)}`
       : poster
     : undefined;
 

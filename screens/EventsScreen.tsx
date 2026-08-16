@@ -62,7 +62,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
             <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
               <span>Public Accomplishments & Activities</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
               {t('heading')}
             </h1>
             <p className="text-lg text-slate-400 max-w-2xl">{t('subheading')}</p>
@@ -93,7 +93,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
           {paginatedEvents.map((event) => {
             const categoryStyle = categoryColors[event.category] || categoryColors.research;
             const coverSrc = event.featuredImage
-              ? (event.featuredImage.startsWith('/media') ? `/api/video?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage)
+              ? (event.featuredImage.startsWith('/media') ? `/api/media?path=${encodeURIComponent(event.featuredImage)}` : event.featuredImage)
               : undefined;
 
             return (

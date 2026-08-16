@@ -41,7 +41,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
   };
 
   const getItemUrl = (url: string) =>
-    url.startsWith('/media') ? `/api/video?path=${encodeURIComponent(url)}` : url;
+    url.startsWith('/media') ? `/api/media?path=${encodeURIComponent(url)}` : url;
 
   const getAlt = (item: GalleryItem) => item.alt[locale] ?? item.alt.en;
 
@@ -53,7 +53,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
         {/* Left Column: First Primary Item */}
         <div
           onClick={() => openLightbox(0)}
-          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-gray-200 bg-slate-900 sm:h-72 md:h-80"
+          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-white/10 bg-slate-900 sm:h-72 md:h-80"
         >
           {firstItem.type === 'video' ? (
             <div className="flex h-full w-full items-center justify-center bg-slate-950 text-white">
@@ -86,7 +86,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                 <div
                   key={item.url + idx}
                   onClick={() => openLightbox(itemIndex)}
-                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-gray-200 bg-slate-900"
+                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-slate-900"
                 >
                   <Image
                     src={getItemUrl(item.url)}
@@ -110,13 +110,17 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
       {/* Lightbox Overlay */}
       {lightboxIndex !== null && (
         <div
-          className="lightbox-overlay"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
         >
-          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button className="lightbox-close" onClick={closeLightbox} aria-label="Close lightbox">
+          <div className="relative flex max-w-full flex-col items-center" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="absolute -top-12 right-0 flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10"
+              onClick={closeLightbox}
+              aria-label="Close lightbox"
+            >
               <X size={22} />
             </button>
 
@@ -136,17 +140,23 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                 alt={getAlt(items[lightboxIndex])}
                 width={1200}
                 height={900}
-                className="lightbox-img max-h-[80vh] max-w-[88vw] rounded-lg object-contain"
+                className="max-h-[80vh] max-w-[88vw] rounded-lg object-contain"
               />
             )}
 
             {items.length > 1 && (
-              <div className="lightbox-nav mt-3">
-                <button className="lightbox-btn" onClick={prev}>
+              <div className="mt-4 flex items-center gap-4">
+                <button
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                  onClick={prev}
+                >
                   <ChevronLeft size={16} /> {t('prev')}
                 </button>
-                <span className="lightbox-counter">{lightboxIndex + 1} / {items.length}</span>
-                <button className="lightbox-btn" onClick={next}>
+                <span className="text-xs font-medium text-slate-400">{lightboxIndex + 1} / {items.length}</span>
+                <button
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                  onClick={next}
+                >
                   {t('next')} <ChevronRight size={16} />
                 </button>
               </div>

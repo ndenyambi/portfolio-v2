@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
-function resolveFilePath(videoPathRel: string) {
+function resolveFilePath(mediaPathRel: string) {
   // Sanitize path to prevent directory traversal
-  const cleanPath = path.normalize(videoPathRel).replace(/^(\.\.[\/\\])+/, '');
+  const cleanPath = path.normalize(mediaPathRel).replace(/^(\.\.[\/\\])+/, '');
   // Map /media/... or relative paths to private_media directory
   const relativeSubPath = cleanPath.startsWith('media/')
     ? cleanPath.substring(6)
@@ -28,22 +28,43 @@ function getContentType(filePath: string) {
   return 'application/octet-stream';
 }
 
+/**
+ * Builds a safe Content-Disposition value. Callers can pass ?name=<label>
+ * (without extension) to get a descriptive filename, e.g.
+ * "Nfor-Nde-Nyambi-MTech-Thesis-Presentation.pptx" instead of the generic
+ * on-disk filename. Falls back to the real file's basename.
+ *
+ * Always "attachment": this only affects direct navigation / <a download>
+ * clicks. <img>/<video src> and react-pdf's fetch() both load the resource
+ * directly and ignore Content-Disposition, so this is safe for inline
+ * rendering too.
+ */
+function buildContentDisposition(filePath: string, requestedName: string | null) {
+  const ext = path.extname(filePath);
+  const rawName = requestedName ? `${requestedName}${ext}` : path.basename(filePath);
+  // Strip characters that are unsafe in a filename / header value
+  const safeName = rawName.replace(/["\r\n]/g, '').replace(/[/\\]/g, '-');
+  const encoded = encodeURIComponent(safeName);
+  return `attachment; filename="${safeName}"; filename*=UTF-8''${encoded}`;
+}
+
 // Some browsers (notably Safari/iOS) probe media with a HEAD request before
 // issuing ranged GETs. Without this, that probe 405s and playback silently
 // falls back to a bare, dimension-less control bar.
 export async function HEAD(request: NextRequest) {
   const url = new URL(request.url);
-  const videoPathRel = url.searchParams.get('path');
-  if (!videoPathRel) {
+  const mediaPathRel = url.searchParams.get('path');
+  if (!mediaPathRel) {
     return new NextResponse(null, { status: 400 });
   }
 
-  const filePath = resolveFilePath(videoPathRel);
+  const filePath = resolveFilePath(mediaPathRel);
   if (!fs.existsSync(filePath)) {
     return new NextResponse(null, { status: 404 });
   }
 
   const stat = fs.statSync(filePath);
+  const name = url.searchParams.get('name');
   return new NextResponse(null, {
     status: 200,
     headers: {
@@ -51,19 +72,20 @@ export async function HEAD(request: NextRequest) {
       'Content-Type': getContentType(filePath),
       'Accept-Ranges': 'bytes',
       'Cache-Control': 'public, max-age=3600',
+      'Content-Disposition': buildContentDisposition(filePath, name),
     },
   });
 }
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
-  const videoPathRel = url.searchParams.get('path');
+  const mediaPathRel = url.searchParams.get('path');
 
-  if (!videoPathRel) {
-    return new NextResponse('Video path missing', { status: 400 });
+  if (!mediaPathRel) {
+    return new NextResponse('Media path missing', { status: 400 });
   }
 
-  const filePath = resolveFilePath(videoPathRel);
+  const filePath = resolveFilePath(mediaPathRel);
 
   if (!fs.existsSync(filePath)) {
     return new NextResponse(`File not found`, { status: 404 });
@@ -73,6 +95,8 @@ export async function GET(request: NextRequest) {
   const fileSize = stat.size;
   const range = request.headers.get('range');
   const contentType = getContentType(filePath);
+  const name = url.searchParams.get('name');
+  const contentDisposition = buildContentDisposition(filePath, name);
 
   if (range) {
     const parts = range.replace(/bytes=/, '').split('-');
@@ -112,6 +136,7 @@ export async function GET(request: NextRequest) {
         'Content-Length': chunksize.toString(),
         'Content-Type': contentType,
         'Cache-Control': 'public, max-age=3600',
+        'Content-Disposition': contentDisposition,
       },
     });
   } else {
@@ -135,6 +160,7 @@ export async function GET(request: NextRequest) {
         'Content-Type': contentType,
         'Accept-Ranges': 'bytes',
         'Cache-Control': 'public, max-age=3600',
+        'Content-Disposition': contentDisposition,
       },
     });
   }

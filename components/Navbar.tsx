@@ -46,7 +46,7 @@ export default function Navbar({ lang }: NavbarProps) {
                 NDE NYAMBI
               </span>
               <span className="text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1">
-                Senior Engineer & Founder
+                Engineer & Founder
               </span>
             </div>
           </Link>
@@ -74,29 +74,31 @@ export default function Navbar({ lang }: NavbarProps) {
           {/* Right Action Bar (Lang Switch + CV + Mobile Menu) */}
           <div className="flex items-center space-x-4">
             {/* Language Switcher */}
-            <div className="flex items-center bg-slate-900/80 border border-white/10 rounded-full px-3 py-1.5 space-x-1 text-xs">
-              <Globe size={13} className="text-indigo-400 mr-1" />
-              <Link
-                href={lang === 'en' ? pathname : alternatePath}
-                className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
-                  lang === 'en'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {tCommon('lang_en')}
-              </Link>
-              <span className="text-slate-600">|</span>
-              <Link
-                href={lang === 'fr' ? pathname : alternatePath}
-                className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
-                  lang === 'fr'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                {tCommon('lang_fr')}
-              </Link>
+            <div className="flex items-center gap-2 bg-slate-900/80 border border-white/10 rounded-full pl-3 pr-1.5 py-1.5 text-xs">
+              <Globe size={13} className="text-indigo-400 shrink-0" />
+              <div className="flex items-center space-x-1">
+                <Link
+                  href={lang === 'en' ? pathname : alternatePath}
+                  className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                    lang === 'en'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {tCommon('lang_en')}
+                </Link>
+                <span className="text-slate-600">|</span>
+                <Link
+                  href={lang === 'fr' ? pathname : alternatePath}
+                  className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                    lang === 'fr'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {tCommon('lang_fr')}
+                </Link>
+              </div>
             </div>
 
             {/* Download CV CTA */}

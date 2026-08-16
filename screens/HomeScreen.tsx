@@ -17,8 +17,34 @@ import {
   Calendar,
   Building2,
   ExternalLink,
-  CheckCircle2
+  CheckCircle2,
+  Smartphone,
+  BrainCircuit,
+  ShieldCheck,
+  Handshake,
+  Users,
+  BookOpen,
 } from 'lucide-react';
+import {
+  SiNextdotjs,
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiNodedotjs,
+  SiNestjs,
+  SiLaravel,
+  SiPhp,
+  SiPython,
+  SiCplusplus,
+  SiWordpress,
+  SiTailwindcss,
+  SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiGit,
+  SiGithub,
+  SiLinux,
+} from 'react-icons/si';
 
 interface HomeScreenProps {
   lang: string;
@@ -49,27 +75,39 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
     { name: 'DevOps, Docker & CI/CD Pipelines', level: 80 },
   ];
 
-  const services = [
-    {
-      icon: <Code2 className="text-indigo-400" size={28} />,
-      title: 'Full Stack Software Architecture',
-      description: 'End-to-end design and implementation of high-performance web applications using Next.js, TypeScript, NestJS, and scalable databases.',
-    },
-    {
-      icon: <Cpu className="text-purple-400" size={28} />,
-      title: 'AI Chatbots & Recommendation Engines',
-      description: 'Custom machine learning models, natural language processing, and personalized recommendation systems integrated into CRM architectures.',
-    },
-    {
-      icon: <Layers className="text-pink-400" size={28} />,
-      title: 'Fractional Tech Leadership & Mentorship',
-      description: 'Directing engineering teams, establishing Agile workflows, conducting technical code reviews, and training upcoming software engineers.',
-    },
-    {
-      icon: <Globe className="text-sky-400" size={28} />,
-      title: 'EduTech Platforms & SaaS Engineering',
-      description: 'Building multi-tenant educational platforms and subscription SaaS products (such as NdeTek Papers serving 2,500+ students).',
-    },
+  const serviceIcons = [
+    { icon: Code2, color: 'text-indigo-400', bg: 'bg-indigo-500/10 border-indigo-500/20' },
+    { icon: Smartphone, color: 'text-sky-400', bg: 'bg-sky-500/10 border-sky-500/20' },
+    { icon: BrainCircuit, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
+    { icon: ShieldCheck, color: 'text-rose-400', bg: 'bg-rose-500/10 border-rose-500/20' },
+    { icon: Handshake, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
+    { icon: Users, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
+    { icon: BookOpen, color: 'text-pink-400', bg: 'bg-pink-500/10 border-pink-500/20' },
+  ];
+
+  const servicesRaw = t.raw('services.items') as { title: string; description: string }[];
+  const services = servicesRaw.map((s, idx) => ({ ...s, ...serviceIcons[idx % serviceIcons.length] }));
+
+  const techStack = [
+    { name: 'Next.js', Icon: SiNextdotjs, color: '#ffffff' },
+    { name: 'React', Icon: SiReact, color: '#61DAFB' },
+    { name: 'React Native', Icon: SiReact, color: '#61DAFB' },
+    { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
+    { name: 'JavaScript', Icon: SiJavascript, color: '#F7DF1E' },
+    { name: 'Node.js', Icon: SiNodedotjs, color: '#5FA04E' },
+    { name: 'NestJS', Icon: SiNestjs, color: '#E0234E' },
+    { name: 'Laravel', Icon: SiLaravel, color: '#FF2D20' },
+    { name: 'PHP', Icon: SiPhp, color: '#777BB4' },
+    { name: 'Python', Icon: SiPython, color: '#3776AB' },
+    { name: 'C/C++', Icon: SiCplusplus, color: '#00599C' },
+    { name: 'WordPress', Icon: SiWordpress, color: '#21759B' },
+    { name: 'Tailwind CSS', Icon: SiTailwindcss, color: '#06B6D4' },
+    { name: 'MySQL', Icon: SiMysql, color: '#4479A1' },
+    { name: 'PostgreSQL', Icon: SiPostgresql, color: '#4169E1' },
+    { name: 'MongoDB', Icon: SiMongodb, color: '#47A248' },
+    { name: 'Git', Icon: SiGit, color: '#F05032' },
+    { name: 'GitHub', Icon: SiGithub, color: '#ffffff' },
+    { name: 'Linux', Icon: SiLinux, color: '#FCC624' },
   ];
 
   return (
@@ -79,12 +117,6 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Status Pill */}
-            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-4 py-2 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-              <span>Available for Technical Leadership & Collaboration</span>
-            </div>
-
             {/* Name */}
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
               Hi, I&apos;m <span className="gradient-text">Nfor Nde Nyambi</span>
@@ -117,17 +149,17 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 justify-center lg:justify-start pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
               <Link
                 href={`/${lang}/contact`}
-                className="px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2"
+                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2"
               >
                 <span>Get In Touch</span>
                 <ArrowRight size={18} />
               </Link>
               <Link
                 href={`/${lang}/events`}
-                className="px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5"
+                className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5 text-center"
               >
                 Explore Work & Events
               </Link>
@@ -202,28 +234,57 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            What I <span className="gradient-text">Deliver</span>
+            {t('services.title_prefix')} <span className="gradient-text">{t('services.title_highlight')}</span>
           </h2>
           <p className="text-slate-400">
-            Comprehensive software engineering, AI solution architecture, and technical product leadership.
+            {t('services.subtitle')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {services.map((service, idx) => (
-            <div
-              key={idx}
-              className="glass-panel p-8 rounded-2xl border border-white/5 glass-card-hover flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                  {service.icon}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, idx) => {
+            const ServiceIcon = service.icon;
+            return (
+              <div
+                key={idx}
+                className="glass-panel p-8 rounded-2xl border border-white/5 glass-card-hover flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${service.bg}`}>
+                    <ServiceIcon className={service.color} size={26} />
+                  </div>
+                  <h3 className="text-xl font-bold text-white leading-snug">{service.title}</h3>
+                  <p className="text-slate-400 text-sm leading-relaxed">{service.description}</p>
                 </div>
-                <h3 className="text-xl font-bold text-white leading-snug">{service.title}</h3>
-                <p className="text-slate-400 text-sm leading-relaxed">{service.description}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
+        </div>
+      </section>
+
+      {/* ── 3b. Tech Stack Marquee ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            {t('techstack.title')}
+          </h2>
+          <p className="text-slate-400">
+            {t('techstack.subtitle')}
+          </p>
+        </div>
+
+        <div className="relative overflow-hidden marquee-fade">
+          <div className="flex w-max animate-marquee gap-4 py-2">
+            {[...techStack, ...techStack].map(({ name, Icon, color }, idx) => (
+              <div
+                key={`${name}-${idx}`}
+                className="glass-panel flex items-center gap-3 rounded-2xl border border-white/5 px-6 py-4 shrink-0"
+              >
+                <Icon size={26} color={color} />
+                <span className="text-sm font-semibold text-slate-200 whitespace-nowrap">{name}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -308,37 +369,6 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 </div>
               </div>
 
-              {/* Job 3: Zinger Systems */}
-              <div className="relative flex flex-col md:flex-row items-stretch">
-                <div className="w-full md:w-1/2 hidden md:block px-8"></div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
-                <div className="w-full md:w-1/2 md:px-8">
-                  <div className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all duration-300 space-y-4 shadow-xl">
-                    <div className="flex justify-between items-start flex-wrap gap-2">
-                      <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-                        <Calendar size={12} className="mr-1" /> Mar 2022 – Apr 2024
-                      </span>
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
-                        <Building2 size={12} /> Buea, Cameroon
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white">Full Stack Engineer</h3>
-                      <p className="text-indigo-400 font-semibold text-sm">Zinger Systems</p>
-                    </div>
-                    <p className="text-slate-300 text-sm leading-relaxed">
-                      Maintained River Pools (USA) production lead rotator supporting 17 franchises (5,000+ clients). Led a team building Academia V2 school SaaS adopted by 20+ schools (10,000+ students).
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {['MERN Stack', 'React', 'Node.js', 'MongoDB', 'SaaS Architecture'].map((tag) => (
-                        <span key={tag} className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-300">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="text-center mt-12">
@@ -400,7 +430,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href={`/${lang}/events/mtech-defence`}
                 className="gradient-border-btn w-full sm:w-auto text-center"
               >
-                <span className="gradient-border-btn-inner justify-center text-sm py-3 px-6">
+                <span className="gradient-border-btn-inner w-full sm:w-auto justify-center text-sm py-3 px-6">
                   <span>View Thesis & Media</span>
                   <ExternalLink size={16} />
                 </span>
@@ -446,7 +476,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     <Image
                       src={
                         event.featuredImage.startsWith('/media')
-                          ? `/api/video?path=${encodeURIComponent(event.featuredImage)}`
+                          ? `/api/media?path=${encodeURIComponent(event.featuredImage)}`
                           : event.featuredImage
                       }
                       alt={event.title[lang as 'en' | 'fr']}
@@ -506,10 +536,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               Whether you need senior software engineering expertise, AI system integration, fractional tech leadership, or strategic collaboration, feel free to reach out.
             </p>
 
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
+            <div className="pt-4 flex flex-col sm:flex-row justify-center gap-4">
               <Link
                 href={`/${lang}/contact`}
-                className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5"
+                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 text-center"
               >
                 Contact Me Now
               </Link>
@@ -517,9 +547,9 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href="https://wa.me/237675874066"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-4 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold rounded-2xl transition-all"
+                className="w-full sm:w-auto px-8 py-4 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold rounded-2xl transition-all text-center"
               >
-                Chat on WhatsApp (+237 6 75 87 40 66)
+                Chat on WhatsApp
               </a>
             </div>
           </div>

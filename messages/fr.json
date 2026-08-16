@@ -28,6 +28,45 @@
       "title": "Événements & Publications à la Une",
       "view_all": "Voir Tous les Événements",
       "read_more": "Lire la suite"
+    },
+    "services": {
+      "title_prefix": "Ce que je",
+      "title_highlight": "Livre",
+      "subtitle": "Ingénierie logicielle complète, intégration de l'IA, sécurité et leadership technique pratique.",
+      "items": [
+        {
+          "title": "Développement Full Stack",
+          "description": "Développement d'applications web de bout en bout avec Next.js, NestJS, Laravel et MySQL — de la conception de la base de données au déploiement en production."
+        },
+        {
+          "title": "Développement Mobile",
+          "description": "Applications mobiles multiplateformes développées avec React Native, avec une base de code unique pour iOS et Android, sans compromis sur la performance."
+        },
+        {
+          "title": "IA (ML & DL)",
+          "description": "Conception et intégration de modèles de machine learning et de deep learning — des moteurs de recommandation aux chatbots intelligents — directement dans des systèmes en production."
+        },
+        {
+          "title": "Cybersécurité",
+          "description": "Une ingénierie axée sur la sécurité : flux d'authentification sécurisés, évaluations de vulnérabilités et renforcement des applications contre les vecteurs d'attaque courants."
+        },
+        {
+          "title": "Freelance",
+          "description": "Disponible pour des missions en contrat ou en freelance — construire, corriger ou faire évoluer des produits logiciels pour des clients de divers secteurs."
+        },
+        {
+          "title": "Mentorat",
+          "description": "Accompagnement de développeurs juniors et de personnes en reconversion à travers des revues de code, du pair programming et un mentorat technique structuré."
+        },
+        {
+          "title": "Formation IT",
+          "description": "Formations payantes et structurées pour les individus et équipes souhaitant apprendre le génie logiciel, le développement web ou une stack technique spécifique, à partir de zéro."
+        }
+      ]
+    },
+    "techstack": {
+      "title": "Outils que J'utilise",
+      "subtitle": "Technologies et plateformes que j'utilise quotidiennement pour concevoir, construire et livrer des logiciels en production."
     }
   },
   "about": {
