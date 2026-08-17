@@ -28,7 +28,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
-              <span>Biography & Background</span>
+              <span>{t('badge')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
               {t('heading')}
@@ -102,7 +102,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                 <div className="relative glass-panel p-3 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
                   <Image
                     src="/images/nde_in_office.jpeg"
-                    alt="Nfor Nde Nyambi — Senior Software Engineer and CEO of NdeTek"
+                    alt={t('photo_alt')}
                     width={400}
                     height={520}
                     className="rounded-2xl w-full h-[450px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
@@ -114,10 +114,10 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 text-center">
                 <h3 className="text-lg font-bold text-white">Nfor Nde Nyambi</h3>
                 <p className="text-xs text-indigo-400 font-semibold uppercase tracking-wider">
-                  Engineer & Founder
+                  {t('card_slogan')}
                 </p>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Based in Buea, South West Region, Cameroon. Founder of NdeTek & MTech Graduate from University of Buea.
+                  {t('card_bio')}
                 </p>
               </div>
             </div>

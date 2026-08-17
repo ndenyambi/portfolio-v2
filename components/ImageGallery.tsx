@@ -119,7 +119,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
             <button
               className="absolute -top-12 right-0 flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10"
               onClick={closeLightbox}
-              aria-label="Close lightbox"
+              aria-label={t('close')}
             >
               <X size={22} />
             </button>

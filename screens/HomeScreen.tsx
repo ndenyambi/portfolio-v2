@@ -23,7 +23,6 @@ import {
   ShieldCheck,
   Handshake,
   Users,
-  BookOpen,
 } from 'lucide-react';
 import {
   SiNextdotjs,
@@ -60,20 +59,13 @@ const categoryColors: Record<string, { bg: string; text: string; border: string 
 export default function HomeScreen({ lang }: HomeScreenProps) {
   const t = useTranslations('home');
   const tExp = useTranslations('experience');
+  const tEvents = useTranslations('events');
 
   // Featured 3 events
   const featuredEvents = portfolioEvents.slice(0, 3);
 
-  const skills = [
-    { name: 'Next.js & React Ecosystem', level: 95 },
-    { name: 'TypeScript & JavaScript (ES6+)', level: 95 },
-    { name: 'Python, AI & Recommendation Engines', level: 90 },
-    { name: 'Node.js, Express & NestJS', level: 90 },
-    { name: 'MySQL, PostgreSQL & Prisma ORM', level: 88 },
-    { name: 'PHP & Laravel Framework', level: 85 },
-    { name: 'React Native (Mobile Development)', level: 82 },
-    { name: 'DevOps, Docker & CI/CD Pipelines', level: 80 },
-  ];
+  const skillsRaw = t.raw('skills.items') as { name: string; level: number }[];
+  const skills = skillsRaw;
 
   const serviceIcons = [
     { icon: Code2, color: 'text-indigo-400', bg: 'bg-indigo-500/10 border-indigo-500/20' },
@@ -82,7 +74,6 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
     { icon: ShieldCheck, color: 'text-rose-400', bg: 'bg-rose-500/10 border-rose-500/20' },
     { icon: Handshake, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
     { icon: Users, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
-    { icon: BookOpen, color: 'text-pink-400', bg: 'bg-pink-500/10 border-pink-500/20' },
   ];
 
   const servicesRaw = t.raw('services.items') as { title: string; description: string }[];
@@ -119,32 +110,34 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             {/* Name */}
             <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
-              Hi, I&apos;m <span className="gradient-text">Nfor Nde Nyambi</span>
+              {t('hero.greeting')} <span className="gradient-text">{t('hero.name')}</span>
             </h1>
 
             {/* Title */}
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-300">
-              Senior Software Engineer & Tech-Entrepreneur
+              {t('hero.title')}
             </h2>
 
             {/* Bio */}
             <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-              Senior Software Engineer with 6+ years of experience across JavaScript and Python ecosystems. Founder & CEO of <strong className="text-indigo-400 font-semibold">NdeTek</strong>. MTech in Software Engineering from the University of Buea (defended with Highest Distinction).
+              {t.rich('hero.bio', {
+                strong: (chunks) => <strong className="text-indigo-400 font-semibold">{chunks}</strong>,
+              })}
             </p>
 
             {/* Badges */}
             <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
               <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
                 <Briefcase size={14} className="text-indigo-400" />
-                <span>6+ Years Engineering Experience</span>
+                <span>{t('hero.badge_experience')}</span>
               </div>
               <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
                 <GraduationCap size={14} className="text-purple-400" />
-                <span>MTech in Software Engineering</span>
+                <span>{t('hero.badge_mtech')}</span>
               </div>
               <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
                 <Award size={14} className="text-amber-400" />
-                <span>Founder & CEO of NdeTek</span>
+                <span>{t('hero.badge_ceo')}</span>
               </div>
             </div>
 
@@ -154,14 +147,14 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href={`/${lang}/contact`}
                 className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2"
               >
-                <span>Get In Touch</span>
+                <span>{t('hero.cta_contact')}</span>
                 <ArrowRight size={18} />
               </Link>
               <Link
                 href={`/${lang}/events`}
                 className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5 text-center"
               >
-                Explore Work & Events
+                {t('hero.cta_events')}
               </Link>
             </div>
           </div>
@@ -176,23 +169,12 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <div className="relative glass-panel p-3 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
                 <Image
                   src="/images/nde_in_office.jpeg"
-                  alt="Nfor Nde Nyambi — Senior Software Engineer & CEO of NdeTek, Buea Cameroon"
+                  alt={t('hero.photo_alt')}
                   width={380}
                   height={460}
                   className="rounded-2xl w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[420px] object-cover object-center transform group-hover:scale-[1.02] transition-transform duration-500"
                   priority
                 />
-
-                {/* Floating pill over image */}
-                <div className="absolute bottom-6 left-6 right-6 glass-panel p-3.5 rounded-xl border border-white/15 backdrop-blur-md flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-lg bg-indigo-600/30 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold shrink-0">
-                    <Sparkles size={20} />
-                  </div>
-                  <div className="text-left overflow-hidden">
-                    <p className="text-xs font-semibold text-white truncate">NdeTek Papers Platform</p>
-                    <p className="text-[11px] text-slate-400 truncate">Serving 2,500+ University Students</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -204,10 +186,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Technical <span className="gradient-text">Expertise</span>
+              {t('skills.title_prefix')} <span className="gradient-text">{t('skills.title_highlight')}</span>
             </h2>
             <p className="text-slate-400">
-              Core technologies, languages, and frameworks leveraged to engineer high-throughput systems.
+              {t('skills.subtitle')}
             </p>
           </div>
 
@@ -293,10 +275,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Professional <span className="gradient-text">Journey</span>
+              {t('journey.title_prefix')} <span className="gradient-text">{t('journey.title_highlight')}</span>
             </h2>
             <p className="text-slate-400">
-              Key engineering positions, technical leadership, and product launches over the past 6+ years.
+              {t('journey.subtitle')}
             </p>
           </div>
 
@@ -306,68 +288,41 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
             <div className="space-y-12">
               {/* Job 1: NdeTek */}
-              <div className="relative flex flex-col md:flex-row items-stretch">
-                <div className="w-full md:w-1/2 hidden md:block px-8"></div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
-                <div className="w-full md:w-1/2 md:px-8">
-                  <div className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all duration-300 space-y-4 shadow-xl">
-                    <div className="flex justify-between items-start flex-wrap gap-2">
-                      <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-                        <Calendar size={12} className="mr-1" /> Feb 2024 – Present
-                      </span>
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
-                        <Building2 size={12} /> Buea, Cameroon
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white">Lead Full Stack Engineer & CEO</h3>
-                      <p className="text-indigo-400 font-semibold text-sm">NdeTek</p>
-                    </div>
-                    <p className="text-slate-300 text-sm leading-relaxed">
-                      Lead a 10-person engineering team building <strong className="text-white">NdeTek Papers</strong>, a platform serving 2,500+ university students across 4 universities in Cameroon with 3,000+ past exam solutions. Integrated AI to auto-generate solutions, increasing efficiency by 30%.
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {['Next.js', 'TypeScript', 'Prisma ORM', 'MySQL', 'Python AI'].map((tag) => (
-                        <span key={tag} className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-300">
-                          {tag}
+              {/* First two professional roles, pulled from the shared experience data */}
+              {(tExp.raw('jobs') as {
+                role: string; company: string; location: string; period: string; description: string; skills: string[];
+              }[]).slice(0, 2).map((job, idx) => (
+                <div key={job.company} className={`relative flex flex-col items-stretch md:flex-row ${idx === 1 ? 'md:flex-row-reverse' : ''}`}>
+                  <div className="w-full md:w-1/2 hidden md:block px-8"></div>
+                  <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
+                  <div className="w-full md:w-1/2 md:px-8">
+                    <div className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all duration-300 space-y-4 shadow-xl">
+                      <div className="flex justify-between items-start flex-wrap gap-2">
+                        <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                          <Calendar size={12} className="mr-1" /> {job.period}
                         </span>
-                      ))}
+                        <span className="text-xs text-slate-400 flex items-center gap-1">
+                          <Building2 size={12} /> {job.location}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-white">{job.role}</h3>
+                        <p className="text-indigo-400 font-semibold text-sm">{job.company}</p>
+                      </div>
+                      <p className="text-slate-300 text-sm leading-relaxed">
+                        {job.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2 pt-2">
+                        {job.skills.map((tag) => (
+                          <span key={tag} className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-300">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Job 2: Yaakyi UK */}
-              <div className="relative flex flex-col items-stretch md:flex-row-reverse">
-                <div className="w-full md:w-1/2 hidden md:block px-8"></div>
-                <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
-                <div className="w-full md:w-1/2 md:px-8">
-                  <div className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all duration-300 space-y-4 shadow-xl">
-                    <div className="flex justify-between items-start flex-wrap gap-2">
-                      <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-                        <Calendar size={12} className="mr-1" /> Jun 2023 – May 2025
-                      </span>
-                      <span className="text-xs text-slate-400 flex items-center gap-1">
-                        <Building2 size={12} /> UK (Remote)
-                      </span>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white">Full Stack Engineer</h3>
-                      <p className="text-indigo-400 font-semibold text-sm">Yaakyi UK</p>
-                    </div>
-                    <p className="text-slate-300 text-sm leading-relaxed">
-                      Delivered Kelanie Designs V2 e-commerce platform, achieving a 60% improvement in rendering performance. Built Next.js/TypeScript frontend features and integrated Strapi Headless CMS.
-                    </p>
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {['Next.js', 'TypeScript', 'Tailwind CSS', 'Strapi CMS'].map((tag) => (
-                        <span key={tag} className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-300">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              ))}
 
             </div>
 
@@ -376,7 +331,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href={`/${lang}/experience`}
                 className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
               >
-                <span>View Full Career & Educational Experience</span>
+                <span>{t('journey.view_full_history')}</span>
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -393,35 +348,25 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center space-x-2 bg-purple-500/10 text-purple-400 px-3.5 py-1.5 rounded-full border border-purple-500/20 text-xs font-semibold uppercase tracking-wider">
                 <GraduationCap size={15} />
-                <span>Academic Distinction • University of Buea</span>
+                <span>{t('thesis_spotlight.eyebrow')}</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
-                Master of Technology (MTech) Thesis Defence
+                {t('thesis_spotlight.title')}
               </h2>
               <p className="text-purple-300 font-semibold text-sm sm:text-base">
-                Defended with the Highest Distinction at College of Technology (COT) — July 29, 2026
+                {t('thesis_spotlight.defended_line')}
               </p>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Thesis Title: <em className="text-white font-medium">&ldquo;The Design and Implementation of an AI-Powered CRM Integration Chatbot, Interaction and Personalized Recommendation Engines&rdquo;</em> (EduPulse platform).
+                {t('thesis_spotlight.thesis_label')} <em className="text-white font-medium">&ldquo;{t('thesis_spotlight.thesis_title_text')}&rdquo;</em> {t('thesis_spotlight.thesis_platform_note')}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-300">
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                  <span>Highest Distinction Grade Awarded by Jury</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                  <span>Real-time AI Chatbot & CRM Synchronization</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                  <span>Built on Next.js, Prisma, MySQL & Python ML</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-                  <span>Full Thesis PDF & PPTX Presentation Available</span>
-                </div>
+                {(t.raw('thesis_spotlight.points') as string[]).map((point) => (
+                  <div key={point} className="flex items-center space-x-2">
+                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -431,7 +376,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 className="gradient-border-btn w-full sm:w-auto text-center"
               >
                 <span className="gradient-border-btn-inner w-full sm:w-auto justify-center text-sm py-3 px-6">
-                  <span>View Thesis & Media</span>
+                  <span>{t('thesis_spotlight.cta')}</span>
                   <ExternalLink size={16} />
                 </span>
               </Link>
@@ -445,10 +390,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Featured <span className="gradient-text">Events & Recognition</span>
+              {t('featured.title_prefix')} <span className="gradient-text">{t('featured.title_highlight')}</span>
             </h2>
             <p className="text-slate-400 mt-1">
-              Key milestone events, media interviews, mentorship hackathons, and thesis defense.
+              {t('featured.subtitle')}
             </p>
           </div>
 
@@ -456,7 +401,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             href={`/${lang}/events`}
             className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
           >
-            <span>View All Events ({portfolioEvents.length})</span>
+            <span>{t('featured.view_all_count', { count: portfolioEvents.length })}</span>
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -486,7 +431,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-xs">
-                      {event.category}
+                      {tEvents(`filter_${event.category}`)}
                     </div>
                   )}
 
@@ -495,7 +440,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     <span
                       className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border backdrop-blur-md ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}
                     >
-                      {event.category}
+                      {tEvents(`filter_${event.category}`)}
                     </span>
                   </div>
                 </div>
@@ -513,7 +458,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   </div>
 
                   <div className="pt-2 flex items-center text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
-                    <span>Read Full Story</span>
+                    <span>{t('featured.read_more')}</span>
                     <ArrowRight size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
@@ -530,10 +475,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Let&apos;s build something exceptional together
+              {t('final_cta.title')}
             </h2>
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              Whether you need senior software engineering expertise, AI system integration, fractional tech leadership, or strategic collaboration, feel free to reach out.
+              {t('final_cta.subtitle')}
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-4">
@@ -541,7 +486,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href={`/${lang}/contact`}
                 className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 text-center"
               >
-                Contact Me Now
+                {t('final_cta.contact_now')}
               </Link>
               <a
                 href="https://wa.me/237675874066"
@@ -549,7 +494,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold rounded-2xl transition-all text-center"
               >
-                Chat on WhatsApp
+                {t('final_cta.whatsapp')}
               </a>
             </div>
           </div>

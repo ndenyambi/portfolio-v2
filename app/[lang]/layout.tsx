@@ -3,6 +3,7 @@ import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
 
 const locales = ['en', 'fr'];
 
@@ -22,6 +23,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   return (
     <NextIntlClientProvider messages={messages} locale={lang}>
+      <JsonLd lang={lang} />
       <Navbar lang={lang} />
       <main>{children}</main>
       <Footer lang={lang} />

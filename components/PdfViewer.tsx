@@ -12,11 +12,22 @@ interface PdfViewerProps {
   url: string;
   title?: string;
   downloadLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  loadingLabel?: string;
   /** Descriptive filename (without extension) used for the downloaded file. */
   fileName?: string;
 }
 
-export default function PdfViewer({ url, title, downloadLabel = 'Download PDF', fileName }: PdfViewerProps) {
+export default function PdfViewer({
+  url,
+  title,
+  downloadLabel = 'Download PDF',
+  prevLabel = 'Prev',
+  nextLabel = 'Next',
+  loadingLabel = 'Loading PDF Document…',
+  fileName,
+}: PdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [loading, setLoading] = useState(true);
@@ -57,7 +68,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF', 
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
           >
-            <ChevronLeft size={14} /> Prev
+            <ChevronLeft size={14} /> {prevLabel}
           </button>
           <span className="text-xs font-medium text-slate-400">
             {loading ? '…' : `${currentPage} / ${numPages}`}
@@ -68,7 +79,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF', 
             onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
             aria-label="Next page"
           >
-            Next <ChevronRight size={14} />
+            {nextLabel} <ChevronRight size={14} />
           </button>
         </div>
 
@@ -101,7 +112,7 @@ export default function PdfViewer({ url, title, downloadLabel = 'Download PDF', 
             onLoadError={onDocumentLoadError}
             loading={
               <div className="flex items-center justify-center gap-2 p-10 text-center text-slate-400">
-                <FileText size={20} className="animate-pulse" /> Loading PDF Document…
+                <FileText size={20} className="animate-pulse" /> {loadingLabel}
               </div>
             }
           >

@@ -5,7 +5,10 @@
     "experience": "Expérience",
     "events": "Événements",
     "contact": "Contact",
-    "getInTouch": "Me Contacter"
+    "getInTouch": "Me Contacter",
+    "slogan": "Ingénieur & Fondateur",
+    "download_cv": "Télécharger le CV",
+    "toggle_navigation": "Basculer la navigation"
   },
   "home": {
     "meta": {
@@ -17,17 +20,22 @@
       "name": "Nfor Nde Nyambi",
       "title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
       "subtitle": "PDG & Fondateur de NdeTek",
-      "bio": "Je construis des logiciels scalables et des solutions propulsées par l'IA. Fondateur de NdeTek Papers, servant plus de 2 400 étudiants universitaires au Cameroun. Master MTech en Génie Logiciel — Université de Buea.",
-      "cta_events": "Voir Mes Travaux",
+      "bio": "Ingénieur Logiciel Senior avec plus de 6 ans d'expérience dans les écosystèmes JavaScript et Python. Fondateur et PDG de <strong>NdeTek</strong>. Titulaire d'un MTech en Génie Logiciel de l'Université de Buea (soutenu avec la plus haute distinction).",
+      "cta_events": "Découvrir mes Travaux & Événements",
       "cta_contact": "Me Contacter",
       "badge_experience": "6+ Ans d'Expérience",
-      "badge_mtech": "MTech en Génie Logiciel",
-      "badge_ceo": "PDG & Fondateur, NdeTek"
+      "badge_mtech": "MTech Génie Logiciel",
+      "badge_ceo": "Fondateur & PDG, NdeTek",
+      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior et Fondateur de NdeTek, à Buea, Cameroun"
     },
     "featured": {
       "title": "Événements & Publications à la Une",
       "view_all": "Voir Tous les Événements",
-      "read_more": "Lire la suite"
+      "read_more": "Lire la suite",
+      "title_prefix": "Événements",
+      "title_highlight": "Phares & Distinctions",
+      "subtitle": "Événements marquants, interviews médiatiques, hackathons de mentorat et soutenance de thèse.",
+      "view_all_count": "Voir Tous les Événements ({count})"
     },
     "services": {
       "title_prefix": "Ce que je",
@@ -55,18 +63,80 @@
           "description": "Disponible pour des missions en contrat ou en freelance — construire, corriger ou faire évoluer des produits logiciels pour des clients de divers secteurs."
         },
         {
-          "title": "Mentorat",
-          "description": "Accompagnement de développeurs juniors et de personnes en reconversion à travers des revues de code, du pair programming et un mentorat technique structuré."
-        },
-        {
-          "title": "Formation IT",
-          "description": "Formations payantes et structurées pour les individus et équipes souhaitant apprendre le génie logiciel, le développement web ou une stack technique spécifique, à partir de zéro."
+          "title": "Mentorat & Formation IT",
+          "description": "Accompagnement de développeurs juniors à travers des revues de code et du pair programming, ainsi que des formations payantes et structurées pour les individus et équipes souhaitant apprendre le génie logiciel ou une stack technique spécifique, à partir de zéro."
         }
       ]
     },
     "techstack": {
       "title": "Outils que J'utilise",
       "subtitle": "Technologies et plateformes que j'utilise quotidiennement pour concevoir, construire et livrer des logiciels en production."
+    },
+    "skills": {
+      "title_prefix": "Expertise",
+      "title_highlight": "Technique",
+      "subtitle": "Technologies, langages et frameworks clés utilisés pour concevoir des systèmes à haute performance.",
+      "items": [
+        {
+          "name": "Écosystème Next.js & React",
+          "level": 95
+        },
+        {
+          "name": "TypeScript & JavaScript (ES6+)",
+          "level": 95
+        },
+        {
+          "name": "Python, IA & Moteurs de Recommandation",
+          "level": 90
+        },
+        {
+          "name": "Node.js, Express & NestJS",
+          "level": 90
+        },
+        {
+          "name": "MySQL, PostgreSQL & Prisma ORM",
+          "level": 88
+        },
+        {
+          "name": "PHP & Framework Laravel",
+          "level": 85
+        },
+        {
+          "name": "React Native (Développement Mobile)",
+          "level": 82
+        },
+        {
+          "name": "DevOps, Docker & Pipelines CI/CD",
+          "level": 80
+        }
+      ]
+    },
+    "journey": {
+      "title_prefix": "Parcours",
+      "title_highlight": "Professionnel",
+      "subtitle": "Postes d'ingénierie clés, leadership technique et lancements de produits au cours des 6+ dernières années.",
+      "view_full_history": "Voir l'Historique Complet"
+    },
+    "thesis_spotlight": {
+      "eyebrow": "Distinction Académique • Université de Buea",
+      "title": "Soutenance de Thèse de Master of Technology (MTech)",
+      "defended_line": "Soutenue avec la plus haute distinction au College of Technology (COT) — 29 juillet 2026",
+      "thesis_label": "Titre de la thèse :",
+      "thesis_title_text": "Conception et mise en œuvre d'une intégration CRM propulsée par l'IA avec Chatbot, interactions et moteurs de recommandation personnalisés",
+      "thesis_platform_note": "(plateforme EduPulse)",
+      "points": [
+        "Plus haute mention accordée par le jury",
+        "Synchronisation Chatbot IA & CRM en temps réel",
+        "Construit avec Next.js, Prisma, MySQL & Python ML",
+        "Thèse complète en PDF et présentation PPTX disponibles"
+      ],
+      "cta": "Voir la Thèse & les Médias"
+    },
+    "final_cta": {
+      "title": "Construisons Quelque Chose de Grand",
+      "subtitle": "Qu'il s'agisse d'un développement full-stack, d'une intégration IA ou d'un leadership technique ponctuel — je suis prêt à vous aider à le concrétiser.",
+      "contact_now": "Me Contacter Maintenant",
+      "whatsapp": "Discuter sur WhatsApp"
     }
   },
   "about": {
@@ -93,7 +163,11 @@
       "Entrepreneuriat : Fondation et développement de NdeTek Papers à 2 400+ utilisateurs"
     ],
     "cta_events": "Voir les Événements de Carrière",
-    "cta_contact": "Me Contacter"
+    "cta_contact": "Me Contacter",
+    "badge": "Biographie & Parcours",
+    "photo_alt": "Nfor Nde Nyambi — Ingénieur Logiciel Senior et PDG de NdeTek",
+    "card_slogan": "Ingénieur & Fondateur",
+    "card_bio": "Basé à Buea, Région du Sud-Ouest, Cameroun. Fondateur de NdeTek et diplômé MTech de l'Université de Buea."
   },
   "experience": {
     "meta": {
@@ -181,7 +255,10 @@
         "grade": "Diplômé avec Mention",
         "description": "Bases solides en informatique, systèmes de bases de données, modèles de conception logicielle et méthodologies de programmation."
       }
-    ]
+    ],
+    "badge": "Parcours Professionnel & Académique",
+    "work_subtitle": "6+ Ans d'Ingénierie Commerciale & de Leadership",
+    "edu_subtitle": "Diplômes Académiques & Soutenances de Thèse"
   },
   "events": {
     "meta": {
@@ -200,7 +277,8 @@
     "of": "sur",
     "prev": "Précédent",
     "next": "Suivant",
-    "no_events": "Aucun événement trouvé pour cette catégorie."
+    "no_events": "Aucun événement trouvé pour cette catégorie.",
+    "badge": "Réalisations & Activités Publiques"
   },
   "event_detail": {
     "back": "Retour aux Événements",
@@ -217,12 +295,19 @@
     "linkedin_embed": "Regarder sur LinkedIn",
     "social_label": "Réseaux Sociaux",
     "contact_label": "Contact",
-    "category_label": "Catégorie"
+    "category_label": "Catégorie",
+    "prev_page": "Préc.",
+    "next_page": "Suiv.",
+    "loading_pdf": "Chargement du document PDF…",
+    "pptx_description": "Ce fichier de présentation est disponible au téléchargement. Ouvrez-le avec Microsoft PowerPoint, LibreOffice Impress ou Google Slides.",
+    "video_unsupported": "Votre navigateur ne prend pas en charge la lecture vidéo HTML5.",
+    "not_found_title": "Événement Introuvable | Nfor Nde Nyambi"
   },
   "gallery": {
     "play_video": "Lire la Vidéo",
     "prev": "Préc",
-    "next": "Suiv"
+    "next": "Suiv",
+    "close": "Fermer la visionneuse"
   },
   "contact": {
     "meta": {
@@ -239,13 +324,28 @@
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
     "whatsapp_cta": "Discuter sur WhatsApp",
-    "email_cta": "Envoyer un Email"
+    "email_cta": "Envoyer un Email",
+    "badge": "Contact Direct"
   },
   "footer": {
     "tagline": "Ingénieur Logiciel Senior & PDG de NdeTek",
     "rights": "Tous droits réservés.",
     "built_by": "Construit par Nfor Nde Nyambi",
-    "powered_by": "Propulsé par"
+    "powered_by": "Propulsé par",
+    "slogan": "Ingénieur & Fondateur",
+    "blurb": "Ingénieur Full Stack Senior développant des systèmes web exceptionnels et performants ainsi que des solutions éducatives propulsées par l'IA. Fondateur et PDG de NdeTek.",
+    "nav_heading": "Navigation",
+    "expertise_heading": "Expertise Principale",
+    "expertise": [
+      "Développement Full Stack",
+      "Développement Mobile",
+      "IA (ML & DL)",
+      "Cybersécurité",
+      "Freelance",
+      "Mentorat & Formation IT"
+    ],
+    "connect_heading": "Contact",
+    "availability": "Disponible pour des contrats, du leadership technique ponctuel et des postes à temps plein."
   },
   "common": {
     "lang_en": "EN",
@@ -260,5 +360,9 @@
     "view_tiktok": "TikTok",
     "open_new_tab": "Ouvrir dans un nouvel onglet",
     "download": "Télécharger"
+  },
+  "jsonld": {
+    "job_title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
+    "org_description": "Entreprise technologique proposant des solutions logicielles innovantes, dont NdeTek Papers, une plateforme EdTech au service des étudiants universitaires camerounais."
   }
 }

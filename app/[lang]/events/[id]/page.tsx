@@ -17,19 +17,25 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: EventPageProps): Promise<Metadata> {
   const { lang, id } = await params;
   const event = getEventById(id);
-
-  if (!event) return { title: 'Event Not Found' };
-
   const locale = lang as 'en' | 'fr';
+
+  if (!event) {
+    const tNotFound = await getTranslations({ locale: lang, namespace: 'event_detail' });
+    return { title: tNotFound('not_found_title') };
+  }
+
   const title = `${event.title[locale]} | Nfor Nde Nyambi`;
   const description = event.summary[locale];
+  const categoryLabel = await getTranslations({ locale: lang, namespace: 'events' });
 
   return {
     title,
     description,
     keywords: [
-      'Nfor Nde Nyambi', event.title.en,
-      event.category, 'NdeTek', 'University of Buea', 'Software Engineering Cameroon',
+      'Nfor Nde Nyambi', event.title[locale],
+      categoryLabel(`filter_${event.category}` as Parameters<typeof categoryLabel>[0]),
+      'NdeTek', lang === 'fr' ? "Université de Buea" : 'University of Buea',
+      lang === 'fr' ? 'Génie Logiciel Cameroun' : 'Software Engineering Cameroon',
       ...(event.tools ?? []),
     ],
     openGraph: {

@@ -35,7 +35,7 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
-              <span>Career History & Academics</span>
+              <span>{t('badge')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
               {t('heading')}
@@ -54,7 +54,7 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('work_title')}</h2>
-              <p className="text-xs text-slate-400">6+ Years of Commercial Engineering & Leadership</p>
+              <p className="text-xs text-slate-400">{t('work_subtitle')}</p>
             </div>
           </div>
 
@@ -109,7 +109,7 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
             </div>
             <div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('edu_title')}</h2>
-              <p className="text-xs text-slate-400">Academic Degrees & Thesis Defenses</p>
+              <p className="text-xs text-slate-400">{t('edu_subtitle')}</p>
             </div>
           </div>
 

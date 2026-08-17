@@ -10,13 +10,20 @@ export async function generateMetadata({ params }: ExperiencePageProps): Promise
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'experience.meta' });
 
+  const keywords = lang === 'fr'
+    ? [
+        'Expérience Nfor Nde Nyambi', 'CV Nfor Nde Nyambi', 'CV ingénieur logiciel Buea',
+        'Ingénieur principal NdeTek', 'MTech Université de Buea', 'Ingénieur à distance Yaakyi UK',
+      ]
+    : [
+        'Nfor Nde Nyambi experience', 'Nfor Nde Nyambi resume', 'Software engineer resume Buea',
+        'NdeTek lead engineer', 'MTech University of Buea', 'Yaakyi UK remote engineer',
+      ];
+
   return {
     title: t('title'),
     description: t('description'),
-    keywords: [
-      'Nfor Nde Nyambi experience', 'Nfor Nde Nyambi resume', 'Software engineer resume Buea',
-      'NdeTek lead engineer', 'MTech University of Buea', 'Yaakyi UK remote engineer',
-    ],
+    keywords,
     openGraph: {
       title: t('title'),
       description: t('description'),

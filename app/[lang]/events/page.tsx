@@ -10,14 +10,22 @@ export async function generateMetadata({ params }: EventsPageProps): Promise<Met
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'events.meta' });
 
+  const keywords = lang === 'fr'
+    ? [
+        'Événements de carrière Nfor Nde Nyambi', 'Soutenance MTech Université de Buea',
+        'Interview CRTV TechFusion', 'Jury hackathon Orange Digital Center',
+        'Formation PHP Buea', 'Interview NdeTek Papers Curioscope',
+      ]
+    : [
+        'Nfor Nde Nyambi career events', 'MTech defence University of Buea',
+        'CRTV TechFusion interview', 'Orange Digital Center hackathon jury',
+        'PHP training Buea', 'NdeTek Papers Curioscope interview',
+      ];
+
   return {
     title: t('title'),
     description: t('description'),
-    keywords: [
-      'Nfor Nde Nyambi career events', 'MTech defence University of Buea',
-      'CRTV TechFusion interview', 'Orange Digital Center hackathon jury',
-      'PHP training Buea', 'NdeTek Papers Curioscope interview',
-    ],
+    keywords,
     openGraph: {
       title: t('title'),
       description: t('description'),

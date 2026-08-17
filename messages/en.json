@@ -5,7 +5,10 @@
     "experience": "Experience",
     "events": "Events",
     "contact": "Contact",
-    "getInTouch": "Get in Touch"
+    "getInTouch": "Get in Touch",
+    "slogan": "Engineer & Founder",
+    "download_cv": "Download CV",
+    "toggle_navigation": "Toggle navigation"
   },
   "home": {
     "meta": {
@@ -17,17 +20,22 @@
       "name": "Nfor Nde Nyambi",
       "title": "Senior Software Engineer & Tech Entrepreneur",
       "subtitle": "CEO & Founder of NdeTek",
-      "bio": "Building scalable software and AI-powered solutions. Founder of NdeTek Papers serving 2,500+ university students across Cameroon. MTech in Software Engineering — University of Buea.",
-      "cta_events": "View My Work",
-      "cta_contact": "Get in Touch",
+      "bio": "Senior Software Engineer with 6+ years of experience across JavaScript and Python ecosystems. Founder & CEO of <strong>NdeTek</strong>. MTech in Software Engineering from the University of Buea (defended with Highest Distinction).",
+      "cta_events": "Explore Work & Events",
+      "cta_contact": "Get In Touch",
       "badge_experience": "6+ Years Experience",
-      "badge_mtech": "MTech in Software Engineering",
-      "badge_ceo": "CEO & Founder, NdeTek"
+      "badge_mtech": "MTech Software Engineering",
+      "badge_ceo": "Founder & CEO, NdeTek",
+      "photo_alt": "Nfor Nde Nyambi, Senior Software Engineer and Founder of NdeTek, in Buea, Cameroon"
     },
     "featured": {
       "title": "Featured Career Events & Publications",
       "view_all": "View All Events",
-      "read_more": "Read more"
+      "read_more": "Read more",
+      "title_prefix": "Featured",
+      "title_highlight": "Events & Recognition",
+      "subtitle": "Key milestone events, media interviews, mentorship hackathons, and thesis defense.",
+      "view_all_count": "View All Events ({count})"
     },
     "services": {
       "title_prefix": "What I",
@@ -55,18 +63,80 @@
           "description": "Available for contract and freelance engagements — building, fixing, or scaling software products for clients across industries."
         },
         {
-          "title": "Mentorship",
-          "description": "Guiding junior developers and career-changers through code reviews, pair programming, and structured technical mentorship."
-        },
-        {
-          "title": "IT Training",
-          "description": "Paid, structured training for individuals and teams who want to learn software engineering, web development, or a specific tech stack from the ground up."
+          "title": "Mentorship & IT Training",
+          "description": "Guiding junior developers through code reviews and pair programming, plus paid, structured training for individuals and teams learning software engineering or a specific tech stack from the ground up."
         }
       ]
     },
     "techstack": {
       "title": "Tools I Work With",
       "subtitle": "Technologies and platforms I use daily to design, build, and ship production software."
+    },
+    "skills": {
+      "title_prefix": "Technical",
+      "title_highlight": "Expertise",
+      "subtitle": "Core technologies, languages, and frameworks leveraged to engineer high-throughput systems.",
+      "items": [
+        {
+          "name": "Next.js & React Ecosystem",
+          "level": 95
+        },
+        {
+          "name": "TypeScript & JavaScript (ES6+)",
+          "level": 95
+        },
+        {
+          "name": "Python, AI & Recommendation Engines",
+          "level": 90
+        },
+        {
+          "name": "Node.js, Express & NestJS",
+          "level": 90
+        },
+        {
+          "name": "MySQL, PostgreSQL & Prisma ORM",
+          "level": 88
+        },
+        {
+          "name": "PHP & Laravel Framework",
+          "level": 85
+        },
+        {
+          "name": "React Native (Mobile Development)",
+          "level": 82
+        },
+        {
+          "name": "DevOps, Docker & CI/CD Pipelines",
+          "level": 80
+        }
+      ]
+    },
+    "journey": {
+      "title_prefix": "Professional",
+      "title_highlight": "Journey",
+      "subtitle": "Key engineering positions, technical leadership, and product launches over the past 6+ years.",
+      "view_full_history": "View Full Work History"
+    },
+    "thesis_spotlight": {
+      "eyebrow": "Academic Distinction • University of Buea",
+      "title": "Master of Technology (MTech) Thesis Defence",
+      "defended_line": "Defended with the Highest Distinction at College of Technology (COT) — July 29, 2026",
+      "thesis_label": "Thesis Title:",
+      "thesis_title_text": "The Design and Implementation of an AI-Powered CRM Integration Chatbot, Interaction and Personalized Recommendation Engines",
+      "thesis_platform_note": "(EduPulse platform)",
+      "points": [
+        "Highest Distinction Grade Awarded by Jury",
+        "Real-time AI Chatbot & CRM Synchronization",
+        "Built on Next.js, Prisma, MySQL & Python ML",
+        "Full Thesis PDF & PPTX Presentation Available"
+      ],
+      "cta": "View Thesis & Media"
+    },
+    "final_cta": {
+      "title": "Let's Build Something Great",
+      "subtitle": "Whether it's a full-stack build, an AI integration, or fractional technical leadership — I'm ready to help you ship it.",
+      "contact_now": "Contact Me Now",
+      "whatsapp": "Chat on WhatsApp"
     }
   },
   "about": {
@@ -93,7 +163,11 @@
       "Entrepreneurship: Founding and scaling NdeTek Papers to 2,500+ users"
     ],
     "cta_events": "View Career Events",
-    "cta_contact": "Contact Me"
+    "cta_contact": "Contact Me",
+    "badge": "Biography & Background",
+    "photo_alt": "Nfor Nde Nyambi — Senior Software Engineer and CEO of NdeTek",
+    "card_slogan": "Engineer & Founder",
+    "card_bio": "Based in Buea, South West Region, Cameroon. Founder of NdeTek & MTech Graduate from University of Buea."
   },
   "experience": {
     "meta": {
@@ -181,7 +255,10 @@
         "grade": "Graduated with Honors",
         "description": "Solid foundation in computer science principles, database systems, software design patterns, and programming methodology."
       }
-    ]
+    ],
+    "badge": "Career History & Academics",
+    "work_subtitle": "6+ Years of Commercial Engineering & Leadership",
+    "edu_subtitle": "Academic Degrees & Thesis Defenses"
   },
   "events": {
     "meta": {
@@ -200,7 +277,8 @@
     "of": "of",
     "prev": "Previous",
     "next": "Next",
-    "no_events": "No events found for this category."
+    "no_events": "No events found for this category.",
+    "badge": "Public Accomplishments & Activities"
   },
   "event_detail": {
     "back": "Back to Events",
@@ -217,12 +295,19 @@
     "linkedin_embed": "Watch on LinkedIn",
     "social_label": "Socials",
     "contact_label": "Contact",
-    "category_label": "Category"
+    "category_label": "Category",
+    "prev_page": "Prev",
+    "next_page": "Next",
+    "loading_pdf": "Loading PDF Document…",
+    "pptx_description": "This presentation file is available for download. Open it with Microsoft PowerPoint, LibreOffice Impress, or Google Slides.",
+    "video_unsupported": "Your browser does not support HTML5 video playback.",
+    "not_found_title": "Event Not Found | Nfor Nde Nyambi"
   },
   "gallery": {
     "play_video": "Play Video",
     "prev": "Prev",
-    "next": "Next"
+    "next": "Next",
+    "close": "Close lightbox"
   },
   "contact": {
     "meta": {
@@ -239,13 +324,28 @@
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
     "whatsapp_cta": "Chat on WhatsApp",
-    "email_cta": "Send Email"
+    "email_cta": "Send Email",
+    "badge": "Direct Reach Out"
   },
   "footer": {
     "tagline": "Senior Software Engineer & CEO of NdeTek",
     "rights": "All rights reserved.",
     "built_by": "Built by Nfor Nde Nyambi",
-    "powered_by": "Powered by"
+    "powered_by": "Powered by",
+    "slogan": "Engineer & Founder",
+    "blurb": "Senior Full Stack Engineer developing exceptional, high-performance web systems and AI-powered education solutions. Founder & CEO of NdeTek.",
+    "nav_heading": "Navigation",
+    "expertise_heading": "Core Expertise",
+    "expertise": [
+      "Full Stack Development",
+      "Mobile Development",
+      "AI (ML & DL)",
+      "Cybersecurity",
+      "Freelancing",
+      "Mentorship & IT Training"
+    ],
+    "connect_heading": "Connect",
+    "availability": "Available for contract, fractional tech leadership & full-time roles."
   },
   "common": {
     "lang_en": "EN",
@@ -260,5 +360,9 @@
     "view_tiktok": "TikTok",
     "open_new_tab": "Open in new tab",
     "download": "Download"
+  },
+  "jsonld": {
+    "job_title": "Senior Software Engineer & Tech Entrepreneur",
+    "org_description": "Tech company providing innovative software solutions, including NdeTek Papers edtech platform serving university students across Cameroon."
   }
 }

@@ -10,13 +10,20 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'contact.meta' });
 
+  const keywords = lang === 'fr'
+    ? [
+        'Contacter Nfor Nde Nyambi', 'Contact NdeTek', 'Ingénieur logiciel Buea WhatsApp',
+        'Recruter ingénieur logiciel Cameroun', 'Email Nfor Nde',
+      ]
+    : [
+        'Contact Nfor Nde Nyambi', 'NdeTek contact', 'Software engineer Buea WhatsApp',
+        'Hire software engineer Cameroon', 'Nfor Nde email',
+      ];
+
   return {
     title: t('title'),
     description: t('description'),
-    keywords: [
-      'Contact Nfor Nde Nyambi', 'NdeTek contact', 'Software engineer Buea WhatsApp',
-      'Hire software engineer Cameroon', 'Nfor Nde email',
-    ],
+    keywords,
     openGraph: {
       title: t('title'),
       description: t('description'),

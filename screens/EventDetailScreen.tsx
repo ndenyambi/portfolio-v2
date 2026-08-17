@@ -79,6 +79,7 @@ const renderSocialIcon = (label: string) => {
 
 export default function EventDetailScreen({ event, lang }: EventDetailScreenProps) {
   const t = useTranslations('event_detail');
+  const tEvents = useTranslations('events');
   const locale = lang as 'en' | 'fr';
 
   const mediaItems = (event.media ?? []).filter((m) => m.type === 'image').map((m) => ({
@@ -112,7 +113,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
         <div className="flex flex-wrap items-center gap-3">
           <span className={`text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}>
-            {event.category}
+            {tEvents(`filter_${event.category}` as Parameters<typeof tEvents>[0])}
           </span>
           <span className="inline-flex items-center space-x-1.5 text-xs text-slate-400 font-medium">
             <Calendar size={14} />
@@ -195,7 +196,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     <VideoIcon size={16} className="text-indigo-400" />
                     <span>{t('video_title')} — {v.caption[locale]}</span>
                   </h3>
-                  <VideoPlayer src={v.url} title={v.caption[locale]} />
+                  <VideoPlayer src={v.url} title={v.caption[locale]} unsupportedText={t('video_unsupported')} />
                 </div>
               ))}
 
@@ -229,6 +230,9 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     url={pdf.url}
                     title={pdf.caption[locale]}
                     downloadLabel={t('pdf_download')}
+                    prevLabel={t('prev_page')}
+                    nextLabel={t('next_page')}
+                    loadingLabel={t('loading_pdf')}
                     fileName={`Nfor-Nde-Nyambi-${slugifyForFilename(pdf.caption.en)}`}
                   />
                 </div>
@@ -241,6 +245,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     url={pptx.url}
                     title={pptx.caption[locale]}
                     downloadLabel={t('pptx_download')}
+                    description={t('pptx_description')}
                     fileName={`Nfor-Nde-Nyambi-${slugifyForFilename(pptx.caption.en)}`}
                   />
                 </div>

@@ -60,7 +60,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
-              <span>Public Accomplishments & Activities</span>
+              <span>{t('badge')}</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
               {t('heading')}
@@ -115,7 +115,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-xs">
-                      {event.category}
+                      {t(`filter_${event.category}` as Parameters<typeof t>[0])}
                     </div>
                   )}
 
@@ -124,7 +124,7 @@ export default function EventsScreen({ lang }: EventsScreenProps) {
                     <span
                       className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border backdrop-blur-md ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}
                     >
-                      {event.category}
+                      {t(`filter_${event.category}` as Parameters<typeof t>[0])}
                     </span>
                   </div>
                 </div>

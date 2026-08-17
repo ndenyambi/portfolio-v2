@@ -51,15 +51,7 @@ export default function Footer({ lang }: FooterProps) {
     { href: 'https://wa.me/237675874066', label: 'WhatsApp', Icon: WhatsAppIcon },
   ];
 
-  const expertise = [
-    'Full Stack Development',
-    'Mobile Development',
-    'AI / ML & DL',
-    'Cybersecurity',
-    'Freelancing',
-    'Mentorship',
-    'IT Training',
-  ];
+  const expertise = t.raw('expertise') as string[];
 
   return (
     <footer className="relative border-t border-white/5 bg-[#020617] py-16 z-10 overflow-hidden text-slate-400">
@@ -74,19 +66,19 @@ export default function Footer({ lang }: FooterProps) {
               <span className="flex flex-col leading-tight">
                 <span className="text-xl font-extrabold tracking-wider text-white">NDE NYAMBI</span>
                 <span className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">
-                  Engineer & Founder
+                  {t('slogan')}
                 </span>
               </span>
             </Link>
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Senior Full Stack Engineer developing exceptional, high-performance web systems and AI-powered education solutions. Founder & CEO of NdeTek.
+              {t('blurb')}
             </p>
           </div>
 
           {/* Navigation Links */}
           <div>
             <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
-              Navigation
+              {t('nav_heading')}
             </h4>
             <ul className="space-y-3">
               {navLinks.map((link) => (
@@ -102,7 +94,7 @@ export default function Footer({ lang }: FooterProps) {
           {/* Core Expertise */}
           <div>
             <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
-              Core Expertise
+              {t('expertise_heading')}
             </h4>
             <div className="flex flex-wrap gap-2">
               {expertise.map((item) => (
@@ -119,7 +111,7 @@ export default function Footer({ lang }: FooterProps) {
           {/* Connect & Socials */}
           <div>
             <h4 className="text-xs font-semibold tracking-wider text-slate-200 uppercase mb-4">
-              Connect
+              {t('connect_heading')}
             </h4>
             <div className="flex space-x-3 mb-4">
               {socials.map(({ href, label, Icon }) => (
@@ -136,7 +128,7 @@ export default function Footer({ lang }: FooterProps) {
               ))}
             </div>
             <p className="text-xs text-slate-500">
-              Available for contract, fractional tech leadership & full-time roles.
+              {t('availability')}
             </p>
           </div>
         </div>

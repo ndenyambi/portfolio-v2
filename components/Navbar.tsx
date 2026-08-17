@@ -35,18 +35,18 @@ export default function Navbar({ lang }: NavbarProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-20 gap-2 min-w-0">
           {/* Brand Logo */}
-          <Link href={`/${lang}`} className="flex items-center space-x-3 group">
-            <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
+          <Link href={`/${lang}`} className="flex items-center space-x-2 sm:space-x-3 group min-w-0 shrink">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
               N
             </span>
-            <div className="flex flex-col">
-              <span className="font-black text-lg tracking-wider text-white group-hover:text-indigo-400 transition-colors">
+            <div className="flex flex-col min-w-0">
+              <span className="font-black text-sm sm:text-lg tracking-wider text-white group-hover:text-indigo-400 transition-colors truncate">
                 NDE NYAMBI
               </span>
-              <span className="text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1">
-                Engineer & Founder
+              <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1 truncate">
+                {t('slogan')}
               </span>
             </div>
           </Link>
@@ -72,14 +72,14 @@ export default function Navbar({ lang }: NavbarProps) {
           </nav>
 
           {/* Right Action Bar (Lang Switch + CV + Mobile Menu) */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Language Switcher */}
-            <div className="flex items-center gap-2 bg-slate-900/80 border border-white/10 rounded-full pl-3 pr-1.5 py-1.5 text-xs">
-              <Globe size={13} className="text-indigo-400 shrink-0" />
+            <div className="flex items-center gap-1 sm:gap-2 bg-slate-900/80 border border-white/10 rounded-full pl-2 pr-1 sm:pl-3 sm:pr-1.5 py-1.5 text-xs">
+              <Globe size={13} className="text-indigo-400 shrink-0 hidden sm:block" />
               <div className="flex items-center space-x-1">
                 <Link
                   href={lang === 'en' ? pathname : alternatePath}
-                  className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                  className={`px-1.5 sm:px-2 py-0.5 rounded-full transition-all font-semibold ${
                     lang === 'en'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -90,7 +90,7 @@ export default function Navbar({ lang }: NavbarProps) {
                 <span className="text-slate-600">|</span>
                 <Link
                   href={lang === 'fr' ? pathname : alternatePath}
-                  className={`px-2 py-0.5 rounded-full transition-all font-semibold ${
+                  className={`px-1.5 sm:px-2 py-0.5 rounded-full transition-all font-semibold ${
                     lang === 'fr'
                       ? 'bg-indigo-600 text-white shadow-sm'
                       : 'text-slate-400 hover:text-white'
@@ -109,7 +109,7 @@ export default function Navbar({ lang }: NavbarProps) {
                 className="gradient-border-btn"
               >
                 <span className="gradient-border-btn-inner text-xs">
-                  <Download size={14} /> Download CV
+                  <Download size={14} /> {t('download_cv')}
                 </span>
               </a>
             </div>
@@ -117,8 +117,8 @@ export default function Navbar({ lang }: NavbarProps) {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2.5 rounded-xl bg-slate-900/80 text-slate-300 hover:text-white border border-white/10 focus:outline-none"
-              aria-label="Toggle navigation"
+              className="md:hidden shrink-0 p-2 sm:p-2.5 rounded-xl bg-slate-900/80 text-slate-300 hover:text-white border border-white/10 focus:outline-none"
+              aria-label={t('toggle_navigation')}
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -154,7 +154,7 @@ export default function Navbar({ lang }: NavbarProps) {
               className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all"
             >
               <Download size={16} />
-              <span>Download CV</span>
+              <span>{t('download_cv')}</span>
             </a>
           </div>
         </div>

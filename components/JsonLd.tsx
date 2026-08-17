@@ -1,14 +1,21 @@
-'use client';
+import { getTranslations } from 'next-intl/server';
 
-import React from 'react';
+interface JsonLdProps {
+  lang: string;
+}
 
-export const JsonLd: React.FC = () => {
+export default async function JsonLd({ lang }: JsonLdProps) {
+  const t = await getTranslations({ locale: lang, namespace: 'jsonld' });
+  const isFr = lang === 'fr';
+
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Nfor Nde Nyambi',
-    alternateName: ['Nfor Nde', 'CEO of NdeTek', 'NdeTek Founder'],
-    jobTitle: 'Senior Software Engineer & Tech Entrepreneur',
+    alternateName: isFr
+      ? ['Nfor Nde', 'PDG de NdeTek', 'Fondateur de NdeTek']
+      : ['Nfor Nde', 'CEO of NdeTek', 'NdeTek Founder'],
+    jobTitle: t('job_title'),
     worksFor: {
       '@type': 'Organization',
       name: 'NdeTek',
@@ -16,21 +23,32 @@ export const JsonLd: React.FC = () => {
     },
     almaMater: {
       '@type': 'EducationalOrganization',
-      name: 'University of Buea - College of Technology',
+      name: isFr ? 'Université de Buea - College of Technology' : 'University of Buea - College of Technology',
     },
-    knowsAbout: [
-      'Software Engineering',
-      'Artificial Intelligence',
-      'Full Stack Web Development',
-      'Next.js',
-      'TypeScript',
-      'Python ML',
-      'CRM Integration Chatbots',
-      'Tech Entrepreneurship',
-    ],
+    knowsAbout: isFr
+      ? [
+          'Génie Logiciel',
+          'Intelligence Artificielle',
+          'Développement Web Full Stack',
+          'Next.js',
+          'TypeScript',
+          'Python ML',
+          "Chatbots d'Intégration CRM",
+          'Entrepreneuriat Tech',
+        ]
+      : [
+          'Software Engineering',
+          'Artificial Intelligence',
+          'Full Stack Web Development',
+          'Next.js',
+          'TypeScript',
+          'Python ML',
+          'CRM Integration Chatbots',
+          'Tech Entrepreneurship',
+        ],
     telephone: '+237675874066',
     email: 'nfornde8@gmail.com',
-    url: 'https://nfornde.com',
+    url: `https://nfornde.com/${lang}`,
     sameAs: [
       'https://www.tiktok.com/@nfornde',
       'https://www.linkedin.com/in/nfor-nde',
@@ -39,9 +57,10 @@ export const JsonLd: React.FC = () => {
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Buea',
-      addressRegion: 'South West Region',
+      addressRegion: isFr ? 'Région du Sud-Ouest' : 'South West Region',
       addressCountry: 'Cameroon',
     },
+    inLanguage: lang,
   };
 
   const organizationSchema = {
@@ -52,8 +71,9 @@ export const JsonLd: React.FC = () => {
       '@type': 'Person',
       name: 'Nfor Nde Nyambi',
     },
-    description: 'Tech company providing innovative software solutions, including NdeTek Papers edtech platform serving university students across Cameroon.',
+    description: t('org_description'),
     url: 'https://ndetek.com',
+    inLanguage: lang,
   };
 
   return (
@@ -68,4 +88,4 @@ export const JsonLd: React.FC = () => {
       />
     </>
   );
-};
+}

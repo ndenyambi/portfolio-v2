@@ -6,11 +6,17 @@
     --font-inter: 'Inter', sans-serif;
   }
 
+  html {
+    overflow-x: hidden;
+    width: 100%;
+  }
+
   body {
     font-family: var(--font-outfit), var(--font-inter), sans-serif;
     background-color: #020617;
     color: #f8fafc;
     overflow-x: hidden;
+    width: 100%;
   }
 }
 

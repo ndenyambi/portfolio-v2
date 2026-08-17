@@ -4,9 +4,10 @@ interface VideoPlayerProps {
   src: string;
   title?: string;
   poster?: string;
+  unsupportedText?: string;
 }
 
-export default function VideoPlayer({ src, title, poster }: VideoPlayerProps) {
+export default function VideoPlayer({ src, title, poster, unsupportedText = 'Your browser does not support HTML5 video playback.' }: VideoPlayerProps) {
   const streamUrl = src.startsWith('/media')
     ? `/api/media?path=${encodeURIComponent(src)}`
     : src;
@@ -55,7 +56,7 @@ export default function VideoPlayer({ src, title, poster }: VideoPlayerProps) {
         style={{ aspectRatio: '16/9', display: 'block' }}
         className={`w-full bg-black ${title ? 'rounded-b-xl' : 'rounded-xl'}`}
       >
-        Your browser does not support HTML5 video playback.
+        {unsupportedText}
       </video>
     </div>
   );
