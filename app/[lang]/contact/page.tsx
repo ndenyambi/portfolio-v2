@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ContactScreen from '@/screens/ContactScreen';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'fr' }];
+}
 
 interface ContactPageProps {
   params: Promise<{ lang: string }>;
@@ -39,5 +45,6 @@ export async function generateMetadata({ params }: ContactPageProps): Promise<Me
 
 export default async function ContactPage({ params }: ContactPageProps) {
   const { lang } = await params;
+  setRequestLocale(lang);
   return <ContactScreen lang={lang} />;
 }

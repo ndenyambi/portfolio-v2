@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import EventsScreen from '@/screens/EventsScreen';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'fr' }];
+}
 
 interface EventsPageProps {
   params: Promise<{ lang: string }>;
@@ -41,5 +47,6 @@ export async function generateMetadata({ params }: EventsPageProps): Promise<Met
 
 export default async function EventsPage({ params }: EventsPageProps) {
   const { lang } = await params;
+  setRequestLocale(lang);
   return <EventsScreen lang={lang} />;
 }

@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import AboutScreen from '@/screens/AboutScreen';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'fr' }];
+}
 
 interface AboutPageProps {
   params: Promise<{ lang: string }>;
@@ -41,5 +47,6 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
 
 export default async function AboutPage({ params }: AboutPageProps) {
   const { lang } = await params;
+  setRequestLocale(lang);
   return <AboutScreen lang={lang} />;
 }

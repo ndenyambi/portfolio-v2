@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getEventById, getAllEventIds } from '@/lib/eventsData';
 import EventDetailScreen from '@/screens/EventDetailScreen';
 
 interface EventPageProps {
   params: Promise<{ lang: string; id: string }>;
 }
+
+export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   const ids = getAllEventIds();
@@ -65,6 +67,7 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
 
 export default async function EventPage({ params }: EventPageProps) {
   const { lang, id } = await params;
+  setRequestLocale(lang);
   const event = getEventById(id);
 
   if (!event) notFound();

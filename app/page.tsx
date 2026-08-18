@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 
-// Root page — proxy.ts handles locale redirect, this is a fallback
+export const dynamic = 'force-static';
+
 export default function RootPage() {
   redirect('/en');
 }

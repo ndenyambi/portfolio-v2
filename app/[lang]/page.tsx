@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import HomeScreen from '@/screens/HomeScreen';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'fr' }];
+}
 
 interface HomePageProps {
   params: Promise<{ lang: string }>;
@@ -50,5 +56,6 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 
 export default async function HomePage({ params }: HomePageProps) {
   const { lang } = await params;
+  setRequestLocale(lang);
   return <HomeScreen lang={lang} />;
 }

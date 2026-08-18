@@ -1,6 +1,12 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ExperienceScreen from '@/screens/ExperienceScreen';
+
+export const dynamic = 'force-static';
+
+export function generateStaticParams() {
+  return [{ lang: 'en' }, { lang: 'fr' }];
+}
 
 interface ExperiencePageProps {
   params: Promise<{ lang: string }>;
@@ -39,5 +45,6 @@ export async function generateMetadata({ params }: ExperiencePageProps): Promise
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {
   const { lang } = await params;
+  setRequestLocale(lang);
   return <ExperienceScreen lang={lang} />;
 }
