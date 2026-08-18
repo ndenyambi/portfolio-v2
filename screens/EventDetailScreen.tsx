@@ -243,6 +243,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     nextLabel={t('next_page')}
                     loadingLabel={t('loading_pdf')}
                     fileName={`Nfor-Nde-Nyambi-${slugifyForFilename(pdf.caption.en)}`}
+                    initialPage={event.id === 'interview-emmanuella-curioscope' ? 8 : 1}
                   />
                 </div>
               ))}

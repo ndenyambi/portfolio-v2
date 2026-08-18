@@ -17,6 +17,8 @@ interface PdfViewerProps {
   loadingLabel?: string;
   /** Descriptive filename (without extension) used for the downloaded file. */
   fileName?: string;
+  /** Page to display on first render. Defaults to 1. */
+  initialPage?: number;
 }
 
 export default function PdfViewer({
@@ -27,9 +29,10 @@ export default function PdfViewer({
   nextLabel = 'Next',
   loadingLabel = 'Loading PDF Document…',
   fileName,
+  initialPage = 1,
 }: PdfViewerProps) {
   const [numPages, setNumPages] = useState<number>(0);
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [currentPage, setCurrentPage] = useState<number>(initialPage);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [containerWidth, setContainerWidth] = useState(600);
