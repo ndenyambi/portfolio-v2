@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Phone, Mail, MapPin, ArrowRight, MessageSquare } from 'lucide-react';
+import { Reveal, StaggerGroup, StaggerItem, hoverLift } from '@/components/motion/Reveal';
 
 const LinkedinIcon = ({ size = 22 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -78,7 +79,7 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
     <div className="pt-24 space-y-16 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Banner Header */}
       <section className="relative py-12 border-b border-white/5 bg-slate-900/40 rounded-3xl">
-        <div className="max-w-3xl space-y-3 px-6 sm:px-8">
+        <Reveal className="max-w-3xl space-y-3 px-6 sm:px-8">
           <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
             <MessageSquare size={14} />
             <span>{t('badge')}</span>
@@ -87,16 +88,17 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
             {t('heading')}
           </h1>
           <p className="text-lg text-slate-400 leading-relaxed">{t('subheading')}</p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Direct Contact Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" staggerDelay={0.08}>
         {channels.map((ch) => {
           const value = ch.valueKey ? t(ch.valueKey as Parameters<typeof t>[0]) : ch.value!;
           return (
-            <div
+            <StaggerItem
               key={ch.key}
+              {...hoverLift}
               className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
@@ -135,10 +137,10 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
                   </a>
                 </div>
               )}
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerGroup>
     </div>
   );
 }

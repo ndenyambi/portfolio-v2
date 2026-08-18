@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Reveal } from '@/components/motion/Reveal';
+import { motion } from 'framer-motion';
 
 interface FooterProps {
   lang: string;
@@ -56,7 +58,7 @@ export default function Footer({ lang }: FooterProps) {
   return (
     <footer className="relative border-t border-white/5 bg-[#020617] py-16 z-10 overflow-hidden text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <Reveal variant="fade" amount={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Branding */}
           <div className="space-y-4 lg:col-span-1">
             <Link href={`/${lang}`} className="flex items-center space-x-3">
@@ -115,23 +117,25 @@ export default function Footer({ lang }: FooterProps) {
             </h4>
             <div className="flex space-x-3 mb-4">
               {socials.map(({ href, label, Icon }) => (
-                <a
+                <motion.a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-indigo-600/30 hover:text-indigo-400 border border-white/10 flex items-center justify-center text-slate-400 transition-all duration-300 transform hover:-translate-y-1"
+                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-indigo-600/30 hover:text-indigo-400 border border-white/10 flex items-center justify-center text-slate-400 transition-colors duration-300"
                   aria-label={label}
+                  whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                  whileTap={{ scale: 0.9 }}
                 >
                   <Icon />
-                </a>
+                </motion.a>
               ))}
             </div>
             <p className="text-xs text-slate-500">
               {t('availability')}
             </p>
           </div>
-        </div>
+        </Reveal>
 
         <div className="border-t border-white/5 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
           <p>© {year} Nfor Nde Nyambi. {t('rights')}</p>

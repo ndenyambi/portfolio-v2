@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
+import { motion } from 'framer-motion';
+import { Reveal, EASE } from '@/components/motion/Reveal';
 import { PortfolioEvent, slugifyForFilename } from '@/lib/eventsData';
 import {
   ArrowLeft,
@@ -102,7 +104,12 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
   return (
     <div className="pt-28 sm:pt-32 space-y-12 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header Back Link & Meta */}
-      <div className="space-y-6 border-b border-white/5 pb-8">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="space-y-6 border-b border-white/5 pb-8"
+      >
         <Link
           href={`/${lang}/events`}
           className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
@@ -130,14 +137,14 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
             {event.subtitle[locale]}
           </p>
         )}
-      </div>
+      </motion.div>
 
       {/* Main Body Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left Prose & Media */}
         <div className="lg:col-span-8 space-y-10">
           {/* Prose Content */}
-          <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+          <Reveal className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
             {writeUpParagraphs.map((para, i) => {
               const isHeader = para.length < 90 && !para.includes('.') && (para === para.toUpperCase() || para.endsWith(':'));
               return isHeader ? (
@@ -148,11 +155,11 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                 <p key={i}>{para}</p>
               );
             })}
-          </div>
+          </Reveal>
 
           {/* Tools Used */}
           {event.tools && event.tools.length > 0 && (
-            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-4">
+            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-4">
               <h3 className="text-lg font-bold text-white flex items-center gap-2">
                 <Tag size={18} className="text-indigo-400" />
                 <span>{t('tools_used')}</span>
@@ -167,23 +174,23 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                   </span>
                 ))}
               </div>
-            </div>
+            </Reveal>
           )}
 
           {/* Media Gallery (Images) */}
           {mediaItems.length > 0 && (
-            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
+            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
               <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
                 <ImageIcon size={20} className="text-indigo-400" />
                 <span>{t('media_title')}</span>
               </h2>
               <ImageGallery items={mediaItems} locale={locale} />
-            </div>
+            </Reveal>
           )}
 
           {/* Video & Documents Section */}
           {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
-            <div className="glass-panel p-8 rounded-3xl border border-white/10 space-y-8">
+            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-8">
               <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
                 <VideoIcon size={20} className="text-purple-400" />
                 <span>{t('documents_title')}</span>
@@ -250,12 +257,17 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                   />
                 </div>
               ))}
-            </div>
+            </Reveal>
           )}
         </div>
 
         {/* Right Sidebar Metadata */}
-        <div className="lg:col-span-4 space-y-6">
+        <motion.div
+          initial={{ opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
+          className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 lg:self-start"
+        >
           {/* External Links Card */}
           {event.links && event.links.length > 0 && (
             <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
@@ -321,7 +333,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               </div>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

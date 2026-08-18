@@ -44,6 +44,8 @@ import {
   SiGithub,
   SiLinux,
 } from 'react-icons/si';
+import { motion } from 'framer-motion';
+import { Reveal, StaggerGroup, StaggerItem, hoverLift, hoverPress, EASE } from '@/components/motion/Reveal';
 
 interface HomeScreenProps {
   lang: string;
@@ -107,26 +109,32 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       <section className="relative px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-8 pb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <StaggerGroup className="lg:col-span-7 space-y-6 text-center lg:text-left" staggerDelay={0.12}>
             {/* Name */}
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
-              {t('hero.greeting')} <span className="gradient-text">{t('hero.name')}</span>
-            </h1>
+            <StaggerItem>
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
+                {t('hero.greeting')} <span className="gradient-text">{t('hero.name')}</span>
+              </h1>
+            </StaggerItem>
 
             {/* Title */}
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-300">
-              {t('hero.title')}
-            </h2>
+            <StaggerItem>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-300">
+                {t('hero.title')}
+              </h2>
+            </StaggerItem>
 
             {/* Bio */}
-            <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-              {t.rich('hero.bio', {
-                strong: (chunks) => <strong className="text-indigo-400 font-semibold">{chunks}</strong>,
-              })}
-            </p>
+            <StaggerItem>
+              <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0">
+                {t.rich('hero.bio', {
+                  strong: (chunks) => <strong className="text-indigo-400 font-semibold">{chunks}</strong>,
+                })}
+              </p>
+            </StaggerItem>
 
             {/* Badges */}
-            <div className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
+            <StaggerItem className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
               <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
                 <Briefcase size={14} className="text-indigo-400" />
                 <span>{t('hero.badge_experience')}</span>
@@ -139,28 +147,37 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 <Award size={14} className="text-amber-400" />
                 <span>{t('hero.badge_ceo')}</span>
               </div>
-            </div>
+            </StaggerItem>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
-              <Link
-                href={`/${lang}/contact`}
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2"
-              >
-                <span>{t('hero.cta_contact')}</span>
-                <ArrowRight size={18} />
-              </Link>
-              <Link
-                href={`/${lang}/events`}
-                className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all transform hover:-translate-y-0.5 text-center"
-              >
-                {t('hero.cta_events')}
-              </Link>
-            </div>
-          </div>
+            <StaggerItem className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+              <motion.div {...hoverPress} className="w-full sm:w-auto">
+                <Link
+                  href={`/${lang}/contact`}
+                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2"
+                >
+                  <span>{t('hero.cta_contact')}</span>
+                  <ArrowRight size={18} />
+                </Link>
+              </motion.div>
+              <motion.div {...hoverPress} className="w-full sm:w-auto">
+                <Link
+                  href={`/${lang}/events`}
+                  className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all text-center block"
+                >
+                  {t('hero.cta_events')}
+                </Link>
+              </motion.div>
+            </StaggerItem>
+          </StaggerGroup>
 
           {/* Right Profile Photo Column */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.92, x: 24 }}
+            animate={{ opacity: 1, scale: 1, x: 0 }}
+            transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <div className="relative group">
               {/* Background ambient glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
@@ -177,58 +194,62 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* ── 2. Technical Expertise / Skills Section ── */}
       <section className="py-16 bg-slate-900/40 border-y border-white/5 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-12 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {t('skills.title_prefix')} <span className="gradient-text">{t('skills.title_highlight')}</span>
             </h2>
             <p className="text-slate-400">
               {t('skills.subtitle')}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto" staggerDelay={0.08}>
             {skills.map((skill) => (
-              <div key={skill.name} className="glass-panel p-6 rounded-2xl border border-white/5 space-y-3">
+              <StaggerItem key={skill.name} className="glass-panel p-6 rounded-2xl border border-white/5 space-y-3">
                 <div className="flex justify-between items-center text-sm font-semibold">
                   <span className="text-slate-200">{skill.name}</span>
                   <span className="text-indigo-400 font-bold">{skill.level}%</span>
                 </div>
                 <div className="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-white/5">
-                  <div
-                    className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
-                    style={{ width: `${skill.level}%` }}
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${skill.level}%` }}
+                    viewport={{ once: true, amount: 0.6 }}
+                    transition={{ duration: 1, ease: EASE, delay: 0.15 }}
+                    className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-500 h-2.5 rounded-full"
                   />
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGroup>
         </div>
       </section>
 
       {/* ── 3. Services / What I Deliver Section ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+        <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t('services.title_prefix')} <span className="gradient-text">{t('services.title_highlight')}</span>
           </h2>
           <p className="text-slate-400">
             {t('services.subtitle')}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" staggerDelay={0.08}>
           {services.map((service, idx) => {
             const ServiceIcon = service.icon;
             return (
-              <div
+              <StaggerItem
                 key={idx}
+                {...hoverLift}
                 className="glass-panel p-8 rounded-2xl border border-white/5 glass-card-hover flex flex-col justify-between"
               >
                 <div className="space-y-4">
@@ -238,22 +259,22 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   <h3 className="text-xl font-bold text-white leading-snug">{service.title}</h3>
                   <p className="text-slate-400 text-sm leading-relaxed">{service.description}</p>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </section>
 
       {/* ── 3b. Tech Stack Marquee ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center mb-12 space-y-3">
+        <Reveal className="max-w-3xl mx-auto text-center mb-12 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t('techstack.title')}
           </h2>
           <p className="text-slate-400">
             {t('techstack.subtitle')}
           </p>
-        </div>
+        </Reveal>
 
         <div className="relative overflow-hidden marquee-fade">
           <div className="flex w-max animate-marquee gap-4 py-2">
@@ -273,14 +294,14 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       {/* ── 4. Professional Work Experience Section ── */}
       <section className="py-20 bg-slate-900/40 border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {t('journey.title_prefix')} <span className="gradient-text">{t('journey.title_highlight')}</span>
             </h2>
             <p className="text-slate-400">
               {t('journey.subtitle')}
             </p>
-          </div>
+          </Reveal>
 
           <div className="max-w-4xl mx-auto relative">
             {/* Timeline line */}
@@ -292,7 +313,14 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               {(tExp.raw('jobs') as {
                 role: string; company: string; location: string; period: string; description: string; skills: string[];
               }[]).slice(0, 2).map((job, idx) => (
-                <div key={job.company} className={`relative flex flex-col items-stretch md:flex-row ${idx === 1 ? 'md:flex-row-reverse' : ''}`}>
+                <motion.div
+                  key={job.company}
+                  initial={{ opacity: 0, x: idx === 1 ? 40 : -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6, ease: EASE }}
+                  className={`relative flex flex-col items-stretch md:flex-row ${idx === 1 ? 'md:flex-row-reverse' : ''}`}
+                >
                   <div className="w-full md:w-1/2 hidden md:block px-8"></div>
                   <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
                   <div className="w-full md:w-1/2 md:px-8">
@@ -321,12 +349,12 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
 
             </div>
 
-            <div className="text-center mt-12">
+            <Reveal className="text-center mt-12">
               <Link
                 href={`/${lang}/experience`}
                 className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
@@ -334,14 +362,14 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 <span>{t('journey.view_full_history')}</span>
                 <ArrowRight size={16} />
               </Link>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       {/* ── 5. Education & MTech Research Spotlight ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel p-8 sm:p-12 rounded-3xl border border-white/10 relative overflow-hidden">
+        <Reveal variant="scale" className="glass-panel p-8 sm:p-12 rounded-3xl border border-white/10 relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -382,12 +410,12 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── 6. Featured Career Events Showcase ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
               {t('featured.title_prefix')} <span className="gradient-text">{t('featured.title_highlight')}</span>
@@ -404,16 +432,16 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             <span>{t('featured.view_all_count', { count: portfolioEvents.length })}</span>
             <ArrowRight size={16} />
           </Link>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8" staggerDelay={0.1}>
           {featuredEvents.map((event) => {
             const categoryStyle = categoryColors[event.category] || categoryColors.research;
             return (
+              <StaggerItem key={event.id} {...hoverLift}>
               <Link
-                key={event.id}
                 href={`/${lang}/events/${event.id}`}
-                className="glass-panel rounded-2xl border border-white/5 overflow-hidden glass-card-hover flex flex-col group"
+                className="glass-panel rounded-2xl border border-white/5 overflow-hidden glass-card-hover flex flex-col group h-full"
               >
                 {/* Cover Media */}
                 <div className="relative h-48 sm:h-52 w-full bg-slate-900 overflow-hidden">
@@ -463,14 +491,15 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   </div>
                 </div>
               </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGroup>
       </section>
 
       {/* ── 7. Call To Action (CTA) Banner ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative glass-panel rounded-3xl p-10 sm:p-16 border border-white/10 overflow-hidden text-center">
+        <Reveal variant="scale" className="relative glass-panel rounded-3xl p-10 sm:p-16 border border-white/10 overflow-hidden text-center">
           <div className="absolute inset-0 bg-gradient-to-tr from-indigo-900/30 via-slate-950 to-purple-900/30 z-0"></div>
 
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
@@ -482,23 +511,26 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row justify-center gap-4">
-              <Link
-                href={`/${lang}/contact`}
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 text-center"
-              >
-                {t('final_cta.contact_now')}
-              </Link>
-              <a
+              <motion.div {...hoverPress} className="w-full sm:w-auto">
+                <Link
+                  href={`/${lang}/contact`}
+                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all text-center block"
+                >
+                  {t('final_cta.contact_now')}
+                </Link>
+              </motion.div>
+              <motion.a
                 href="https://wa.me/237675874066"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto px-8 py-4 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold rounded-2xl transition-all text-center"
+                {...hoverPress}
               >
                 {t('final_cta.whatsapp')}
-              </a>
+              </motion.a>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

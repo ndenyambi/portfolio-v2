@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { hoverLift, EASE } from '@/components/motion/Reveal';
 
 interface GalleryItem {
   type: 'image' | 'video' | 'linkedin-embed';
@@ -19,6 +21,7 @@ interface ImageGalleryProps {
 export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps) {
   const t = useTranslations('gallery');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [direction, setDirection] = useState(0);
 
   if (!items || items.length === 0) return null;
 
@@ -32,11 +35,13 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
 
   const prev = () => {
     if (lightboxIndex === null) return;
+    setDirection(-1);
     setLightboxIndex((lightboxIndex - 1 + items.length) % items.length);
   };
 
   const next = () => {
     if (lightboxIndex === null) return;
+    setDirection(1);
     setLightboxIndex((lightboxIndex + 1) % items.length);
   };
 
@@ -51,8 +56,9 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
       <div className={`grid gap-3 ${items.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
 
         {/* Left Column: First Primary Item */}
-        <div
+        <motion.div
           onClick={() => openLightbox(0)}
+          {...hoverLift}
           className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-white/10 bg-slate-900 sm:h-72 md:h-80"
         >
           {firstItem.type === 'video' ? (
@@ -73,7 +79,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
               className="object-cover object-top"
             />
           )}
-        </div>
+        </motion.div>
 
         {/* Right Column: 2×2 grid of remainders */}
         {remainingItems.length > 0 && (
@@ -83,9 +89,10 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
               const isLastCard = idx === 3 && hiddenCount > 0;
 
               return (
-                <div
+                <motion.div
                   key={item.url + idx}
                   onClick={() => openLightbox(itemIndex)}
+                  {...hoverLift}
                   className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-slate-900"
                 >
                   <Image
@@ -100,7 +107,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                       +{hiddenCount + 1}
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
             })}
           </div>
@@ -108,62 +115,96 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
       </div>
 
       {/* Lightbox Overlay */}
-      {lightboxIndex !== null && (
-        <div
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
-          onClick={closeLightbox}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="relative flex max-w-full flex-col items-center" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="absolute -top-12 right-0 flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10"
-              onClick={closeLightbox}
-              aria-label={t('close')}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+            onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: EASE }}
+              className="relative flex max-w-full flex-col items-center"
+              onClick={(e) => e.stopPropagation()}
             >
-              <X size={22} />
-            </button>
+              <button
+                className="absolute -top-12 right-0 flex h-9 w-9 items-center justify-center rounded-lg text-white transition-colors hover:bg-white/10"
+                onClick={closeLightbox}
+                aria-label={t('close')}
+              >
+                <X size={22} />
+              </button>
 
-            {items[lightboxIndex].type === 'video' ? (
-              <video
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                src={getItemUrl(items[lightboxIndex].url)}
-                style={{ aspectRatio: '16/9', display: 'block' }}
-                className="w-[min(90vw,960px)] rounded-lg bg-black"
-              />
-            ) : (
-              <Image
-                src={getItemUrl(items[lightboxIndex].url)}
-                alt={getAlt(items[lightboxIndex])}
-                width={1200}
-                height={900}
-                className="max-h-[80vh] max-w-[88vw] rounded-lg object-contain"
-              />
-            )}
+              <AnimatePresence mode="wait" custom={direction} initial={false}>
+                {items[lightboxIndex].type === 'video' ? (
+                  <motion.video
+                    key={lightboxIndex}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -direction * 40 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    src={getItemUrl(items[lightboxIndex].url)}
+                    style={{ aspectRatio: '16/9', display: 'block' }}
+                    className="w-[min(90vw,960px)] rounded-lg bg-black"
+                  />
+                ) : (
+                  <motion.div
+                    key={lightboxIndex}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction * 40 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -direction * 40 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                  >
+                    <Image
+                      src={getItemUrl(items[lightboxIndex].url)}
+                      alt={getAlt(items[lightboxIndex])}
+                      width={1200}
+                      height={900}
+                      className="max-h-[80vh] max-w-[88vw] rounded-lg object-contain"
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-            {items.length > 1 && (
-              <div className="mt-4 flex items-center gap-4">
-                <button
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-                  onClick={prev}
-                >
-                  <ChevronLeft size={16} /> {t('prev')}
-                </button>
-                <span className="text-xs font-medium text-slate-400">{lightboxIndex + 1} / {items.length}</span>
-                <button
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-                  onClick={next}
-                >
-                  {t('next')} <ChevronRight size={16} />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+              {items.length > 1 && (
+                <div className="mt-4 flex items-center gap-4">
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                    onClick={prev}
+                  >
+                    <ChevronLeft size={16} /> {t('prev')}
+                  </motion.button>
+                  <span className="text-xs font-medium text-slate-400">{lightboxIndex + 1} / {items.length}</span>
+                  <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                    onClick={next}
+                  >
+                    {t('next')} <ChevronRight size={16} />
+                  </motion.button>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
