@@ -113,22 +113,22 @@ Pour Nfor, cette soutenance a couronné une période marquée par des nuits tard
     featuredImage: '/media/mtech_defence/media/nde_mtech_defence.jpeg',
     links: [
       {
-        label: 'LinkedIn Defense Post',
+        label: 'linkedin_defense_post',
         url: 'https://www.linkedin.com/posts/nfor-nde_mtech-softwareengineering-artificialintelligence-activity-7489256579758804992-oiIw',
         type: 'linkedin',
       },
       {
-        label: 'LinkedIn Video Post',
+        label: 'linkedin_video_post',
         url: 'https://www.linkedin.com/posts/nfor-nde_mtech-softwareengineering-artificialintelligence-activity-7489255247165440000-eG5O',
         type: 'linkedin',
       },
       {
-        label: 'EduPulse Live System',
+        label: 'edupulse_live',
         url: 'https://edupulse-umber.vercel.app',
         type: 'live',
       },
       {
-        label: 'EduPulse GitHub Repository',
+        label: 'edupulse_github',
         url: 'https://github.com/nfor-nde/EduPulse',
         type: 'github',
       },
@@ -373,17 +373,17 @@ Pour Nfor, ce type de session renforce une conviction : le leadership technique 
     featuredImage: '/images/covers/odc_php_cover.jpg',
     links: [
       {
-        label: 'Live Deployed PHP App',
+        label: 'live_php_app',
         url: 'https://odc.ct.ws',
         type: 'live',
       },
       {
-        label: 'GitHub Code Repository',
+        label: 'github_code_repo',
         url: 'https://github.com/nfor-nde/odc-php',
         type: 'github',
       },
       {
-        label: 'LinkedIn Event Post',
+        label: 'linkedin_event_post',
         url: 'https://www.linkedin.com/posts/nfor-nde_orangedigitalcenter-universityofbuea-php-activity-7490930254396588032-t6Gq',
         type: 'linkedin',
       },
@@ -592,7 +592,7 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
     featuredImage: '/media/odc_final_internship_day/media/1786640034715.jpeg',
     links: [
       {
-        label: 'LinkedIn Commemorative Post',
+        label: 'linkedin_commemorative_post',
         url: 'https://www.linkedin.com/posts/nfor-nde_leadership-fullstackdevelopment-mernstack-activity-7493711453892517888-l-Zh',
         type: 'linkedin',
       },
@@ -735,29 +735,36 @@ L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et anim
     },
     tools: ['Next.js', 'AI Platform', 'Product Demo', 'CRTV Broadcast'],
     featuredImage: '/images/covers/crtv_interview_cover.jpg',
+    links: [
+      {
+        label: 'linkedin_post',
+        url: 'https://www.linkedin.com/posts/nfor-nde_softwareengineering-startups-edtech-ugcPost-7495431684885233664-y0uZ/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADWiMJ4BlP3c9TGn1v3PIuxcZabHu2RX2Q8',
+        type: 'linkedin',
+      },
+    ],
     references: [
       {
         name: 'Ms. Fame Bunyui Ayiseh',
         role: 'CEO of TechFusion | TechTalkWithFame, Journalist at CRTV Cameroon',
         socials: [
-          { label: 'LinkedIn', url: 'https://cm.linkedin.com/in/fame-bunyui-0457345b' },
-          { label: 'Instagram', url: 'https://www.instagram.com/fameb.ayiseh/' },
-          { label: 'YouTube', url: 'https://www.youtube.com/@TechTalkwithFame' },
-          { label: 'Website', url: 'https://techfusionmagazine.com' },
+          { label: 'linkedin', url: 'https://cm.linkedin.com/in/fame-bunyui-0457345b' },
+          { label: 'instagram', url: 'https://www.instagram.com/fameb.ayiseh/' },
+          { label: 'youtube', url: 'https://www.youtube.com/@TechTalkwithFame' },
+          { label: 'website', url: 'https://techfusionmagazine.com' },
         ],
       },
     ],
     media: [
       {
-        type: 'video',
-        url: '/media/tech_fusion_crtv_interview/Interview_with_Fame_CRTV.mp4',
+        type: 'linkedin-embed',
+        url: 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7495431684885233664?compact=1',
         caption: {
-          en: 'Full HD CRTV TechFusion Broadcast Interview with Nfor Nde Nyambi',
+          en: 'Full CRTV TechFusion Broadcast Interview with Nfor Nde Nyambi',
           fr: 'Interview complète diffusée sur CRTV TechFusion avec Nfor Nde Nyambi',
         },
         alt: {
-          en: 'Video of Nfor Nde Nyambi interviewed on CRTV TechFusion',
-          fr: 'Vidéo de l\'interview de Nfor Nde Nyambi sur CRTV TechFusion',
+          en: 'LinkedIn embed of Nfor Nde Nyambi interviewed on CRTV TechFusion',
+          fr: 'Vidéo LinkedIn de l\'interview de Nfor Nde Nyambi sur CRTV TechFusion',
         },
       },
     ],
@@ -821,19 +828,19 @@ L'intégralité de la conversation a été publiée sous forme de vidéo LinkedI
         name: 'Eyong Nelvine (Nel Smith)',
         role: 'Tech Interviewer & Content Creator',
         socials: [
-          { label: 'LinkedIn Profile', url: 'https://www.linkedin.com/in/eyong-nelvine-0a52a238a/' },
-          { label: 'TikTok Profile', url: 'https://www.tiktok.com/@an3lka_n3lv1ne' },
+          { label: 'linkedin_profile', url: 'https://www.linkedin.com/in/eyong-nelvine-0a52a238a/' },
+          { label: 'tiktok_profile', url: 'https://www.tiktok.com/@an3lka_n3lv1ne' },
         ],
       },
     ],
     links: [
       {
-        label: 'LinkedIn Post & Video',
+        label: 'linkedin_post_video',
         url: 'https://www.linkedin.com/posts/nfor-nde_ndetek-ndetekpapers-softwareengineering-activity-7435031203457593345-3z-8',
         type: 'linkedin',
       },
       {
-        label: 'TikTok Video Post',
+        label: 'tiktok_video_post',
         url: 'https://www.tiktok.com/@nfornde/video/7613475965095693588',
         type: 'tiktok',
       },
@@ -990,7 +997,7 @@ Au-delà de la compétition elle-même, Nfor souligne que des hackathons comme c
     featuredImage: '/media/odc_hackathon/media/1782152392260.jpeg',
     links: [
       {
-        label: 'LinkedIn Official Event Post',
+        label: 'linkedin_official_event_post',
         url: 'https://www.linkedin.com/posts/nfor-nde_letscodefortheplanet-hackathon-orangecameroun-activity-7474888929822023680-XW5w',
         type: 'linkedin',
       },

@@ -26,3 +26,12 @@ At the post sections, this should be very professional. Beginning with the cards
 Every media should be embeded in this website and should be viewd from it. Eg, use react-pdf for pdf,... the current video player doesn't display any video, though it seems like the video is playing. For posts that have many media (images,video(s)), you can use something like a group/gallery to display them. The aim is to make each post professional.
 
 Please take your time and do something nice
+
+
+CRTV Interview on LinkedIn:
+
+1. Link to post:
+https://www.linkedin.com/posts/nfor-nde_softwareengineering-startups-edtech-ugcPost-7495431684885233664-y0uZ/?utm_source=share&utm_medium=member_desktop&rcm=ACoAADWiMJ4BlP3c9TGn1v3PIuxcZabHu2RX2Q8
+
+2. Link to embed video:
+<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7495431684885233664?compact=1" height="399" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>

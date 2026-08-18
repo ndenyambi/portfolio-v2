@@ -280,6 +280,28 @@
     "no_events": "Aucun événement trouvé pour cette catégorie.",
     "badge": "Réalisations & Activités Publiques"
   },
+  "link_labels": {
+    "linkedin_defense_post": "Publication LinkedIn - Soutenance",
+    "linkedin_video_post": "Publication LinkedIn - Vidéo",
+    "edupulse_live": "Système EduPulse en Direct",
+    "edupulse_github": "Dépôt GitHub EduPulse",
+    "live_php_app": "Application PHP Déployée en Direct",
+    "github_code_repo": "Dépôt de Code GitHub",
+    "linkedin_event_post": "Publication LinkedIn de l'Événement",
+    "linkedin_commemorative_post": "Publication LinkedIn Commémorative",
+    "linkedin_post": "Publication LinkedIn",
+    "linkedin_post_video": "Publication LinkedIn & Vidéo",
+    "tiktok_video_post": "Publication Vidéo TikTok",
+    "linkedin_official_event_post": "Publication Officielle LinkedIn de l'Événement"
+  },
+  "social_labels": {
+    "linkedin": "LinkedIn",
+    "linkedin_profile": "Profil LinkedIn",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "website": "Site Web",
+    "tiktok_profile": "Profil TikTok"
+  },
   "event_detail": {
     "back": "Retour aux Événements",
     "overview": "Aperçu",

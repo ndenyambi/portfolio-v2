@@ -280,6 +280,28 @@
     "no_events": "No events found for this category.",
     "badge": "Public Accomplishments & Activities"
   },
+  "link_labels": {
+    "linkedin_defense_post": "LinkedIn Defense Post",
+    "linkedin_video_post": "LinkedIn Video Post",
+    "edupulse_live": "EduPulse Live System",
+    "edupulse_github": "EduPulse GitHub Repository",
+    "live_php_app": "Live Deployed PHP App",
+    "github_code_repo": "GitHub Code Repository",
+    "linkedin_event_post": "LinkedIn Event Post",
+    "linkedin_commemorative_post": "LinkedIn Commemorative Post",
+    "linkedin_post": "LinkedIn Post",
+    "linkedin_post_video": "LinkedIn Post & Video",
+    "tiktok_video_post": "TikTok Video Post",
+    "linkedin_official_event_post": "LinkedIn Official Event Post"
+  },
+  "social_labels": {
+    "linkedin": "LinkedIn",
+    "linkedin_profile": "LinkedIn Profile",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "website": "Website",
+    "tiktok_profile": "TikTok Profile"
+  },
   "event_detail": {
     "back": "Back to Events",
     "overview": "Overview",

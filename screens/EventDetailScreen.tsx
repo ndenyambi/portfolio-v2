@@ -82,6 +82,8 @@ const renderSocialIcon = (label: string) => {
 export default function EventDetailScreen({ event, lang }: EventDetailScreenProps) {
   const t = useTranslations('event_detail');
   const tEvents = useTranslations('events');
+  const tLinks = useTranslations('link_labels');
+  const tSocials = useTranslations('social_labels');
   const locale = lang as 'en' | 'fr';
 
   const mediaItems = (event.media ?? []).filter((m) => m.type === 'image').map((m) => ({
@@ -284,7 +286,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     className="flex items-center space-x-3 p-3 rounded-xl bg-white/5 hover:bg-indigo-600/20 text-slate-200 hover:text-white border border-white/5 hover:border-indigo-500/30 transition-all font-semibold text-xs"
                   >
                     {renderLinkIcon(link.type)}
-                    <span className="truncate">{link.label}</span>
+                    <span className="truncate">{tLinks(link.label as Parameters<typeof tLinks>[0])}</span>
                   </a>
                 ))}
               </div>
@@ -323,7 +325,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                             className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white bg-white/10 px-2.5 py-1 rounded-md"
                           >
                             {renderSocialIcon(s.label)}
-                            <span>{s.label}</span>
+                            <span>{tSocials(s.label as Parameters<typeof tSocials>[0])}</span>
                           </a>
                         ))}
                       </div>
