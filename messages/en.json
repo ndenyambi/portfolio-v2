@@ -364,5 +364,12 @@
   "jsonld": {
     "job_title": "Senior Software Engineer & Tech Entrepreneur",
     "org_description": "Tech company providing innovative software solutions, including NdeTek Papers edtech platform serving university students across Cameroon."
+  },
+  "not_found": {
+    "title": "This page took a wrong turn",
+    "description": "The page you're looking for doesn't exist or may have been moved. Let's get you back on track.",
+    "cta_home": "Back to Home",
+    "cta_events": "Browse Events",
+    "back_link": "Or go back to where you came from"
   }
 }

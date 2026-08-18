@@ -21,7 +21,7 @@
       "title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
       "subtitle": "PDG & Fondateur de NdeTek",
       "bio": "Ingénieur Logiciel Senior avec plus de 6 ans d'expérience dans les écosystèmes JavaScript et Python. Fondateur et PDG de <strong>NdeTek</strong>. Titulaire d'un MTech en Génie Logiciel de l'Université de Buea (soutenu avec la plus haute distinction).",
-      "cta_events": "Découvrir mes Travaux & Événements",
+      "cta_events": "Emplois & Événements",
       "cta_contact": "Me Contacter",
       "badge_experience": "6+ Ans d'Expérience",
       "badge_mtech": "MTech Génie Logiciel",
@@ -162,7 +162,7 @@
       "Leadership Technique : Encadrement de développeurs, animation de formations",
       "Entrepreneuriat : Fondation et développement de NdeTek Papers à 2 400+ utilisateurs"
     ],
-    "cta_events": "Voir les Événements de Carrière",
+    "cta_events": "Événements Carrière",
     "cta_contact": "Me Contacter",
     "badge": "Biographie & Parcours",
     "photo_alt": "Nfor Nde Nyambi — Ingénieur Logiciel Senior et PDG de NdeTek",
@@ -364,5 +364,12 @@
   "jsonld": {
     "job_title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
     "org_description": "Entreprise technologique proposant des solutions logicielles innovantes, dont NdeTek Papers, une plateforme EdTech au service des étudiants universitaires camerounais."
+  },
+  "not_found": {
+    "title": "Cette page a pris un mauvais virage",
+    "description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée. Revenons sur la bonne voie.",
+    "cta_home": "Retour à l'Accueil",
+    "cta_events": "Voir les Événements",
+    "back_link": "Ou retournez d'où vous venez"
   }
 }
