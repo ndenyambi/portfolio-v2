@@ -345,6 +345,9 @@
     "tiktok_label": "TikTok",
     "linkedin_label": "LinkedIn",
     "github_label": "GitHub",
+    "x_label": "X (Twitter)",
+    "instagram_label": "Instagram",
+    "facebook_label": "Facebook",
     "whatsapp_cta": "Discuter sur WhatsApp",
     "email_cta": "Envoyer un Email",
     "badge": "Contact Direct"

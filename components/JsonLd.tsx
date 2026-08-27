@@ -50,9 +50,12 @@ export default async function JsonLd({ lang }: JsonLdProps) {
     email: 'nfornde8@gmail.com',
     url: `https://nfornde.com/${lang}`,
     sameAs: [
-      'https://www.tiktok.com/@nfornde',
-      'https://www.linkedin.com/in/nfor-nde',
-      'https://github.com/nfor-nde',
+      'https://www.linkedin.com/in/ndenyambi/',
+      'https://github.com/ndenyambi',
+      'https://x.com/ndenyambi',
+      'https://www.instagram.com/ndenyambi/',
+      'https://www.facebook.com/ndenyambi/',
+      'https://www.tiktok.com/@ndenyambi',
     ],
     address: {
       '@type': 'PostalAddress',

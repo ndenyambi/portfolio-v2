@@ -926,6 +926,13 @@ Pourquoi ce Portrait Compte :
 The Curioscope situe NdeTek Papers dans un mouvement plus large au sein du système universitaire camerounais vers des outils académiques conçus par les étudiants eux-mêmes, des solutions bâties par des personnes ayant vécu le problème plutôt que par des observateurs extérieurs. L'article complet de neuf pages, incluant l'intégralité de l'interview, est disponible en PDF ci-dessous.`,
     },
     featuredImage: '/images/covers/curioscope_cover.jpg',
+    links: [
+      {
+        label: 'linkedin_post',
+        url: 'https://lnkd.in/p/dUxXh8Mn',
+        type: 'linkedin',
+      },
+    ],
     references: [
       {
         name: 'Nah Emmanuella & Esunge Melvin Akella',
