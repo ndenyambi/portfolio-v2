@@ -26,16 +26,16 @@ export default function PptxViewer({
 
   return (
     <div
-      className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-100 p-8 text-center"
+      className="flex flex-col items-center gap-4 rounded-[4px] border border-line bg-mist p-8 text-center"
       role="region"
       aria-label={title ?? 'PowerPoint Presentation'}
     >
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-orange-500/20 bg-orange-500/10 text-orange-400" aria-hidden="true">
+      <div className="flex h-14 w-14 items-center justify-center rounded-[4px] border border-line bg-white text-accent" aria-hidden="true">
         <Presentation size={28} />
       </div>
       <div className="space-y-1.5">
-        <h4 className="font-bold text-slate-900">{title ?? 'PowerPoint Presentation'}</h4>
-        <p className="mx-auto max-w-[420px] text-sm text-slate-500">
+        <h4 className="font-bold text-ink">{title ?? 'PowerPoint Presentation'}</h4>
+        <p className="mx-auto max-w-[420px] text-sm text-muted">
           {description}
         </p>
       </div>

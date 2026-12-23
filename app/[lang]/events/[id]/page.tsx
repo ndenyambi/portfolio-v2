@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { getEventById, getAllEventIds } from '@/lib/eventsData';
+import { getEventById, getAllEventIds, mediaSrc } from '@/lib/eventsData';
+import { buildMetadata } from '@/lib/seo';
+import { BreadcrumbJsonLd, EventJsonLd } from '@/components/JsonLd';
 import EventDetailScreen from '@/screens/EventDetailScreen';
 
 interface EventPageProps {
@@ -22,47 +24,23 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
   const locale = lang as 'en' | 'fr';
 
   if (!event) {
-    const tNotFound = await getTranslations({ locale: lang, namespace: 'event_detail' });
-    return { title: tNotFound('not_found_title') };
+    const t = await getTranslations({ locale: lang, namespace: 'event_detail' });
+    return { title: t('not_found_title'), robots: { index: false } };
   }
 
-  const title = `${event.title[locale]} | Nfor Nde Nyambi`;
-  const description = event.summary[locale];
-  const categoryLabel = await getTranslations({ locale: lang, namespace: 'events' });
-
-  return {
-    title,
-    description,
-    keywords: [
-      'Nfor Nde Nyambi', event.title[locale],
-      categoryLabel(`filter_${event.category}` as Parameters<typeof categoryLabel>[0]),
-      'NdeTek', lang === 'fr' ? "Université de Buea" : 'University of Buea',
-      lang === 'fr' ? 'Génie Logiciel Cameroun' : 'Software Engineering Cameroon',
-      ...(event.tools ?? []),
-    ],
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
-      alternateLocale: lang === 'fr' ? 'en_GB' : 'fr_FR',
-      images: event.featuredImage
-        ? [{ url: event.featuredImage, alt: event.title[locale] }]
-        : [{ url: '/images/nde_in_office.jpeg', alt: 'Nfor Nde Nyambi' }],
-      publishedTime: event.date,
-      authors: ['Nfor Nde Nyambi'],
-      tags: [event.category, 'Nfor Nde Nyambi', 'NdeTek'],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
-    alternates: {
-      canonical: `/${lang}/events/${id}`,
-      languages: { en: `/en/events/${id}`, fr: `/fr/events/${id}` },
-    },
-  };
+  const title = event.title[locale];
+  return buildMetadata({
+    lang,
+    path: `/events/${id}`,
+    title: title.length > 58 ? title : `${title} | Nfor Nde Nyambi`,
+    description: event.summary[locale].length > 160 ? `${event.summary[locale].slice(0, 157).trimEnd()}…` : event.summary[locale],
+    type: 'article',
+    publishedTime: event.dateSort,
+    keywords: ['Nfor Nde Nyambi', ...(event.tools ?? [])],
+    image: event.featuredImage
+      ? { url: mediaSrc(event.featuredImage), alt: title }
+      : undefined,
+  });
 }
 
 export default async function EventPage({ params }: EventPageProps) {
@@ -72,5 +50,18 @@ export default async function EventPage({ params }: EventPageProps) {
 
   if (!event) notFound();
 
-  return <EventDetailScreen event={event} lang={lang} />;
+  const locale = lang as 'en' | 'fr';
+  return (
+    <>
+      <BreadcrumbJsonLd
+        lang={lang}
+        items={[
+          { name: locale === 'fr' ? 'Interventions' : 'Talks & events', path: '/events' },
+          { name: event.title[locale], path: `/events/${id}` },
+        ]}
+      />
+      <EventJsonLd lang={lang} event={event} />
+      <EventDetailScreen event={event} lang={lang} />
+    </>
+  );
 }

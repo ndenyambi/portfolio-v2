@@ -61,23 +61,23 @@ export default function PdfViewer({
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white" role="region" aria-label={title ?? 'PDF Document Viewer'}>
+    <div className="overflow-hidden rounded-[4px] border border-line bg-white" role="region" aria-label={title ?? 'PDF Document Viewer'}>
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-slate-100 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mist px-4 py-3">
         <div className="flex items-center gap-3">
           <button
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-mist px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-slate-200 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             disabled={currentPage <= 1}
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             aria-label="Previous page"
           >
             <ChevronLeft size={14} /> {prevLabel}
           </button>
-          <span className="text-xs font-medium text-slate-500">
+          <span className="text-xs font-medium text-muted">
             {loading ? '…' : `${currentPage} / ${numPages}`}
           </span>
           <button
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-lg border border-line bg-mist px-3 py-1.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-slate-200 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
             disabled={currentPage >= numPages}
             onClick={() => setCurrentPage((p) => Math.min(numPages, p + 1))}
             aria-label="Next page"
@@ -97,7 +97,7 @@ export default function PdfViewer({
       </div>
 
       {/* PDF Canvas or Fallback iframe */}
-      <div className="flex justify-center bg-slate-100/60 p-4" ref={containerRef}>
+      <div className="flex justify-center bg-mist p-4" ref={containerRef}>
         {error ? (
           <div className="h-[600px] w-full">
             <iframe
@@ -114,7 +114,7 @@ export default function PdfViewer({
             onLoadSuccess={onDocumentLoadSuccess}
             onLoadError={onDocumentLoadError}
             loading={
-              <div className="flex items-center justify-center gap-2 p-10 text-center text-slate-500">
+              <div className="flex items-center justify-center gap-2 p-10 text-center text-muted">
                 <FileText size={20} className="animate-pulse" /> {loadingLabel}
               </div>
             }

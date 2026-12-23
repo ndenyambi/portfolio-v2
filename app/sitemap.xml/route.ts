@@ -47,11 +47,9 @@ function buildEntries(): Entry[] {
 }
 
 function alternateLinks(hrefs: string[], locales: readonly string[]): string {
-  return hrefs
-    .map((href, i) => {
-      return `    <xhtml:link rel="alternate" hreflang="${locales[i]}" href="${href}"/>`;
-    })
-    .join('\n');
+  const links = hrefs.map((href, i) => `    <xhtml:link rel="alternate" hreflang="${locales[i]}" href="${href}"/>`);
+  links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${hrefs[0]}"/>`);
+  return links.join('\n');
 }
 
 function toXml(entries: Entry[]): string {

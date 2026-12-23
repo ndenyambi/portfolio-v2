@@ -3,199 +3,179 @@
     "home": "Accueil",
     "about": "À Propos",
     "experience": "Expérience",
-    "events": "Événements",
+    "events": "Interventions",
     "contact": "Contact",
     "getInTouch": "Me Contacter",
     "slogan": "Ingénieur Full Stack",
-    "projects": "Projets",
+    "projects": "Réalisations",
     "download_cv": "Télécharger le CV",
-    "toggle_navigation": "Basculer la navigation"
+    "toggle_navigation": "Basculer la navigation",
+    "work": "Réalisations",
+    "resume": "CV",
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "close": "Fermer"
   },
   "home": {
     "meta": {
-      "title": "Nfor Nde Nyambi | Ingénieur Logiciel Senior",
-      "description": "Portfolio officiel de Nfor Nde Nyambi — Ingénieur Full Stack Senior avec plus de 6 ans d'expérience chez Nkwa Tech, NdeTek, Yaakyi et d'autres, candidat MTech à l'Université de Buea."
+      "title": "Nfor Nde Nyambi | Ingénieur Full-Stack Senior, Buea",
+      "description": "Ingénieur full-stack senior à Buea, Cameroun. Dirige l’ingénierie de Shoracy chez NdeTek et développe l’application d’épargne Nkwa."
     },
     "hero": {
-      "greeting": "Bonjour, je suis",
+      "eyebrow": "Ingénieur Full-Stack Senior · Buea, Cameroun",
       "name": "Nfor Nde Nyambi",
-      "title": "Ingénieur Full Stack Senior",
-      "subtitle": "Je construis chez Nkwa Tech & NdeTek",
-      "bio": "Ingénieur Full Stack Senior avec plus de 6 ans d'expérience dans les écosystèmes JavaScript et PHP. Actuellement en poste chez <strong>Nkwa Tech</strong> et à la tête de l'ingénierie chez <strong>NdeTek</strong>. Titulaire d'un MTech en Génie Logiciel de l'Université de Buea (soutenu avec la plus haute distinction).",
-      "cta_events": "Emplois & Événements",
-      "cta_contact": "Me Contacter",
-      "badge_experience": "6+ Ans d'Expérience",
-      "badge_mtech": "MTech Génie Logiciel",
-      "badge_ceo": "Ingénieur Principal, NdeTek",
-      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, assis à son bureau à Buea, Cameroun",
-      "photo_alt_secondary": "Nfor Nde Nyambi présentant devant une cohorte de formation"
+      "lead": "Je construis des logiciels que les gens utilisent chaque jour. Je dirige l’ingénierie de <strong>Shoracy</strong> chez NdeTek, où plus de 3 400 étudiants préparent leurs examens, et je développe <strong>Nkwa</strong>, une application d’épargne utilisée par plus de 70 000 épargnants.",
+      "cta_work": "Voir mes réalisations",
+      "cta_cv": "Télécharger le CV",
+      "cta_contact": "Me contacter",
+      "availability": "Ouvert aux postes d’ingénieur senior et aux missions."
     },
-    "featured": {
-      "title": "Événements & Publications à la Une",
-      "view_all": "Voir Tous les Événements",
-      "read_more": "Lire la suite",
-      "title_prefix": "Événements",
-      "title_highlight": "Phares & Distinctions",
-      "subtitle": "Événements marquants, interviews médiatiques, hackathons de mentorat et soutenance de thèse.",
-      "view_all_count": "Voir Tous les Événements ({count})"
+    "facts": [
+      {
+        "value": "6+",
+        "label": "ans de logiciels en production"
+      },
+      {
+        "value": "70 000+",
+        "label": "épargnants actifs sur Nkwa"
+      },
+      {
+        "value": "3 400+",
+        "label": "étudiants sur Shoracy"
+      },
+      {
+        "value": "20+",
+        "label": "écoles utilisant Academia V2"
+      }
+    ],
+    "work": {
+      "index": "01",
+      "title": "Réalisations choisies",
+      "intro": "Des produits que j’ai construits ou dirigés, utilisés chaque jour par de vraies personnes.",
+      "view_all": "Tous les projets",
+      "read_case": "Lire l’étude de cas"
     },
-    "services": {
-      "title_prefix": "Ce que je",
-      "title_highlight": "Livre",
-      "subtitle": "Ingénierie logicielle complète, intégration de l'IA, sécurité et leadership technique pratique.",
-      "items": [
+    "experience": {
+      "index": "02",
+      "title": "Expérience",
+      "intro": "Six ans entre éditeurs de produits, agences et équipes à distance.",
+      "view_all": "Expérience complète"
+    },
+    "beyond": {
+      "index": "03",
+      "title": "Au-delà du code",
+      "intro": "J’enseigne, j’encadre et j’interviens. Chaque semaine, une partie de mon temps sert à aider les futurs ingénieurs de Buea à se lancer."
+    },
+    "notes": {
+      "index": "04",
+      "title": "Interventions, formations et interviews",
+      "view_all": "Toutes les interventions"
+    },
+    "stack": {
+      "index": "05",
+      "title": "Mes outils",
+      "groups": [
         {
-          "title": "Développement Full Stack",
-          "description": "Développement d'applications web de bout en bout avec Next.js, NestJS, Laravel et MySQL — de la conception de la base de données au déploiement en production."
+          "name": "Front-end",
+          "items": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS"
+          ]
         },
         {
-          "title": "Développement Mobile",
-          "description": "Applications mobiles multiplateformes développées avec React Native, avec une base de code unique pour iOS et Android, sans compromis sur la performance."
+          "name": "Back-end",
+          "items": [
+            "NestJS",
+            "Node.js & Express",
+            "Laravel & PHP",
+            "Prisma"
+          ]
         },
         {
-          "title": "IA (ML & DL)",
-          "description": "Conception et intégration de modèles de machine learning et de deep learning — des moteurs de recommandation aux chatbots intelligents — directement dans des systèmes en production."
+          "name": "Mobile",
+          "items": [
+            "React Native",
+            "Expo"
+          ]
         },
         {
-          "title": "Cybersécurité",
-          "description": "Une ingénierie axée sur la sécurité : flux d'authentification sécurisés, évaluations de vulnérabilités et renforcement des applications contre les vecteurs d'attaque courants."
+          "name": "Données & livraison",
+          "items": [
+            "MySQL",
+            "PostgreSQL",
+            "MongoDB",
+            "Docker",
+            "GitHub & GitLab CI"
+          ]
         },
         {
-          "title": "Freelance",
-          "description": "Disponible pour des missions en contrat ou en freelance — construire, corriger ou faire évoluer des produits logiciels pour des clients de divers secteurs."
-        },
-        {
-          "title": "Mentorat & Formation IT",
-          "description": "Accompagnement de développeurs juniors à travers des revues de code et du pair programming, ainsi que des formations payantes et structurées pour les individus et équipes souhaitant apprendre le génie logiciel ou une stack technique spécifique, à partir de zéro."
+          "name": "IA",
+          "items": [
+            "Python",
+            "Moteurs de recommandation",
+            "Contenu assisté par LLM"
+          ]
         }
       ]
     },
-    "techstack": {
-      "title": "Outils que J'utilise",
-      "subtitle": "Technologies et plateformes que j'utilise quotidiennement pour concevoir, construire et livrer des logiciels en production."
-    },
-    "skills": {
-      "title_prefix": "Expertise",
-      "title_highlight": "Technique",
-      "subtitle": "Technologies, langages et frameworks clés utilisés pour concevoir des systèmes à haute performance.",
-      "items": [
-        {
-          "name": "Écosystème Next.js & React",
-          "level": 95
-        },
-        {
-          "name": "TypeScript & JavaScript (ES6+)",
-          "level": 95
-        },
-        {
-          "name": "Python, IA & Moteurs de Recommandation",
-          "level": 90
-        },
-        {
-          "name": "Node.js, Express & NestJS",
-          "level": 90
-        },
-        {
-          "name": "MySQL, PostgreSQL & Prisma ORM",
-          "level": 88
-        },
-        {
-          "name": "PHP & Framework Laravel",
-          "level": 85
-        },
-        {
-          "name": "React Native (Développement Mobile)",
-          "level": 82
-        },
-        {
-          "name": "DevOps, Docker & Pipelines CI/CD",
-          "level": 80
-        }
-      ]
-    },
-    "journey": {
-      "title_prefix": "Parcours",
-      "title_highlight": "Professionnel",
-      "subtitle": "Postes d'ingénierie clés, leadership technique et lancements de produits au cours des 6+ dernières années.",
-      "view_full_history": "Voir l'Historique Complet"
-    },
-    "thesis_spotlight": {
-      "eyebrow": "Distinction Académique • Université de Buea",
-      "title": "Soutenance de Thèse de Master of Technology (MTech)",
-      "defended_line": "Soutenue avec la plus haute distinction au College of Technology (COT) — 29 juillet 2026",
-      "thesis_label": "Titre de la thèse :",
-      "thesis_title_text": "Conception et mise en œuvre d'une intégration CRM propulsée par l'IA avec Chatbot, interactions et moteurs de recommandation personnalisés",
-      "thesis_platform_note": "(plateforme EduPulse)",
-      "points": [
-        "Plus haute mention accordée par le jury",
-        "Synchronisation Chatbot IA & CRM en temps réel",
-        "Construit avec Next.js, Prisma, MySQL & Python ML",
-        "Thèse complète en PDF et présentation PPTX disponibles"
-      ],
-      "cta": "Voir la Thèse & les Médias"
-    },
-    "final_cta": {
-      "title": "Construisons Quelque Chose de Grand",
-      "subtitle": "Qu'il s'agisse d'un développement full-stack, d'une intégration IA ou d'un leadership technique ponctuel — je suis prêt à vous aider à le concrétiser.",
-      "contact_now": "Me Contacter Maintenant",
-      "whatsapp": "Discuter sur WhatsApp"
-    },
-    "photo_strip": {
-      "alt_1": "Nfor Nde Nyambi à son bureau, au travail",
-      "alt_2": "Nfor Nde Nyambi lors de sa cérémonie de remise de diplôme de Master",
-      "alt_3": "Nfor Nde Nyambi pendant une session de codage",
-      "alt_4": "Nfor Nde Nyambi lors d'un panel de stage"
+    "contact": {
+      "title": "Un produit à construire ou une équipe à renforcer ?",
+      "body": "Je réponds à chaque message sous un ou deux jours.",
+      "email": "nfornde8@gmail.com",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn"
     }
   },
   "about": {
     "meta": {
-      "title": "À Propos de Nfor Nde Nyambi | Ingénieur Logiciel Senior",
-      "description": "Découvrez le parcours, la carrière en génie logiciel, la recherche MTech à l'Université de Buea, et l'entrepreneuriat tech de Nfor Nde Nyambi avec NdeTek."
+      "title": "À propos | Nfor Nde Nyambi",
+      "description": "Nfor Nde Nyambi est ingénieur full-stack senior à Buea, Cameroun, titulaire d’un MTech en génie logiciel de l’Université de Buea."
     },
-    "heading": "À Propos de Moi",
-    "subheading": "Ingénieur Full Stack Senior basé à Buea, Cameroun",
-    "bio_1": "Je suis Nfor Nde Nyambi, Ingénieur Full Stack Senior originaire du Cameroun, avec plus de 6 ans d'expérience dans la conception et la livraison de logiciels en production — principalement dans les écosystèmes JavaScript et PHP.",
-    "bio_2": "Je partage actuellement mon temps entre Nkwa Tech Ltd, où je développe des fonctionnalités React Native et des API NestJS pour une application d'épargne et d'inclusion financière utilisée par plus de 70 000 épargnants actifs, et NdeTek, où je dirige une équipe de 10 ingénieurs sur NdeTek Papers — une plateforme donnant à plus de 2 500 étudiants dans quatre universités camerounaises un accès aux épreuves d'examens avec des solutions générées par IA. Auparavant, j'ai travaillé chez Yaakyi (Royaume-Uni, à distance), Zinger Systems et Wandaprep, en développant des produits clients sur toute la pile technologique.",
-    "bio_3": "En juillet 2026, j'ai soutenu mon Master of Technology (MTech) en Génie Logiciel au College of Technology de l'Université de Buea — avec la plus haute distinction, après avoir obtenu mon BTech en 2023. Mes recherches ont porté sur l'intégration CRM propulsée par l'IA, les interactions par chatbot et les moteurs de recommandation personnalisés (le système EduPulse).",
-    "metrics": {
-      "years": "Ans d'Expérience",
-      "users": "Utilisateurs Plateforme",
-      "events": "Événements & Reconnaissances",
-      "distinction": "Plus Haute Distinction"
-    },
-    "highlights_title": "Domaines Clés",
-    "highlights": [
-      "Ingénierie Full-Stack : Next.js, NestJS, Laravel, React Native, MySQL",
-      "IA & Machine Learning : Chatbots CRM, moteurs de recommandation, NLP",
-      "Leadership Technique : Direction d'équipes, encadrement de stagiaires jusqu'à des postes permanents",
-      "Produits réels livrés : plateformes fintech, ed-tech et civic-tech utilisées par des milliers d'utilisateurs"
+    "eyebrow": "À propos",
+    "heading": "Ingénieur, chef d’équipe et formateur, basé à Buea.",
+    "bio": [
+      "Je suis Nfor Nde Nyambi, ingénieur full-stack camerounais. Depuis six ans, je conçois et livre des logiciels en production, surtout dans les écosystèmes JavaScript et PHP, pour des produits utilisés par des dizaines de milliers de personnes.",
+      "Aujourd’hui, je dirige chez NdeTek l’équipe qui construit Shoracy, une plateforme de préparation aux examens utilisée par plus de 3 400 étudiants, et je développe l’application d’épargne de Nkwa pour plus de 70 000 épargnants actifs. Auparavant, j’ai travaillé avec Yaakyi au Royaume-Uni (à distance), Zinger Systems et Wandaprep.",
+      "Transmettre fait partie du métier. J’ai co-dirigé le premier stage de l’Orange Digital Center à l’Université de Buea, j’anime des formations back-end pour de jeunes développeurs, et trois stagiaires que j’ai encadrés chez NdeTek ont été recrutés six mois plus tôt que prévu.",
+      "En juillet 2026, j’ai soutenu mon Master of Technology en génie logiciel à l’Université de Buea avec la meilleure note. Mon mémoire portait sur un chatbot CRM propulsé par l’IA avec des recommandations personnalisées."
     ],
-    "cta_events": "Événements Carrière",
-    "cta_contact": "Me Contacter",
-    "badge": "Biographie & Parcours",
-    "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, à son bureau à Buea, Cameroun",
-    "card_slogan": "Ingénieur Full Stack",
-    "card_bio": "Basé à Buea, Région du Sud-Ouest, Cameroun. En poste chez Nkwa Tech & NdeTek. MTech de l'Université de Buea.",
-    "gallery_title": "Quelques moments du travail",
-    "gallery_subtitle": "Formation de développeurs et intervention à l'Orange Digital Center de Buea.",
-    "gallery_alt_1": "Nfor Nde Nyambi, portrait en gros plan",
-    "gallery_alt_2": "Nfor Nde Nyambi examinant du code sur un ordinateur portable pendant une formation à l'Orange Digital Center",
-    "gallery_alt_3": "Nfor Nde Nyambi présentant à un petit groupe de stagiaires, ordinateur portable en main",
-    "gallery_alt_4": "Nfor Nde Nyambi lors de sa cérémonie de remise de diplôme de Master, Université de Buea",
-    "gallery_alt_5": "Nfor Nde Nyambi avec une cohorte de stagiaires à l'Orange Digital Center de Buea",
-    "gallery_alt_6": "Nfor Nde Nyambi lors d'un événement « Engage for Change » de l'Orange Digital Center",
-    "gallery_alt_7": "Nfor Nde Nyambi travaillant à son bureau, plan large",
-    "gallery_alt_8": "Nfor Nde Nyambi, portrait formel en pied"
+    "facts_title": "En bref",
+    "facts": [
+      {
+        "label": "Basé à",
+        "value": "Buea, Région du Sud-Ouest, Cameroun"
+      },
+      {
+        "label": "Actuellement",
+        "value": "NdeTek (Shoracy) et Nkwa Tech"
+      },
+      {
+        "label": "Formation",
+        "value": "MTech et BTech en génie logiciel, Université de Buea"
+      },
+      {
+        "label": "Domaines",
+        "value": "Produits web et mobiles, API, direction technique"
+      }
+    ],
+    "education_title": "Formation",
+    "gallery_title": "Photos",
+    "gallery_intro": "Interventions, formations et remise de diplôme.",
+    "cta_title": "Travailler ensemble ?",
+    "cta_contact": "Me contacter",
+    "cta_cv": "Télécharger le CV"
   },
   "experience": {
     "meta": {
-      "title": "Expérience Professionnelle & Éducation | Nfor Nde Nyambi",
-      "description": "Découvrez le parcours professionnel et académique de Nfor Nde Nyambi — Ingénieur Full Stack Senior chez Nkwa Tech et NdeTek, diplômé MTech de l'Université de Buea."
+      "title": "Expérience & formation | Nfor Nde Nyambi",
+      "description": "Six ans d’ingénierie chez Nkwa Tech, NdeTek, Yaakyi (R.-U.), Zinger Systems et Wandaprep, ainsi qu’un MTech et un BTech de l’Université de Buea."
     },
-    "heading": "Expérience Professionnelle & Éducation",
-    "subheading": "Parcours académique, postes d'ingénierie et leadership technique de Nfor Nde Nyambi.",
-    "work_title": "Expérience Professionnelle",
-    "edu_title": "Éducation & Diplômes",
+    "heading": "Mon parcours",
+    "subheading": "Six ans à livrer des logiciels en production, diriger des équipes et encadrer des ingénieurs.",
+    "work_title": "Postes",
+    "edu_title": "Formation",
     "jobs": [
       {
         "role": "Ingénieur Full Stack",
@@ -216,7 +196,7 @@
         "company": "NdeTek",
         "location": "Buea, Cameroun",
         "period": "Fév 2024 – Présent",
-        "description": "Direction d'une équipe de 10 personnes pour la construction de NdeTek Papers, une plateforme servant aujourd'hui plus de 2 500 étudiants universitaires dans 4 universités au Cameroun. Développement d'une bibliothèque de plus de 3 000 anciens sujets et corrigés. Intégration d'un modèle d'IA pour générer automatiquement les solutions, réduisant les délais de production de 30%. Gestion du cycle de vie complet du produit — architecture, frontend, backend, déploiement et encadrement des stagiaires.",
+        "description": "Direction de l’équipe d’ingénierie de 10 personnes qui construit Shoracy (anciennement NdeTek Papers), utilisée par plus de 3 400 étudiants dans 4 établissements au Cameroun. Bibliothèque portée à plus de 3 400 anciens sujets corrigés sur plus de 820 cours. Intégration d’un modèle d’IA qui pré-rédige les corrigés, rendant l’équipe contenu 30 % plus efficace. Responsable du cycle de vie complet du produit, de l’architecture au déploiement, et encadrement de trois stagiaires recrutés six mois plus tôt que prévu.",
         "skills": [
           "Next.js",
           "TypeScript",
@@ -276,7 +256,7 @@
         "institution": "Université de Buea",
         "location": "Buea, Cameroun",
         "period": "10/2024 – 06/2026",
-        "grade": "Mention Très Bien avec la Plus Haute Distinction",
+        "grade": "Soutenu avec la meilleure note, juillet 2026",
         "description": "Recherche avancée et étude pratique des paradigmes de génie logiciel, des architectures distribuées, de l'intégration CRM et des systèmes de recommandation propulsés par l'IA (EduPulse)."
       },
       {
@@ -288,23 +268,20 @@
         "description": "Bases solides en informatique, systèmes de bases de données, modèles de conception logicielle et méthodologies de programmation."
       }
     ],
-    "badge": "Parcours Professionnel & Académique",
-    "work_subtitle": "6+ Ans d'Ingénierie Commerciale & de Leadership",
-    "edu_subtitle": "Diplômes Académiques & Soutenances de Thèse"
+    "eyebrow": "Expérience",
+    "cv_cta": "Télécharger le CV complet"
   },
   "projects": {
     "meta": {
-      "title": "Projets | Nfor Nde Nyambi",
-      "description": "Une sélection de projets logiciels réels de Nfor Nde Nyambi — applications fintech, ed-tech, civic-tech et transit, construites avec Next.js, NestJS, Laravel et React Native."
+      "title": "Réalisations & études de cas | Nfor Nde Nyambi",
+      "description": "Études de cas de Nfor Nde Nyambi : Shoracy, Nkwa, River Pools, Academia V2 et Wandaprep, ainsi que des projets open source en démo."
     },
-    "badge": "Ce que j'ai construit",
-    "heading": "Projets",
-    "subheading": "Une sélection de logiciels réels et fonctionnels que j'ai construits — la plupart open source. Plusieurs ont des démonstrations en ligne que vous pouvez consulter dès maintenant.",
-    "live_demo": "Démo en Ligne",
-    "view_code": "Voir le Code",
-    "flagship_title": "Projets Phares",
-    "other_title": "Autres Projets",
-    "more_on_github_prefix": "Plus de mon travail est sur",
+    "heading": "Les produits que j’ai construits et dirigés",
+    "subheading": "Cinq produits utilisés par de vraies personnes, présentés en courtes études de cas, puis des projets open source à ouvrir et tester.",
+    "live_demo": "Démo",
+    "view_code": "Code source",
+    "other_title": "Petites expériences",
+    "more_on_github_prefix": "Plus sur",
     "more_on_github_link": "GitHub",
     "items": [
       {
@@ -322,7 +299,8 @@
           "Sélection de siège sur plan visuel avec disponibilité en temps réel",
           "Redux Toolkit pour un état de réservation prévisible à travers les étapes",
           "Export statique déployé sur GitHub Pages — aucune serveur requis pour la démo"
-        ]
+        ],
+        "image": "/images/projects/swift-bus.jpg"
       },
       {
         "title": "TransitStay",
@@ -338,7 +316,8 @@
           "Intégration de géocodage réel plutôt que des coordonnées codées en dur",
           "Export statique pour un hébergement gratuit et simple",
           "Fil de découverte en cartes, optimisé pour une navigation rapide"
-        ]
+        ],
+        "image": "/images/projects/transitstay.jpg"
       },
       {
         "title": "Portail Étudiant COT Buea",
@@ -355,7 +334,26 @@
           "L'une de trois applications coordonnées (portail étudiant, tableau de bord admin, API Laravel)",
           "Bibliothèque Material UI pour une interface cohérente et accessible",
           "Vues basées sur les rôles pour que chaque étudiant ne voie que ses propres données"
-        ]
+        ],
+        "image": "/images/projects/cot-buea.jpg"
+      },
+      {
+        "title": "ODC Buea — Authentification PHP & gestion de produits",
+        "image": "/images/projects/odc-buea.jpg",
+        "description": "Une application PHP et MySQL avec authentification et gestion de produits, construite en direct pendant une formation back-end.",
+        "details": "Construite en direct, étape par étape, pendant la formation back-end PHP et MySQL que j’ai animée à l’Orange Digital Center de Buea en août 2026. Les apprenants ont vu une application complète prendre forme : inscription et connexion avec mots de passe hachés et sessions, puis un catalogue de produits avec création, lecture, modification et suppression, envoi d’images et prix en FCFA. Le dépôt sert de référence à la promotion.",
+        "highlights": [
+          "Écrite en direct devant une promotion",
+          "Connexion sécurisée avec mots de passe hachés et sessions",
+          "Gestion complète des produits avec envoi d’images"
+        ],
+        "stack": [
+          "PHP",
+          "MySQL",
+          "HTML & CSS"
+        ],
+        "github": "https://github.com/ndenyambi/ODC-Buea",
+        "live": "https://ndenyambi.github.io/ODC-Buea/"
       },
       {
         "title": "Tableau de Bord Admin COT Buea",
@@ -493,15 +491,140 @@
         "description": "Une petite application pour organiser les informations familiales, les horaires partagés et les activités du foyer en un seul endroit, construite pour remplacer les notes éparses et les discussions de groupe.",
         "github": "https://github.com/ndenyambi/family-app"
       }
-    ]
+    ],
+    "featured": [
+      {
+        "slug": "shoracy",
+        "title": "Shoracy",
+        "company": "NdeTek",
+        "role": "Lead Ingénieur Full-Stack",
+        "period": "2024 – aujourd’hui",
+        "metric": "3 400+ étudiants · 820+ cours",
+        "summary": "La préparation aux examens pour les étudiants camerounais : anciens sujets, corrigés et quiz, sur le web et sur mobile.",
+        "details": "Shoracy (anciennement NdeTek Papers) est le produit phare de NdeTek. Les étudiants de l’Université de Buea, de l’Université de Bamenda, de HIBMAT et de Landmark révisent à partir d’anciens sujets d’examen accompagnés de corrigés, puis s’évaluent grâce à des quiz et un classement. Je dirige l’équipe d’ingénierie de 10 personnes et je suis responsable du produit de bout en bout : architecture, clients web et mobile, API, déploiement et chaîne de production des contenus. Nous avons intégré un modèle d’IA qui rédige des propositions de corrigés relues par l’équipe, ce qui l’a rendue 30 % plus efficace.",
+        "highlights": [
+          "3 400+ étudiants dans 4 établissements",
+          "3 400+ anciens sujets corrigés, sur plus de 820 cours",
+          "Corrigés pré-rédigés par IA : équipe contenu 30 % plus efficace",
+          "Trois stagiaires recrutés à plein temps six mois plus tôt que prévu"
+        ],
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Prisma",
+          "MySQL",
+          "Python"
+        ],
+        "image": "/images/projects/shoracy.jpg",
+        "url": ""
+      },
+      {
+        "slug": "nkwa",
+        "title": "Nkwa",
+        "company": "Nkwa Tech Ltd",
+        "role": "Ingénieur Full-Stack",
+        "period": "2026 – aujourd’hui",
+        "metric": "70 000+ épargnants actifs",
+        "summary": "Une application d’épargne et d’inclusion financière qui aide les Camerounais à épargner seuls ou en groupe.",
+        "details": "Nkwa aide chacun à prendre l’habitude d’épargner, individuellement ou en groupe. Je développe des fonctionnalités dans l’application mobile React Native et TypeScript et je construis les API NestJS et MySQL des nouvelles fonctions d’épargne, de transaction et de compte, de la spécification jusqu’à la mise en production avec les équipes produit et mobile. Chaque changement suit un flux GitHub structuré (branches, pull requests, revue de code) pour livrer régulièrement et sans surprise.",
+        "highlights": [
+          "Utilisée par plus de 70 000 épargnants actifs",
+          "Fonctionnalités mobiles en React Native et TypeScript",
+          "API NestJS et MySQL pour l’épargne, les transactions et les comptes"
+        ],
+        "stack": [
+          "React Native",
+          "TypeScript",
+          "NestJS",
+          "MySQL"
+        ],
+        "image": "/images/projects/nkwa.jpg",
+        "url": "https://mynkwa.com"
+      },
+      {
+        "slug": "river-pools",
+        "title": "River Pools & Lead Rotator",
+        "company": "Zinger Systems · client : River Pools (États-Unis)",
+        "role": "Ingénieur Full-Stack",
+        "period": "2022 – 2024",
+        "metric": "17 franchises · 5 000+ clients",
+        "summary": "Le site de production d’un fabricant américain de piscines et l’application qui répartit ses prospects entre 17 franchises.",
+        "details": "Chez Zinger Systems, j’ai maintenu le site de production de River Pools et son application Lead Rotator sur la pile MERN. River Pools vend à travers un réseau de 17 franchises servant plus de 5 000 clients, et le Lead Rotator décide quelle franchise reçoit chaque nouveau prospect. J’ai livré correctifs et fonctionnalités sur le site public comme sur l’outil interne de répartition, tout en encadrant les stagiaires de l’équipe.",
+        "highlights": [
+          "Réseau de 17 franchises et plus de 5 000 clients",
+          "Le Lead Rotator répartit les prospects entrants dans le réseau",
+          "Encadrement de stagiaires sur un site de production américain"
+        ],
+        "stack": [
+          "MongoDB",
+          "Express",
+          "React",
+          "Node.js"
+        ],
+        "image": "/images/projects/river-pools.jpg",
+        "url": "https://www.riverpoolsandspas.com"
+      },
+      {
+        "slug": "academia",
+        "title": "Academia V2",
+        "company": "Zinger Systems",
+        "role": "Chef d’équipe",
+        "period": "2022 – 2024",
+        "metric": "20+ écoles · 10 000+ élèves",
+        "summary": "Un logiciel de gestion scolaire qui a remplacé le papier pour les notes, les présences, les frais et les résultats.",
+        "details": "J’ai dirigé une équipe de 6 personnes chez Zinger Systems, stagiaires compris, pour construire Academia V2, un SaaS de gestion scolaire aujourd’hui utilisé par plus de 20 établissements secondaires au Cameroun et plus de 10 000 élèves au total. Il remplace les processus manuels de notes, de présences, de frais et de résultats par un seul système partagé par l’administration, les enseignants et l’économat. En parallèle, j’ai formé les stagiaires au développement full-stack sur un vrai produit client.",
+        "highlights": [
+          "Adopté par plus de 20 établissements, 10 000+ élèves",
+          "Direction d’une équipe de 6 personnes, stagiaires compris",
+          "Notes, présences, frais et résultats dans un seul système"
+        ],
+        "stack": [
+          "Architecture SaaS",
+          "JavaScript full-stack",
+          "Direction d’équipe"
+        ],
+        "image": "/images/projects/academia.jpg",
+        "url": ""
+      },
+      {
+        "slug": "wandaprep",
+        "title": "Wandaprep",
+        "company": "Wandaprep",
+        "role": "Ingénieur Full-Stack",
+        "period": "2020 – 2022",
+        "metric": "1 000+ utilisateurs · 20 pays",
+        "summary": "Une plateforme pratique qui prépare les ingénieurs DevOps et cloud aux entretiens techniques par des tâches réelles.",
+        "details": "Wandaprep enseigne le DevOps et le cloud par la pratique : les apprenants réalisent de vraies tâches dans leur propre compte AWS et se préparent aux entretiens techniques en chemin. J’ai construit et fait évoluer la plateforme avec Next.js, NestJS et PostgreSQL, et amélioré les performances et le temps de chargement de 25 % grâce à des optimisations front-end et back-end ciblées. Elle compte aujourd’hui plus de 1 000 apprenants dans 20 pays.",
+        "highlights": [
+          "1 000+ utilisateurs dans 20 pays",
+          "Performances et temps de chargement améliorés de 25 %",
+          "Front-end Next.js, back-end NestJS et PostgreSQL"
+        ],
+        "stack": [
+          "Next.js",
+          "NestJS",
+          "PostgreSQL",
+          "TypeScript"
+        ],
+        "image": "/images/projects/wandaprep.jpg",
+        "url": "https://wandaprep.com"
+      }
+    ],
+    "eyebrow": "Réalisations",
+    "featured_title": "Études de cas",
+    "open_source_title": "Open source & démos",
+    "outcomes": "Résultats",
+    "stack_label": "Technologies",
+    "visit_site": "Voir le site",
+    "role_label": "Rôle"
   },
   "events": {
     "meta": {
-      "title": "Événements & Publications | Nfor Nde Nyambi",
-      "description": "Explorez les étapes clés de la carrière, la soutenance de thèse, les sessions de formation, les interviews TV et les événements de jury de Nfor Nde Nyambi."
+      "title": "Interventions & formations | Nfor Nde Nyambi",
+      "description": "Soutenance de thèse, formations à l’Orange Digital Center, jury de hackathon et interviews médias de Nfor Nde Nyambi."
     },
-    "heading": "Événements & Publications",
-    "subheading": "Étapes clés, soutenance de recherche, sessions de formation, apparitions médiatiques et jurys.",
+    "heading": "Interventions, formations et interviews",
+    "subheading": "Là où j’ai enseigné, siégé dans un jury, été interviewé ou soutenu mes travaux.",
     "filter_all": "Tous",
     "filter_research": "Recherche",
     "filter_mentorship": "Mentorat",
@@ -513,7 +636,7 @@
     "prev": "Précédent",
     "next": "Suivant",
     "no_events": "Aucun événement trouvé pour cette catégorie.",
-    "badge": "Réalisations & Activités Publiques"
+    "eyebrow": "Interventions"
   },
   "link_labels": {
     "linkedin_defense_post": "Publication LinkedIn - Soutenance",
@@ -568,11 +691,11 @@
   },
   "contact": {
     "meta": {
-      "title": "Contacter Nfor Nde Nyambi | WhatsApp, Email & Réseaux",
-      "description": "Contactez Nfor Nde Nyambi via WhatsApp, Email, TikTok, LinkedIn ou GitHub. Disponible pour du conseil, de la collaboration et des demandes médias."
+      "title": "Contact | Nfor Nde Nyambi",
+      "description": "Contactez Nfor Nde Nyambi par e-mail, WhatsApp ou LinkedIn pour un poste d’ingénieur, une mission, une formation ou une intervention."
     },
-    "heading": "Me Contacter",
-    "subheading": "Contactez-moi directement via l'un des canaux ci-dessous. Pas de formulaire — juste une communication directe.",
+    "heading": "Parlons-en.",
+    "subheading": "Le plus rapide est l’e-mail ou WhatsApp. Je réponds généralement sous un ou deux jours.",
     "phone_label": "Téléphone / WhatsApp",
     "email_label": "Email",
     "location_label": "Localisation",
@@ -585,27 +708,18 @@
     "facebook_label": "Facebook",
     "whatsapp_cta": "Discuter sur WhatsApp",
     "email_cta": "Envoyer un Email",
-    "badge": "Contact Direct"
+    "eyebrow": "Contact",
+    "elsewhere": "Ailleurs",
+    "photo_alt": "Nfor Nde Nyambi assis, à l’écoute pendant un panel"
   },
   "footer": {
-    "tagline": "Ingénieur Full Stack Senior",
+    "tagline": "Ingénieur full-stack senior à Buea, Cameroun.",
+    "pages": "Pages",
+    "elsewhere": "Ailleurs",
+    "contact": "Contact",
+    "location": "Buea, Cameroun",
     "rights": "Tous droits réservés.",
-    "built_by": "Construit par Nfor Nde Nyambi",
-    "powered_by": "Propulsé par",
-    "slogan": "Ingénieur Full Stack",
-    "blurb": "Ingénieur Full Stack Senior, en poste chez Nkwa Tech et à la tête de l'ingénierie chez NdeTek — systèmes web en production, applications mobiles et solutions éducatives propulsées par l'IA.",
-    "nav_heading": "Navigation",
-    "expertise_heading": "Expertise Principale",
-    "expertise": [
-      "Développement Full Stack",
-      "Développement Mobile",
-      "IA (ML & DL)",
-      "Cybersécurité",
-      "Freelance",
-      "Mentorat & Formation IT"
-    ],
-    "connect_heading": "Contact",
-    "availability": "Disponible pour des contrats, du leadership technique ponctuel et des postes à temps plein."
+    "back_to_top": "Haut de page"
   },
   "common": {
     "lang_en": "EN",
@@ -622,14 +736,61 @@
     "download": "Télécharger"
   },
   "jsonld": {
-    "job_title": "Ingénieur Full Stack Senior",
-    "org_description": "Entreprise technologique proposant des solutions logicielles innovantes, dont NdeTek Papers, une plateforme EdTech au service des étudiants universitaires camerounais."
+    "job_title": "Ingénieur Full-Stack Senior",
+    "org_description": "Entreprise de logiciels à Buea, Cameroun, éditrice de Shoracy, une plateforme de préparation aux examens pour étudiants."
   },
   "not_found": {
     "title": "Cette page a pris un mauvais virage",
     "description": "La page que vous recherchez n'existe pas ou a peut-être été déplacée. Revenons sur la bonne voie.",
     "cta_home": "Retour à l'Accueil",
     "cta_events": "Voir les Événements",
-    "back_link": "Ou retournez d'où vous venez"
+    "back_link": "Ou retournez d'où vous venez",
+    "cta_work": "Voir mes réalisations"
+  },
+  "photos": {
+    "portraitOffice": {
+      "alt": "Nfor Nde Nyambi assis dans son fauteuil de bureau à Buea, Cameroun",
+      "caption": "Au bureau, à Buea"
+    },
+    "portraitSeated": {
+      "alt": "Nfor Nde Nyambi assis, à l’écoute pendant un panel",
+      "caption": "À l’écoute lors d’un panel"
+    },
+    "portraitFormal": {
+      "alt": "Nfor Nde Nyambi debout, en chemise et cravate",
+      "caption": "Nfor Nde Nyambi"
+    },
+    "portraitSideProfile": {
+      "alt": "Portrait rapproché de Nfor Nde Nyambi regardant de côté",
+      "caption": "Nfor Nde Nyambi"
+    },
+    "officeDesk": {
+      "alt": "Nfor Nde Nyambi travaillant à son bureau sur un ordinateur portable",
+      "caption": "L’essentiel du travail se fait ici"
+    },
+    "speakingMicrophone": {
+      "alt": "Nfor Nde Nyambi parlant au micro",
+      "caption": "Intervention à Beyond Dialogue, Buea"
+    },
+    "speakingAudience": {
+      "alt": "Nfor Nde Nyambi s’adressant à un public assis, micro en main",
+      "caption": "Beyond Dialogue, Buea"
+    },
+    "graduationMtech": {
+      "alt": "Nfor Nde Nyambi avec son étole de diplômé, tenant son mémoire de MTech",
+      "caption": "Après la soutenance de mon MTech, juillet 2026"
+    },
+    "odcEngageForChange": {
+      "alt": "Nfor Nde Nyambi assis avec d’autres formateurs lors d’un événement de l’Orange Digital Center",
+      "caption": "Engage for Change, Orange Digital Center Buea"
+    },
+    "odcClubTeam": {
+      "alt": "Nfor Nde Nyambi avec l’équipe du Club Orange Digital Center de l’Université de Buea",
+      "caption": "Avec l’équipe du Club ODC, Université de Buea"
+    },
+    "odcCohort": {
+      "alt": "Nfor Nde Nyambi avec une grande promotion d’apprenants de l’Orange Digital Center",
+      "caption": "Une promotion de formation à l’Orange Digital Center"
+    }
   }
 }

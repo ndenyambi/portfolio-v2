@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { hoverLift, EASE } from '@/components/motion/Reveal';
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface GalleryItem {
   type: 'image' | 'video' | 'linkedin-embed';
@@ -58,13 +58,12 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
         {/* Left Column: First Primary Item */}
         <motion.div
           onClick={() => openLightbox(0)}
-          {...hoverLift}
-          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-slate-200 bg-slate-100 sm:h-72 md:h-80"
+          className="relative h-56 cursor-pointer overflow-hidden rounded-[4px] border border-line bg-mist sm:h-72 md:h-80"
         >
           {firstItem.type === 'video' ? (
             <div className="flex h-full w-full items-center justify-center bg-slate-900 text-white">
               <div className="text-center">
-                <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600">
+                <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-accent">
                   <Play size={22} className="translate-x-0.5 fill-current" />
                 </div>
                 <div className="text-sm font-semibold">{t('play_video')}</div>
@@ -92,8 +91,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                 <motion.div
                   key={item.url + idx}
                   onClick={() => openLightbox(itemIndex)}
-                  {...hoverLift}
-                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
+                          className="relative h-full cursor-pointer overflow-hidden rounded-[4px] border border-line bg-mist"
                 >
                   <Image
                     src={getItemUrl(item.url)}
@@ -122,7 +120,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/95 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/95 p-4"
             onClick={closeLightbox}
             role="dialog"
             aria-modal="true"

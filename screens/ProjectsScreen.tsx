@@ -1,12 +1,23 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
-import { ExternalLink, Folder } from 'lucide-react';
-import { SiGithub } from 'react-icons/si';
-import { Reveal, StaggerGroup, StaggerItem, hoverLift } from '@/components/motion/Reveal';
+import { Container, PageHeader, SectionHeading, ArrowLink, Shot, DotList } from '@/components/ui';
 
 interface ProjectsScreenProps {
   lang: string;
+}
+
+interface Featured {
+  slug: string;
+  title: string;
+  company: string;
+  role: string;
+  period: string;
+  metric: string;
+  summary: string;
+  details: string;
+  highlights: string[];
+  stack: string[];
+  image: string;
+  url: string;
 }
 
 interface ProjectItem {
@@ -17,146 +28,141 @@ interface ProjectItem {
   stack?: string[];
   github: string;
   live?: string;
+  image?: string;
 }
 
 export default function ProjectsScreen({ lang: _lang }: ProjectsScreenProps) {
   const t = useTranslations('projects');
 
-  const items = (t.raw('items') as ProjectItem[]) || [];
-  const otherItems = (t.raw('other_items') as ProjectItem[]) || [];
+  const featured = t.raw('featured') as Featured[];
+  const items = t.raw('items') as ProjectItem[];
+  const otherItems = t.raw('other_items') as ProjectItem[];
+  const withShots = items.filter((p) => p.image);
+  const withoutShots = items.filter((p) => !p.image);
 
   return (
-    <div className="pt-24 space-y-16 pb-20">
-      {/* Page Banner Header */}
-      <section className="relative py-12 border-b border-slate-200 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-600 px-3.5 py-1.5 rounded-full border border-blue-200 text-xs font-semibold uppercase tracking-wider">
-              <span>{t('badge')}</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-5">
-              {t('heading')}
-            </h1>
-            <p className="text-lg text-slate-500 max-w-2xl">{t('subheading')}</p>
-          </Reveal>
-        </div>
-      </section>
+    <>
+      <PageHeader eyebrow={t('eyebrow')} title={t('heading')} intro={t('subheading')} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-        {/* Flagship Projects */}
-        <section className="space-y-8">
-          <Reveal className="flex items-center space-x-3 border-b border-slate-200 pb-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{t('flagship_title')}</h2>
-          </Reveal>
+      {/* ── Case studies ─────────────────────────────────────── */}
+      <section aria-labelledby="case-studies" className="py-16 sm:py-20">
+        <Container>
+          <h2 id="case-studies" className="sr-only">{t('featured_title')}</h2>
+          <div className="space-y-24 sm:space-y-32">
+            {featured.map((p, i) => (
+              <article key={p.slug} id={p.slug} className="scroll-mt-28">
+                <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+                  <div className={`lg:col-span-7 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                    <Shot
+                      src={p.image}
+                      alt={`${p.title} — ${p.summary}`}
+                      sizes="(max-width: 1024px) 100vw, 680px"
+                      preload={i === 0}
+                    />
+                  </div>
+                  <div className="lg:col-span-5">
+                    <p className="font-mono text-xs text-accent">
+                      {String(i + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
+                    </p>
+                    <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.015em] text-ink sm:text-[2.6rem] sm:leading-tight">
+                      {p.title}
+                    </h3>
+                    <p className="mt-4 text-lg leading-relaxed text-ink-soft">{p.summary}</p>
+                    <dl className="mt-6 border-t border-line text-sm">
+                      <div className="flex justify-between gap-4 border-b border-line py-3">
+                        <dt className="text-muted">{t('role_label')}</dt>
+                        <dd className="text-right text-ink">{p.role}</dd>
+                      </div>
+                    </dl>
+                    <p className="flex justify-between gap-4 border-b border-line py-3 text-sm">
+                      <span className="text-muted">{p.company}</span>
+                      <span className="shrink-0 font-mono text-ink">{p.period}</span>
+                    </p>
+                    {p.url && (
+                      <div className="mt-6">
+                        <ArrowLink href={p.url} external>
+                          {t('visit_site')}
+                        </ArrowLink>
+                      </div>
+                    )}
+                  </div>
+                </div>
 
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.08}>
-            {items.map((project) => (
-              <StaggerItem
-                key={project.title}
-                {...hoverLift}
-                className="glass-panel p-6 rounded-2xl border border-slate-200 glass-card-hover flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <h3 className="text-lg font-bold text-slate-900">{project.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{project.description}</p>
-                  {project.details && (
-                    <p className="text-slate-600 text-sm leading-relaxed">{project.details}</p>
-                  )}
-                  {project.highlights && project.highlights.length > 0 && (
-                    <ul className="space-y-1.5 pt-1">
-                      {project.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
-                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
+                <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-14">
+                  <p className="leading-relaxed text-ink-soft lg:col-span-7 lg:text-[1.05rem]">{p.details}</p>
+                  <div className="lg:col-span-5">
+                    <p className="eyebrow">{t('outcomes')}</p>
+                    <ul className="mt-4 space-y-3">
+                      {p.highlights.map((h) => (
+                        <li key={h} className="flex gap-3 text-ink">
+                          <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-accent" />
                           <span>{h}</span>
                         </li>
                       ))}
                     </ul>
-                  )}
-                  {project.stack && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {project.stack.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-[11px] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md text-slate-600"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                    <p className="eyebrow mt-8">{t('stack_label')}</p>
+                    <DotList items={p.stack} className="mt-3 text-[0.95rem]" />
+                  </div>
                 </div>
-
-                <div className="flex flex-wrap gap-3 pt-2 border-t border-slate-200">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center space-x-1.5 text-sm font-semibold text-slate-600 hover:text-blue-600 transition-colors"
-                  >
-                    <SiGithub size={15} />
-                    <span>{t('view_code')}</span>
-                  </a>
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center space-x-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
-                    >
-                      <ExternalLink size={15} />
-                      <span>{t('live_demo')}</span>
-                    </a>
-                  )}
-                </div>
-              </StaggerItem>
+              </article>
             ))}
-          </StaggerGroup>
-        </section>
+          </div>
+        </Container>
+      </section>
 
-        {/* Other Projects */}
-        <section className="space-y-8">
-          <Reveal className="flex items-center space-x-3 border-b border-slate-200 pb-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{t('other_title')}</h2>
-          </Reveal>
-
-          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" staggerDelay={0.06}>
-            {otherItems.map((project) => (
-              <StaggerItem
-                key={project.title}
-                className="glass-panel p-5 rounded-xl border border-slate-200 glass-card-hover space-y-3"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-bold text-slate-900">{project.title}</h3>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={project.title}
-                    className="shrink-0 text-slate-500 hover:text-blue-600 transition-colors"
-                  >
-                    <SiGithub size={16} />
-                  </a>
+      {/* ── Open source with live demos ──────────────────────── */}
+      <section className="py-16 sm:py-24">
+        <Container>
+          <SectionHeading title={t('open_source_title')} />
+          <div className="mt-12 grid gap-x-10 gap-y-16 md:grid-cols-2">
+            {withShots.map((p) => (
+              <article key={p.title}>
+                <Shot src={p.image!} alt={`${p.title} — ${p.description}`} sizes="(max-width: 768px) 100vw, 520px" />
+                <h3 className="mt-6 font-display text-2xl font-medium text-ink">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{p.details ?? p.description}</p>
+                {p.highlights && (
+                  <ul className="mt-4 space-y-2">
+                    {p.highlights.map((h) => (
+                      <li key={h} className="flex gap-3 text-[0.95rem] text-ink-soft">
+                        <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {p.stack && <DotList items={p.stack} className="mt-4" />}
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+                  {p.live && <ArrowLink href={p.live} external>{t('live_demo')}</ArrowLink>}
+                  <ArrowLink href={p.github} external>{t('view_code')}</ArrowLink>
                 </div>
-                <p className="text-slate-500 text-sm leading-relaxed">{project.description}</p>
-              </StaggerItem>
+              </article>
             ))}
-          </StaggerGroup>
+          </div>
 
-          <Reveal className="text-center pt-4">
-            <a
-              href="https://github.com/ndenyambi"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors"
-            >
-              <Folder size={16} />
-              <span>
-                {t('more_on_github_prefix')} <span className="text-blue-600">{t('more_on_github_link')}</span>
-              </span>
+          <ul className="mt-20 border-t border-line">
+            {[...withoutShots, ...otherItems].map((p) => (
+              <li key={p.title} className="grid gap-2 border-b border-line py-6 md:grid-cols-12 md:gap-6">
+                <h3 className="font-display text-xl font-medium text-ink md:col-span-4">{p.title}</h3>
+                <div className="md:col-span-6">
+                  <p className="leading-relaxed text-ink-soft">{p.description}</p>
+                  {p.stack && <DotList items={p.stack} className="mt-2" />}
+                </div>
+                <div className="flex gap-5 md:col-span-2 md:flex-col md:items-end md:gap-1 md:pt-1">
+                  {p.live && <ArrowLink href={p.live} external>{t('live_demo')}</ArrowLink>}
+                  <ArrowLink href={p.github} external>{t('view_code')}</ArrowLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-10 text-ink-soft">
+            {t('more_on_github_prefix')}{' '}
+            <a href="https://github.com/ndenyambi" target="_blank" rel="noopener noreferrer me" className="text-link text-ink">
+              {t('more_on_github_link')}
             </a>
-          </Reveal>
-        </section>
-      </div>
-    </div>
+          </p>
+        </Container>
+      </section>
+    </>
   );
 }

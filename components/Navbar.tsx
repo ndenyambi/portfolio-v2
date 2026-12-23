@@ -4,9 +4,6 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { Menu, X, Globe, Download } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { hoverPress, EASE } from '@/components/motion/Reveal';
 
 interface NavbarProps {
   lang: string;
@@ -14,202 +11,95 @@ interface NavbarProps {
 
 export default function Navbar({ lang }: NavbarProps) {
   const t = useTranslations('nav');
-  const tCommon = useTranslations('common');
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname() ?? `/${lang}`;
+  const [open, setOpen] = useState(false);
 
   const otherLang = lang === 'en' ? 'fr' : 'en';
-  const alternatePath = pathname.replace(`/${lang}`, `/${otherLang}`);
+  const switchTo = (l: string) => pathname.replace(new RegExp(`^/${lang}(?=/|$)`), `/${l}`);
 
-  const navItems = [
-    { href: `/${lang}`, label: t('home') },
-    { href: `/${lang}/about`, label: t('about') },
+  const items = [
+    { href: `/${lang}/projects`, label: t('work') },
     { href: `/${lang}/experience`, label: t('experience') },
-    { href: `/${lang}/projects`, label: t('projects') },
+    { href: `/${lang}/about`, label: t('about') },
     { href: `/${lang}/events`, label: t('events') },
     { href: `/${lang}/contact`, label: t('contact') },
   ];
-
-  const isActive = (href: string) => {
-    if (href === `/${lang}`) return pathname === `/${lang}`;
-    return pathname.startsWith(href);
-  };
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <motion.header
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: EASE }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-slate-200"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20 gap-2 min-w-0">
-          {/* Brand Logo */}
-          <Link href={`/${lang}`} className="flex items-center space-x-2 sm:space-x-3 group min-w-0 shrink">
-            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl">
-              N
-            </span>
-            <div className="flex flex-col min-w-0">
-              <span className="font-black text-sm sm:text-lg tracking-wider text-slate-900 group-hover:text-blue-600 transition-colors truncate">
-                NDE NYAMBI
-              </span>
-              <span className="text-[9px] sm:text-[10px] text-slate-500 font-medium tracking-widest uppercase -mt-1 truncate">
-                {t('slogan')}
-              </span>
-            </div>
-          </Link>
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-[72px] sm:px-8">
+        <Link href={`/${lang}`} className="font-display text-lg font-medium tracking-[-0.01em] text-ink sm:text-xl">
+          Nfor Nde Nyambi
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className={`text-sm tracking-wide font-medium transition-colors relative py-1 ${
-                  isActive(href)
-                    ? 'text-blue-600 font-semibold'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                {label}
-                {isActive(href) && (
-                  <motion.span
-                    layoutId="nav-active-underline"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 rounded-full"
-                  />
-                )}
-              </Link>
-            ))}
-          </nav>
-
-          {/* Right Action Bar (Lang Switch + CV + Mobile Menu) */}
-          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-            {/* Language Switcher */}
-            <div className="relative flex items-center gap-1 sm:gap-2 bg-slate-50 border border-slate-200 rounded-full pl-2 pr-1 sm:pl-3 sm:pr-1.5 py-1.5 text-xs">
-              <Globe size={13} className="text-blue-600 shrink-0 hidden sm:block" />
-              <div className="relative flex items-center space-x-1">
-                <Link
-                  href={lang === 'en' ? pathname : alternatePath}
-                  className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full transition-colors font-semibold ${
-                    lang === 'en' ? 'text-white' : 'text-slate-500 hover:text-slate-900'
-                  }`}
-                >
-                  {lang === 'en' && (
-                    <motion.span
-                      layoutId="lang-active-pill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-blue-600 shadow-sm"
-                    />
-                  )}
-                  {tCommon('lang_en')}
-                </Link>
-                <span className="text-slate-600">|</span>
-                <Link
-                  href={lang === 'fr' ? pathname : alternatePath}
-                  className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full transition-colors font-semibold ${
-                    lang === 'fr' ? 'text-white' : 'text-slate-500 hover:text-slate-900'
-                  }`}
-                >
-                  {lang === 'fr' && (
-                    <motion.span
-                      layoutId="lang-active-pill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-blue-600 shadow-sm"
-                    />
-                  )}
-                  {tCommon('lang_fr')}
-                </Link>
-              </div>
-            </div>
-
-            {/* Download CV CTA */}
-            <div className="hidden lg:block">
-              <motion.a
-                href="/resume.pdf"
-                download="Nfor_Nde_Nyambi_CV.pdf"
-                className="gradient-border-btn"
-                {...hoverPress}
-              >
-                <span className="gradient-border-btn-inner text-xs">
-                  <Download size={14} /> {t('download_cv')}
-                </span>
-              </motion.a>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden shrink-0 p-2 sm:p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 focus:outline-none"
-              aria-label={t('toggle_navigation')}
-              whileTap={{ scale: 0.9 }}
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {items.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+              className={`text-[0.95rem] transition-colors ${
+                isActive(href)
+                  ? 'text-ink underline decoration-1 underline-offset-[10px]'
+                  : 'text-ink-soft hover:text-ink'
+              }`}
             >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span
-                  key={mobileOpen ? 'close' : 'open'}
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex"
-                >
-                  {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-                </motion.span>
-              </AnimatePresence>
-            </motion.button>
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <div className="font-mono text-xs tracking-wider" aria-label="Language">
+            <span className="text-ink" aria-current="true">{lang.toUpperCase()}</span>
+            <span aria-hidden className="px-1.5 text-line">/</span>
+            <Link href={switchTo(otherLang)} hrefLang={otherLang} lang={otherLang} className="text-muted hover:text-ink">
+              {otherLang.toUpperCase()}
+            </Link>
           </div>
+          <a
+            href="/resume.pdf"
+            download="Nfor_Nde_Nyambi_CV.pdf"
+            className="hidden rounded-full border border-ink/20 px-4 py-2 text-sm text-ink transition-colors hover:border-ink lg:inline-flex"
+          >
+            {t('resume')}
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="text-[0.95rem] text-ink md:hidden"
+          >
+            {open ? t('close') : t('menu')}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: EASE }}
-            className="md:hidden overflow-hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl"
-          >
-            <div className="px-6 py-6 space-y-4">
-              <div className="space-y-2">
-                {navItems.map(({ href, label }, idx) => (
-                  <motion.div
-                    key={href}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05, duration: 0.3, ease: EASE }}
-                  >
-                    <Link
-                      href={href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                        isActive(href)
-                          ? 'bg-indigo-600/20 text-blue-600 border border-indigo-500/30'
-                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                      }`}
-                    >
-                      {label}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-
-              <div className="pt-4 border-t border-slate-200">
-                <a
-                  href="/resume.pdf"
-                  download="Nfor_Nde_Nyambi_CV.pdf"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors"
+      {open && (
+        <nav id="mobile-menu" aria-label="Main" className="border-t border-line bg-white md:hidden">
+          <ul className="mx-auto max-w-6xl px-5 py-4">
+            {items.map(({ href, label }) => (
+              <li key={href} className="border-b border-line last:border-0">
+                <Link
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(href) ? 'page' : undefined}
+                  className={`block py-4 font-display text-2xl ${isActive(href) ? 'text-accent' : 'text-ink'}`}
                 >
-                  <Download size={16} />
-                  <span>{t('download_cv')}</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+                  {label}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-4">
+              <a href="/resume.pdf" download="Nfor_Nde_Nyambi_CV.pdf" className="text-link text-ink">
+                {t('download_cv')}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      )}
+    </header>
   );
 }

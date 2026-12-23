@@ -678,21 +678,21 @@ Avec du recul, Nfor décrit ce programme comme son premier véritable test de ge
     date: 'April - June 2025',
     dateSort: '2025-06-30',
     title: {
-      en: 'TechFusion Broadcast Interview on CRTV - CEO of NdeTek (Nfor Nde Nyambi)',
-      fr: 'Interview TV sur TechFusion (CRTV) - PDG de NdeTek (Nfor Nde Nyambi)',
+      en: 'TechFusion Broadcast Interview on CRTV with Nfor Nde Nyambi of NdeTek',
+      fr: 'Interview TV sur TechFusion (CRTV) avec Nfor Nde Nyambi de NdeTek',
     },
     subtitle: {
       en: 'Showcasing NdeTek Papers, Startup Vision, and AI-Driven Education in Cameroon',
       fr: 'Présentation de NdeTek Papers, vision start-up et l\'IA dans l\'éducation au Cameroun',
     },
     summary: {
-      en: 'Nfor Nde Nyambi was featured on national television (CRTV TechFusion) by tech journalist Ms. Fame Bunyui Ayiseh to discuss his career, founding NdeTek, and demoing NdeTek Papers.',
+      en: 'Nfor Nde Nyambi was featured on national television (CRTV TechFusion) by tech journalist Ms. Fame Bunyui Ayiseh to discuss his career, his work at NdeTek, and to demo NdeTek Papers.',
       fr: 'Nfor Nde Nyambi a été interviewé à la télévision nationale (CRTV TechFusion) par la journaliste tech Ms. Fame Bunyui Ayiseh pour discuter de son parcours et présenter NdeTek Papers.',
     },
     fullWriteUp: {
-      en: `Sometime between April and June 2025, Nfor Nde Nyambi, CEO and Founder of NdeTek, sat down for a television interview broadcast on CRTV, Cameroon's national broadcaster, and shared across TechFusion's media channels, to talk through his journey in software engineering and the company he had built.
+      en: `Sometime between April and June 2025, Nfor Nde Nyambi, lead engineer at NdeTek, sat down for a television interview broadcast on CRTV, Cameroon's national broadcaster, and shared across TechFusion's media channels, to talk through his journey in software engineering and the company he had built.
 
-From Student Developer to Founder:
+From Student Developer to Engineering Lead:
 
 Nfor traced his path back to 2020, when he enrolled at the College of Technology, University of Buea to study software engineering. Over the course of his degree, he worked with several companies, locally and abroad, as well as on a freelance basis, building a range of technical solutions. It was during his undergraduate years that he identified a recurring problem: students across the university struggled to access past continuous assessment (CA) and exam papers to prepare efficiently. That observation, made while still a student himself, became the starting point for NdeTek Papers.
 
@@ -711,9 +711,9 @@ Beyond the current product, Nfor spoke about NdeTek's ambitions to expand into o
 The Interviewer:
 
 The interview was conducted by Ms. Fame Bunyui Ayiseh, CEO of TechFusion and host of TechTalkWithFame, and, at the time of the interview, the only dedicated tech journalist working at CRTV Cameroon.`,
-      fr: `Entre avril et juin 2025, Nfor Nde Nyambi, PDG et fondateur de NdeTek, a accordé une interview télévisée diffusée sur CRTV, la chaîne nationale camerounaise, et relayée sur les réseaux de TechFusion, pour revenir sur son parcours en génie logiciel et sur l'entreprise qu'il a bâtie.
+      fr: `Entre avril et juin 2025, Nfor Nde Nyambi, ingénieur principal chez NdeTek, a accordé une interview télévisée diffusée sur CRTV, la chaîne nationale camerounaise, et relayée sur les réseaux de TechFusion, pour revenir sur son parcours en génie logiciel et sur l'entreprise qu'il a bâtie.
 
-D'Étudiant Développeur à Fondateur :
+D'Étudiant Développeur à Responsable Technique :
 
 Nfor a retracé son parcours depuis 2020, année où il a intégré le College of Technology de l'Université de Buea pour étudier le génie logiciel. Au fil de sa formation, il a travaillé avec plusieurs entreprises, au Cameroun comme à l'étranger, ainsi qu'en freelance, développant diverses solutions techniques. C'est durant ses années de licence qu'il a identifié un problème récurrent : les étudiants de l'université peinaient à accéder aux épreuves de contrôle continu (CA) et d'examens passées pour préparer efficacement leurs évaluations. Cette observation, faite alors qu'il était encore étudiant, est devenue le point de départ de NdeTek Papers.
 
@@ -783,11 +783,11 @@ L'interview a été menée par Mme Fame Bunyui Ayiseh, PDG de TechFusion et anim
       fr: 'Réflexions sur le Génie Logiciel, le Mentorat et l\'Entrepreneuriat Tech',
     },
     summary: {
-      en: 'In an exclusive interview filmed at Wandaprep coworking space in Buea, Nfor Nde Nyambi reflected on his early mentorship by Cloud Engineer Gwei Michael Wawa and offered advice to aspiring tech founders.',
+      en: 'In an exclusive interview filmed at Wandaprep coworking space in Buea, Nfor Nde Nyambi reflected on his early mentorship by Cloud Engineer Gwei Michael Wawa and offered advice to people starting out in tech.',
       fr: 'Dans une interview exclusive réalisée à Wandaprep Buea, Nfor Nde Nyambi revient sur son mentorat et partage ses conseils pour réussir sa transition dans le secteur technologique.',
     },
     fullWriteUp: {
-      en: `In March 2026, Nfor Nde Nyambi, CEO of NdeTek, sat down with Eyong Nelvine (known online as Nel Smith) at Wandaprep, a coworking space in Great Soppo, Buea, South West Region, Cameroon, for a conversation about his path through software engineering and into tech entrepreneurship.
+      en: `In March 2026, Nfor Nde Nyambi, lead engineer at NdeTek, sat down with Eyong Nelvine (known online as Nel Smith) at Wandaprep, a coworking space in Great Soppo, Buea, South West Region, Cameroon, for a conversation about his path through software engineering and into tech entrepreneurship.
 
 A Journey Rooted in Mentorship:
 
@@ -804,7 +804,7 @@ A significant part of the interview focused on people transitioning into tech fr
 Where to Watch:
 
 The full conversation was published as a LinkedIn video post and cross-posted to TikTok; both are linked below, along with an embedded player for the LinkedIn version.`,
-      fr: `En mars 2026, Nfor Nde Nyambi, PDG de NdeTek, s'est entretenu avec Eyong Nelvine (connu en ligne sous le nom de Nel Smith) à Wandaprep, un espace de coworking situé à Great Soppo, Buea, dans la Région du Sud-Ouest du Cameroun, pour une conversation sur son parcours en génie logiciel et son entrée dans l'entrepreneuriat technologique.
+      fr: `En mars 2026, Nfor Nde Nyambi, ingénieur principal chez NdeTek, s'est entretenu avec Eyong Nelvine (connu en ligne sous le nom de Nel Smith) à Wandaprep, un espace de coworking situé à Great Soppo, Buea, dans la Région du Sud-Ouest du Cameroun, pour une conversation sur son parcours en génie logiciel et son entrée dans l'entrepreneuriat technologique.
 
 Un Parcours Ancré dans le Mentorat :
 
@@ -1103,4 +1103,9 @@ export function getEventById(id: string): PortfolioEvent | undefined {
 
 export function getAllEventIds(): string[] {
   return portfolioEvents.map((evt) => evt.id);
+}
+
+/** Event media under /media is served through the media API route; everything else is a public file. */
+export function mediaSrc(url: string): string {
+  return url.startsWith('/media') ? `/api/media?path=${encodeURIComponent(url)}` : url;
 }

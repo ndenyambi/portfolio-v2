@@ -8,28 +8,12 @@ const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../messages/fr.js
 describe('curated photos of the user', () => {
   const photoDir = path.resolve(__dirname, '../public/images/me');
   const files = fs.readdirSync(photoDir);
+  // Which photos each page shows is checked by rendering the screens (tests/screens.test.tsx).
 
-  it('includes at least 10 distinct real photos', () => {
-    expect(files.length).toBeGreaterThanOrEqual(10);
+  it('includes at least 11 distinct real photos', () => {
+    expect(files.length).toBeGreaterThanOrEqual(11);
   });
 
-  it('every photo referenced on the Home page actually exists on disk', () => {
-    const homeSrc = fs.readFileSync(path.resolve(__dirname, '../screens/HomeScreen.tsx'), 'utf-8');
-    const refs = [...homeSrc.matchAll(/\/images\/me\/([a-z0-9-]+\.jpg)/g)].map((m) => m[1]);
-    expect(refs.length).toBeGreaterThanOrEqual(4);
-    for (const f of refs) {
-      expect(files).toContain(f);
-    }
-  });
-
-  it('every photo referenced on the About page actually exists on disk', () => {
-    const aboutSrc = fs.readFileSync(path.resolve(__dirname, '../screens/AboutScreen.tsx'), 'utf-8');
-    const refs = [...aboutSrc.matchAll(/\/images\/me\/([a-z0-9-]+\.jpg)/g)].map((m) => m[1]);
-    expect(refs.length).toBeGreaterThanOrEqual(8);
-    for (const f of refs) {
-      expect(files).toContain(f);
-    }
-  });
 });
 
 describe('project descriptions are genuinely detailed', () => {
@@ -67,5 +51,95 @@ describe('no leftover "CEO/Founder" claim', () => {
   it('does not claim CEO or Founder status anywhere in site copy', () => {
     const asString = JSON.stringify(en) + JSON.stringify(fr);
     expect(/\bCEO\b|\bFounder\b|\bPDG\b|\bFondateur\b/i.test(asString)).toBe(false);
+  });
+});
+
+/** Every key path (with array lengths) in a messages object, so EN and FR can be compared structurally. */
+function shape(obj: unknown, prefix = ''): string[] {
+  if (Array.isArray(obj)) return [`${prefix}[${obj.length}]`, ...obj.flatMap((v, i) => shape(v, `${prefix}[${i}]`))];
+  if (obj && typeof obj === 'object') {
+    return Object.entries(obj as Record<string, unknown>).flatMap(([k, v]) => shape(v, prefix ? `${prefix}.${k}` : k));
+  }
+  return [prefix];
+}
+
+describe('English and French copy stay in sync', () => {
+  it('has exactly the same keys and list lengths in both languages', () => {
+    const enShape = new Set(shape(en));
+    const frShape = new Set(shape(fr));
+    expect([...enShape].filter((k) => !frShape.has(k))).toEqual([]);
+    expect([...frShape].filter((k) => !enShape.has(k))).toEqual([]);
+  });
+});
+
+describe('professional work is the centrepiece of the portfolio', () => {
+  const expected = ['shoracy', 'nkwa', 'river-pools', 'academia', 'wandaprep'];
+
+  it('features Shoracy, Nkwa, River Pools, Academia V2 and Wandaprep', () => {
+    const slugs = en.projects.featured.map((p: { slug: string }) => p.slug);
+    expect(slugs).toEqual(expected);
+    expect(fr.projects.featured.map((p: { slug: string }) => p.slug)).toEqual(expected);
+  });
+
+  it('each featured project is a real case study with a role, an image, details and outcomes', () => {
+    for (const locale of [en, fr]) {
+      for (const p of locale.projects.featured) {
+        expect(p.role, p.slug).toBeTruthy();
+        expect(p.company, p.slug).toBeTruthy();
+        expect(p.period, p.slug).toBeTruthy();
+        expect(p.details.length, p.slug).toBeGreaterThan(200);
+        expect(p.highlights.length, p.slug).toBeGreaterThanOrEqual(3);
+        expect(p.stack.length, p.slug).toBeGreaterThanOrEqual(3);
+        expect(p.image).toMatch(/^\/images\/projects\/[a-z-]+\.jpg$/);
+        expect(fs.existsSync(path.resolve(__dirname, '../public', `.${p.image}`)), p.image).toBe(true);
+      }
+    }
+  });
+
+  it('open-source projects with live demos show a real screenshot', () => {
+    const withImage = en.projects.items.filter((p: { image?: string }) => p.image);
+    expect(withImage.length).toBeGreaterThanOrEqual(4);
+    for (const p of withImage) {
+      expect(p.image, p.title).toMatch(/^\/images\/projects\/[a-z-]+\.jpg$/);
+      expect(fs.existsSync(path.resolve(__dirname, '../public', `.${p.image}`)), p.image).toBe(true);
+    }
+  });
+});
+
+describe('facts are current and verifiable', () => {
+  const all = JSON.stringify(en) + JSON.stringify(fr);
+
+  it('uses the current Shoracy numbers, not the outdated 2,500 figure', () => {
+    expect(all).not.toMatch(/2[,. \u202f]?500\+/);
+    expect(JSON.stringify(en)).toMatch(/3,400\+/);
+    expect(JSON.stringify(en)).toMatch(/820\+/);
+  });
+
+  it('does not present invented percentage skill levels', () => {
+    expect(all).not.toMatch(/"level":/);
+  });
+});
+
+describe('photos are framed so his face is never cut off', () => {
+  it('registers every published photo with a focal point and translated alt text + caption', async () => {
+    const { photos } = await import('@/lib/photos');
+    const onDisk = fs.readdirSync(path.resolve(__dirname, '../public/images/me')).sort();
+    expect(Object.values(photos).map((p) => p.src.replace('/images/me/', '')).sort()).toEqual(onDisk);
+    for (const [key, p] of Object.entries(photos)) {
+      expect(p.position, key).toMatch(/^\d{1,3}% \d{1,3}%$/);
+      expect(p.width).toBeGreaterThan(0);
+      expect(en.photos[key]?.alt, key).toBeTruthy();
+      expect(en.photos[key]?.caption, key).toBeTruthy();
+      expect(fr.photos[key]?.alt, key).toBeTruthy();
+    }
+  });
+});
+
+describe('event write-ups do not call him CEO or founder of NdeTek', () => {
+  it('has no self-describing CEO/PDG/Founder claim in any event', async () => {
+    const { portfolioEvents } = await import('@/lib/eventsData');
+    const text = JSON.stringify(portfolioEvents.map((e) => [e.title, e.subtitle, e.summary, e.fullWriteUp]));
+    expect(text).not.toMatch(/(CEO|PDG|Founder|fondateur)\s+(and\s+\w+\s+)?(of|de)\s+NdeTek/i);
+    expect(text).not.toMatch(/Nfor Nde Nyambi,\s+(CEO|PDG)/i);
   });
 });

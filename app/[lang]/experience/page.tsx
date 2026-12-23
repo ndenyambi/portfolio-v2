@@ -1,50 +1,41 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ExperienceScreen from '@/screens/ExperienceScreen';
+import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { buildMetadata, LOCALES } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
 export function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'fr' }];
+  return LOCALES.map((lang) => ({ lang }));
 }
 
 interface ExperiencePageProps {
   params: Promise<{ lang: string }>;
 }
 
+const CRUMB = { en: 'Experience', fr: 'Expérience' };
+
 export async function generateMetadata({ params }: ExperiencePageProps): Promise<Metadata> {
   const { lang } = await params;
   const t = await getTranslations({ locale: lang, namespace: 'experience.meta' });
-
-  const keywords = lang === 'fr'
-    ? [
-        'Expérience Nfor Nde Nyambi', 'CV Nfor Nde Nyambi', 'CV ingénieur logiciel Buea',
-        'Ingénieur principal NdeTek', 'MTech Université de Buea', 'Ingénieur à distance Yaakyi UK',
-      ]
-    : [
-        'Nfor Nde Nyambi experience', 'Nfor Nde Nyambi resume', 'Software engineer resume Buea',
-        'NdeTek lead engineer', 'MTech University of Buea', 'Yaakyi UK remote engineer',
-      ];
-
-  return {
+  return buildMetadata({
+    lang,
+    path: '/experience',
     title: t('title'),
     description: t('description'),
-    keywords,
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      type: 'website',
-      locale: lang === 'fr' ? 'fr_FR' : 'en_GB',
-    },
-    alternates: {
-      canonical: `/${lang}/experience`,
-      languages: { en: '/en/experience', fr: '/fr/experience' },
-    },
-  };
+    type: 'website',
+    image: { url: '/images/og-image.jpg', alt: 'Nfor Nde Nyambi', width: 1200, height: 630 },
+  });
 }
 
 export default async function ExperiencePage({ params }: ExperiencePageProps) {
   const { lang } = await params;
   setRequestLocale(lang);
-  return <ExperienceScreen lang={lang} />;
+  return (
+    <>
+      <BreadcrumbJsonLd lang={lang} items={[{ name: CRUMB[lang as 'en' | 'fr'] ?? CRUMB.en, path: '/experience' }]} />
+      <ExperienceScreen lang={lang} />
+    </>
+  );
 }
