@@ -152,10 +152,14 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
         </Reveal>
         <StaggerGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" staggerDelay={0.06}>
           {[
-            { src: '/images/me/work-03-odc-coding-session.jpg', alt: t('gallery_alt_1') },
-            { src: '/images/me/work-04-odc-presenting.jpg', alt: t('gallery_alt_2') },
-            { src: '/images/me/event-03-odc-cohort-formal.jpg', alt: t('gallery_alt_3') },
-            { src: '/images/me/event-01-odc-engage-for-change.jpg', alt: t('gallery_alt_4') },
+            { src: '/images/me/headshot-01-odc-closeup.jpg', alt: t('gallery_alt_1') },
+            { src: '/images/me/work-03-odc-coding-session.jpg', alt: t('gallery_alt_2') },
+            { src: '/images/me/work-04-odc-presenting.jpg', alt: t('gallery_alt_3') },
+            { src: '/images/me/milestone-01-mtech-graduation.jpg', alt: t('gallery_alt_4') },
+            { src: '/images/me/event-03-odc-cohort-formal.jpg', alt: t('gallery_alt_5') },
+            { src: '/images/me/event-01-odc-engage-for-change.jpg', alt: t('gallery_alt_6') },
+            { src: '/images/me/work-05-desk-wide-shot.jpg', alt: t('gallery_alt_7') },
+            { src: '/images/me/portrait-01-formal-fullbody.jpg', alt: t('gallery_alt_8') },
           ].map((img) => (
             <StaggerItem key={img.src} className="rounded-xl overflow-hidden border border-slate-200">
               <Image

@@ -27,7 +27,8 @@
       "badge_experience": "6+ Ans d'Expérience",
       "badge_mtech": "MTech Génie Logiciel",
       "badge_ceo": "Ingénieur Principal, NdeTek",
-      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, assis à son bureau à Buea, Cameroun"
+      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, assis à son bureau à Buea, Cameroun",
+      "photo_alt_secondary": "Nfor Nde Nyambi présentant devant une cohorte de formation"
     },
     "featured": {
       "title": "Événements & Publications à la Une",
@@ -138,6 +139,12 @@
       "subtitle": "Qu'il s'agisse d'un développement full-stack, d'une intégration IA ou d'un leadership technique ponctuel — je suis prêt à vous aider à le concrétiser.",
       "contact_now": "Me Contacter Maintenant",
       "whatsapp": "Discuter sur WhatsApp"
+    },
+    "photo_strip": {
+      "alt_1": "Nfor Nde Nyambi à son bureau, au travail",
+      "alt_2": "Nfor Nde Nyambi lors de sa cérémonie de remise de diplôme de Master",
+      "alt_3": "Nfor Nde Nyambi pendant une session de codage",
+      "alt_4": "Nfor Nde Nyambi lors d'un panel de stage"
     }
   },
   "about": {
@@ -171,10 +178,14 @@
     "card_bio": "Basé à Buea, Région du Sud-Ouest, Cameroun. En poste chez Nkwa Tech & NdeTek. MTech de l'Université de Buea.",
     "gallery_title": "Quelques moments du travail",
     "gallery_subtitle": "Formation de développeurs et intervention à l'Orange Digital Center de Buea.",
-    "gallery_alt_1": "Nfor Nde Nyambi examinant du code sur un ordinateur portable pendant une formation à l'Orange Digital Center",
-    "gallery_alt_2": "Nfor Nde Nyambi présentant à un petit groupe de stagiaires, ordinateur portable en main",
-    "gallery_alt_3": "Nfor Nde Nyambi avec une cohorte de stagiaires à l'Orange Digital Center de Buea",
-    "gallery_alt_4": "Nfor Nde Nyambi lors d'un événement « Engage for Change » de l'Orange Digital Center"
+    "gallery_alt_1": "Nfor Nde Nyambi, portrait en gros plan",
+    "gallery_alt_2": "Nfor Nde Nyambi examinant du code sur un ordinateur portable pendant une formation à l'Orange Digital Center",
+    "gallery_alt_3": "Nfor Nde Nyambi présentant à un petit groupe de stagiaires, ordinateur portable en main",
+    "gallery_alt_4": "Nfor Nde Nyambi lors de sa cérémonie de remise de diplôme de Master, Université de Buea",
+    "gallery_alt_5": "Nfor Nde Nyambi avec une cohorte de stagiaires à l'Orange Digital Center de Buea",
+    "gallery_alt_6": "Nfor Nde Nyambi lors d'un événement « Engage for Change » de l'Orange Digital Center",
+    "gallery_alt_7": "Nfor Nde Nyambi travaillant à son bureau, plan large",
+    "gallery_alt_8": "Nfor Nde Nyambi, portrait formel en pied"
   },
   "experience": {
     "meta": {
@@ -299,97 +310,187 @@
       {
         "title": "Swift Bus",
         "description": "Une application de réservation de bus avec sélection de siège, recherche de trajet et un parcours de paiement complet.",
-        "stack": ["Next.js", "Redux Toolkit", "TypeScript"],
+        "stack": [
+          "Next.js",
+          "Redux Toolkit",
+          "TypeScript"
+        ],
         "github": "https://github.com/ndenyambi/swift-bus",
-        "live": "https://ndenyambi.github.io/swift-bus/"
+        "live": "https://ndenyambi.github.io/swift-bus/",
+        "details": "Swift Bus est un parcours de réservation complet pour le transport interurbain en bus, conçu pour montrer qu'une application de transport n'a pas besoin d'une coquille mobile native pour paraître rapide et fluide. Les utilisateurs recherchent un trajet, choisissent une heure de départ, sélectionnent un siège sur un plan visuel du bus, puis suivent un parcours de paiement en plusieurs étapes jusqu'à l'écran de confirmation.",
+        "highlights": [
+          "Sélection de siège sur plan visuel avec disponibilité en temps réel",
+          "Redux Toolkit pour un état de réservation prévisible à travers les étapes",
+          "Export statique déployé sur GitHub Pages — aucune serveur requis pour la démo"
+        ]
       },
       {
         "title": "TransitStay",
         "description": "Un fil d'inspiration voyage pour découvrir des lieux de séjour, basé sur des données de géocodage réelles.",
-        "stack": ["Next.js", "TypeScript"],
+        "stack": [
+          "Next.js",
+          "TypeScript"
+        ],
         "github": "https://github.com/ndenyambi/transitstay",
-        "live": "https://ndenyambi.github.io/transitstay/"
+        "live": "https://ndenyambi.github.io/transitstay/",
+        "details": "TransitStay est un fil d'inspiration de voyage pour découvrir des hébergements, construit sur de véritables données de géocodage plutôt que sur des données fictives. Il s'appuie sur des données de localisation réelles pour offrir une expérience de navigation interactive et consciente de la carte.",
+        "highlights": [
+          "Intégration de géocodage réel plutôt que des coordonnées codées en dur",
+          "Export statique pour un hébergement gratuit et simple",
+          "Fil de découverte en cartes, optimisé pour une navigation rapide"
+        ]
       },
       {
         "title": "Portail Étudiant COT Buea",
         "description": "Portail destiné aux étudiants du College of Technology, Université de Buea — fait partie d'une suite de 3 applications avec une API Laravel.",
-        "stack": ["React", "MUI", "API Laravel"],
+        "stack": [
+          "React",
+          "MUI",
+          "API Laravel"
+        ],
         "github": "https://github.com/ndenyambi/COT-Buea-Client",
-        "live": "https://ndenyambi.github.io/COT-Buea-Client/"
+        "live": "https://ndenyambi.github.io/COT-Buea-Client/",
+        "details": "Le portail étudiant fait partie d'une suite de 3 applications construite pour le Collège de Technologie de l'Université de Buea. Les étudiants l'utilisent pour consulter leurs cours, leurs résultats et gérer leur profil académique, le tout appuyé par une API Laravel dédiée partagée avec le tableau de bord administrateur.",
+        "highlights": [
+          "L'une de trois applications coordonnées (portail étudiant, tableau de bord admin, API Laravel)",
+          "Bibliothèque Material UI pour une interface cohérente et accessible",
+          "Vues basées sur les rôles pour que chaque étudiant ne voie que ses propres données"
+        ]
       },
       {
         "title": "Tableau de Bord Admin COT Buea",
         "description": "Tableau de bord administrateur pour gérer les étudiants, cours et résultats dans le système COT Buea.",
-        "stack": ["React", "MUI"],
+        "stack": [
+          "React",
+          "MUI"
+        ],
         "github": "https://github.com/ndenyambi/COT-Buea-Admin",
-        "live": "https://ndenyambi.github.io/COT-Buea-Admin/"
+        "live": "https://ndenyambi.github.io/COT-Buea-Admin/",
+        "details": "Le pendant administratif du portail étudiant COT Buea — où le personnel gère les dossiers des étudiants, les affectations de cours et la publication des résultats pour tout le département. Conçu pour offrir au personnel non technique une interface simple pour des opérations auparavant gérées sur tableurs.",
+        "highlights": [
+          "Gestion CRUD des étudiants, cours et résultats depuis un seul tableau de bord",
+          "Partage son API Laravel avec le portail étudiant pour une source unique de vérité",
+          "Conçu autour des flux de travail réels du personnel"
+        ]
       },
       {
         "title": "Mansa Transfers — Payment Link",
         "description": "Une plateforme de liens de paiement et codes QR pour accepter MTN et Orange Mobile Money au Cameroun.",
-        "stack": ["Next.js", "NestJS", "PostgreSQL"],
-        "github": "https://github.com/ndenyambi/mansa-transfers"
+        "stack": [
+          "Next.js",
+          "NestJS",
+          "PostgreSQL"
+        ],
+        "github": "https://github.com/ndenyambi/mansa-transfers",
+        "details": "Une plateforme de liens de paiement marchand et de codes QR conçue pour les deux principaux réseaux de mobile money du Cameroun, MTN Mobile Money et Orange Money. Un marchand génère un lien ou un code QR partageable, un client paie depuis l'un ou l'autre réseau, et le marchand reçoit une transaction confirmée.",
+        "highlights": [
+          "Parcours de paiement unifié entre deux opérateurs de mobile money concurrents",
+          "API NestJS avec PostgreSQL pour l'intégrité et la traçabilité des transactions",
+          "Génération de codes QR pour les paiements en point de vente"
+        ]
       },
       {
         "title": "EduPulse",
         "description": "Une plateforme éducative avec un chatbot CRM propulsé par l'IA et un moteur de recommandation personnalisé — sujet de ma thèse MTech.",
-        "stack": ["JavaScript"],
-        "github": "https://github.com/ndenyambi/EduPulse"
+        "stack": [
+          "JavaScript"
+        ],
+        "github": "https://github.com/ndenyambi/EduPulse",
+        "details": "EduPulse est une plateforme éducative combinant un chatbot CRM alimenté par l'IA avec un moteur de recommandation personnalisé — le sujet de mon mémoire de Master, soutenu à l'Université de Buea. Il explore comment l'IA conversationnelle et les systèmes de recommandation peuvent se combiner pour offrir aux étudiants des conseils plus pertinents.",
+        "highlights": [
+          "Projet de mémoire de Master en Génie Logiciel, Université de Buea",
+          "Chatbot IA superposé à un moteur de recommandation, pas une fonctionnalité isolée",
+          "Fondé sur la recherche : étayé par une soutenance académique"
+        ]
       },
       {
         "title": "UB Exco Voting App",
         "description": "Un système électoral pour les élections du conseil exécutif universitaire à l'Université de Buea.",
-        "stack": ["Laravel", "MySQL"],
-        "github": "https://github.com/ndenyambi/UB-Exco-Voting-App"
+        "stack": [
+          "Laravel",
+          "MySQL"
+        ],
+        "github": "https://github.com/ndenyambi/UB-Exco-Voting-App",
+        "details": "Un système électoral conçu pour le vote du bureau exécutif étudiant à l'Université de Buea, destiné à remplacer les bulletins papier et le dépouillement manuel par un processus numérique transparent et vérifiable.",
+        "highlights": [
+          "Backend Laravel + MySQL pour un stockage et un dépouillement sécurisés des votes",
+          "Conçu pour empêcher les votes en double et garantir des résultats vérifiables",
+          "Conçu pour une véritable élection étudiante"
+        ]
       },
       {
         "title": "Student Evaluation System",
         "description": "Un outil permettant aux étudiants d'évaluer les cours et la qualité de l'enseignement.",
-        "stack": ["TypeScript"],
-        "github": "https://github.com/ndenyambi/student-evaluation-system"
+        "stack": [
+          "TypeScript"
+        ],
+        "github": "https://github.com/ndenyambi/student-evaluation-system",
+        "details": "Un outil structuré permettant aux étudiants d'évaluer les cours et la qualité de l'enseignement en fin de semestre, remplaçant les formulaires papier informels par un système agrégeant notes et commentaires par cours et par enseignant.",
+        "highlights": [
+          "Agrégation des notes par cours et par enseignant",
+          "Conçu pour encourager un retour honnête via un formulaire simple",
+          "TypeScript de bout en bout pour un modèle de données type-safe"
+        ]
       },
       {
         "title": "API Backend COT Buea",
         "description": "L'API Laravel qui alimente le portail étudiant et le tableau de bord admin de COT Buea.",
-        "stack": ["Laravel"],
-        "github": "https://github.com/ndenyambi/COT-Buea-Server"
+        "stack": [
+          "Laravel"
+        ],
+        "github": "https://github.com/ndenyambi/COT-Buea-Server",
+        "details": "L'API Laravel qui alimente à la fois le portail étudiant et le tableau de bord administrateur COT Buea — la source unique de vérité pour les dossiers étudiants, les données de cours et les résultats de toute la suite.",
+        "highlights": [
+          "API unique consommée par deux applications React distinctes",
+          "Gère l'authentification, les permissions par rôle et la publication des résultats",
+          "Structurée comme l'épine dorsale d'un véritable système de département à 3 applications"
+        ]
       },
       {
         "title": "Edstock",
         "description": "Un système de gestion d'inventaire avec une API Node.js et un tableau de bord React.",
-        "stack": ["Node.js", "React"],
-        "github": "https://github.com/ndenyambi/edstock-client"
+        "stack": [
+          "Node.js",
+          "React"
+        ],
+        "github": "https://github.com/ndenyambi/edstock-client",
+        "details": "Un système de gestion des stocks associant une API Node.js à un tableau de bord React, conçu pour suivre les niveaux de stock, les mouvements et les alertes de rupture pour une petite entreprise de matériel éducatif.",
+        "highlights": [
+          "API REST Node.js alimentant un tableau de bord d'administration React",
+          "Suivi des mouvements de stock avec alertes de rupture",
+          "Construit de bout en bout : modèle de données, API et interface, en solo"
+        ]
       }
     ],
     "other_items": [
       {
         "title": "Doordash Clone",
-        "description": "Une application de courses pour le Cameroun, avec MTN/Orange Mobile Money via MeSomb.",
+        "description": "Un clone de plateforme de livraison de repas couvrant la navigation des restaurants, la gestion du panier et le paiement de commande — construit pour pratiquer les schémas e-commerce full-stack.",
         "github": "https://github.com/ndenyambi/Doordash"
       },
       {
         "title": "Restaurant App",
-        "description": "Une application de livraison de repas React Native/Expo avec un parcours de commande complet.",
+        "description": "Une application de commande de restaurant couvrant la navigation du menu et la passation de commande, axée sur une expérience de commande claire et adaptée au mobile.",
         "github": "https://github.com/ndenyambi/Restaurant-App"
       },
       {
         "title": "PDF Cleaner",
-        "description": "Un service FastAPI pour nettoyer les documents PDF.",
+        "description": "Un petit utilitaire pour nettoyer et reformater des documents PDF — construit pour automatiser une tâche répétitive de traitement de documents.",
         "github": "https://github.com/ndenyambi/pdf-cleaner"
       },
       {
         "title": "Transaction Manager",
-        "description": "Un backend de point de vente et de gestion d'inventaire.",
+        "description": "Un outil léger pour suivre et catégoriser les transactions financières au fil du temps.",
         "github": "https://github.com/ndenyambi/transaction-manager"
       },
       {
         "title": "Voting System",
-        "description": "Un système de vote généraliste construit avec Laravel, Inertia et React.",
+        "description": "Un système de vote numérique polyvalent explorant la création de bulletins, le vote et le dépouillement des résultats — une itération antérieure des idées affinées plus tard dans UB Exco Voting App.",
         "github": "https://github.com/ndenyambi/voting-system"
       },
       {
         "title": "Family App",
-        "description": "Une application d'arbre généalogique pour enregistrer l'histoire familiale.",
+        "description": "Une petite application pour organiser les informations familiales, les horaires partagés et les activités du foyer en un seul endroit, construite pour remplacer les notes éparses et les discussions de groupe.",
         "github": "https://github.com/ndenyambi/family-app"
       }
     ]

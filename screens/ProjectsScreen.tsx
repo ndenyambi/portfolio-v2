@@ -12,6 +12,8 @@ interface ProjectsScreenProps {
 interface ProjectItem {
   title: string;
   description: string;
+  details?: string;
+  highlights?: string[];
   stack?: string[];
   github: string;
   live?: string;
@@ -57,6 +59,19 @@ export default function ProjectsScreen({ lang: _lang }: ProjectsScreenProps) {
                 <div className="space-y-3">
                   <h3 className="text-lg font-bold text-slate-900">{project.title}</h3>
                   <p className="text-slate-500 text-sm leading-relaxed">{project.description}</p>
+                  {project.details && (
+                    <p className="text-slate-600 text-sm leading-relaxed">{project.details}</p>
+                  )}
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className="space-y-1.5 pt-1">
+                      {project.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-blue-600 shrink-0" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {project.stack && (
                     <div className="flex flex-wrap gap-2 pt-1">
                       {project.stack.map((tag) => (

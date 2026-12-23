@@ -171,25 +171,58 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             </StaggerItem>
           </StaggerGroup>
 
-          {/* Right Profile Photo Column */}
+          {/* Right Profile Photo Column — a small collage, not a single lonely photo */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="rounded-2xl border border-slate-200 overflow-hidden">
-              <Image
-                src="/images/me/headshot-03-office-seated.jpg"
-                alt={t('hero.photo_alt')}
-                width={380}
-                height={460}
-                className="w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[420px] object-cover object-center"
-                priority
-              />
+            <div className="relative w-72 sm:w-80 lg:w-96">
+              <div className="rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <Image
+                  src="/images/me/headshot-03-office-seated.jpg"
+                  alt={t('hero.photo_alt')}
+                  width={380}
+                  height={460}
+                  className="w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[420px] object-cover object-center"
+                  priority
+                />
+              </div>
+              <div className="absolute -bottom-6 -left-8 sm:-left-10 w-28 sm:w-32 lg:w-36 rounded-2xl border-4 border-white overflow-hidden shadow-lg rotate-[-4deg]">
+                <Image
+                  src="/images/me/work-04-odc-presenting.jpg"
+                  alt={t('hero.photo_alt_secondary')}
+                  width={160}
+                  height={160}
+                  className="w-full h-28 sm:h-32 lg:h-36 object-cover object-center"
+                />
+              </div>
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* ── 1b. Photo Strip — proof he's a real person, visible before any scroll to Events ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <StaggerGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" staggerDelay={0.06}>
+          {[
+            { src: '/images/me/work-05-desk-wide-shot.jpg', alt: t('photo_strip.alt_1') },
+            { src: '/images/me/milestone-01-mtech-graduation.jpg', alt: t('photo_strip.alt_2') },
+            { src: '/images/me/work-03-odc-coding-session.jpg', alt: t('photo_strip.alt_3') },
+            { src: '/images/me/event-02-odc-internship-panel.jpg', alt: t('photo_strip.alt_4') },
+          ].map((img) => (
+            <StaggerItem key={img.src} className="rounded-xl overflow-hidden border border-slate-200">
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={300}
+                height={300}
+                className="w-full h-36 sm:h-44 object-cover object-center"
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </section>
 
       {/* ── 2. Technical Expertise / Skills Section ── */}
@@ -208,7 +241,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             {skills.map((skill) => (
               <StaggerItem key={skill.name} className="glass-panel p-6 rounded-2xl border border-slate-200 space-y-3">
                 <div className="flex justify-between items-center text-sm font-semibold">
-                  <span className="text-slate-200">{skill.name}</span>
+                  <span className="text-slate-700">{skill.name}</span>
                   <span className="text-blue-600 font-bold">{skill.level}%</span>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
@@ -277,7 +310,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               className="glass-panel flex items-center gap-2.5 rounded-xl border border-slate-200 px-4 py-2.5"
             >
               <Icon size={18} color={color} />
-              <span className="text-sm font-medium text-slate-200 whitespace-nowrap">{name}</span>
+              <span className="text-sm font-medium text-slate-700 whitespace-nowrap">{name}</span>
             </div>
           ))}
         </div>
@@ -475,7 +508,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     </p>
                   </div>
 
-                  <div className="pt-2 flex items-center text-xs font-semibold text-blue-600 group-hover:text-indigo-300">
+                  <div className="pt-2 flex items-center text-xs font-semibold text-blue-600 group-hover:text-blue-700">
                     <span>{t('featured.read_more')}</span>
                     <ArrowRight size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
