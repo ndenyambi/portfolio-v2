@@ -59,10 +59,10 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
         <motion.div
           onClick={() => openLightbox(0)}
           {...hoverLift}
-          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-white/10 bg-slate-900 sm:h-72 md:h-80"
+          className="relative h-56 cursor-pointer overflow-hidden rounded-[10px] border border-slate-200 bg-slate-100 sm:h-72 md:h-80"
         >
           {firstItem.type === 'video' ? (
-            <div className="flex h-full w-full items-center justify-center bg-slate-950 text-white">
+            <div className="flex h-full w-full items-center justify-center bg-slate-900 text-white">
               <div className="text-center">
                 <div className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600">
                   <Play size={22} className="translate-x-0.5 fill-current" />
@@ -93,7 +93,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                   key={item.url + idx}
                   onClick={() => openLightbox(itemIndex)}
                   {...hoverLift}
-                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-slate-900"
+                  className="relative h-full cursor-pointer overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
                 >
                   <Image
                     src={getItemUrl(item.url)}
@@ -103,7 +103,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                     className="object-cover object-top"
                   />
                   {isLastCard && (
-                    <div className="absolute inset-0 flex items-center justify-center bg-slate-900/75 text-lg font-bold text-white sm:text-xl">
+                    <div className="absolute inset-0 flex items-center justify-center bg-slate-100/75 text-lg font-bold text-slate-900 sm:text-xl">
                       +{hiddenCount + 1}
                     </div>
                   )}
@@ -122,7 +122,7 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/90 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-950/95 p-4 backdrop-blur-sm"
             onClick={closeLightbox}
             role="dialog"
             aria-modal="true"
@@ -185,16 +185,16 @@ export default function ImageGallery({ items, locale = 'en' }: ImageGalleryProps
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900"
                     onClick={prev}
                   >
                     <ChevronLeft size={16} /> {t('prev')}
                   </motion.button>
-                  <span className="text-xs font-medium text-slate-400">{lightboxIndex + 1} / {items.length}</span>
+                  <span className="text-xs font-medium text-slate-500">{lightboxIndex + 1} / {items.length}</span>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-200 hover:text-slate-900"
                     onClick={next}
                   >
                     {t('next')} <ChevronRight size={16} />

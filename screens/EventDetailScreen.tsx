@@ -54,10 +54,10 @@ interface EventDetailScreenProps {
 }
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  research: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
-  mentorship: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
-  interviews: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20' },
-  jury: { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/20' },
+  research: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
+  mentorship: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
+  interviews: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
+  jury: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
 };
 
 const FacebookIcon = ({ size = 16 }: { size?: number }) => (
@@ -136,11 +136,11 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="space-y-6 border-b border-white/5 pb-8"
+        className="space-y-6 border-b border-slate-200 pb-8"
       >
         <Link
           href={`/${lang}/events`}
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+          className="inline-flex items-center space-x-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
         >
           <ArrowLeft size={16} />
           <span>{t('back')}</span>
@@ -150,18 +150,18 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
           <span className={`text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full border ${categoryStyle.bg} ${categoryStyle.text} ${categoryStyle.border}`}>
             {tEvents(`filter_${event.category}` as Parameters<typeof tEvents>[0])}
           </span>
-          <span className="inline-flex items-center space-x-1.5 text-xs text-slate-400 font-medium">
+          <span className="inline-flex items-center space-x-1.5 text-xs text-slate-500 font-medium">
             <Calendar size={14} />
             <span>{event.date}</span>
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
           {event.title[locale]}
         </h1>
 
         {event.subtitle && (
-          <p className="text-lg sm:text-xl text-slate-400 max-w-3xl leading-relaxed font-medium">
+          <p className="text-lg sm:text-xl text-slate-500 max-w-3xl leading-relaxed font-medium">
             {event.subtitle[locale]}
           </p>
         )}
@@ -172,11 +172,11 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
         {/* Left Prose & Media */}
         <div className="lg:col-span-8 space-y-10">
           {/* Prose Content */}
-          <Reveal className="glass-panel p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+          <Reveal className="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-200 space-y-6 text-slate-600 leading-relaxed text-base sm:text-lg">
             {writeUpParagraphs.map((para, i) => {
               const isHeader = para.length < 90 && !para.includes('.') && (para === para.toUpperCase() || para.endsWith(':'));
               return isHeader ? (
-                <h3 key={i} className="text-xl font-extrabold text-white tracking-tight pt-4">
+                <h3 key={i} className="text-xl font-extrabold text-slate-900 tracking-tight pt-4">
                   {para}
                 </h3>
               ) : (
@@ -187,16 +187,16 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
           {/* Tools Used */}
           {event.tools && event.tools.length > 0 && (
-            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Tag size={18} className="text-indigo-400" />
+            <Reveal className="glass-panel p-8 rounded-3xl border border-slate-200 space-y-4">
+              <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Tag size={18} className="text-blue-600" />
                 <span>{t('tools_used')}</span>
               </h3>
               <div className="flex flex-wrap gap-2">
                 {event.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="text-xs font-semibold bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-xl text-slate-300"
+                    className="text-xs font-semibold bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-xl text-slate-600"
                   >
                     {tool}
                   </span>
@@ -207,9 +207,9 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
           {/* Media Gallery (Images) */}
           {mediaItems.length > 0 && (
-            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
-              <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
-                <ImageIcon size={20} className="text-indigo-400" />
+            <Reveal className="glass-panel p-8 rounded-3xl border border-slate-200 space-y-6">
+              <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2.5 border-b border-slate-200 pb-4">
+                <ImageIcon size={20} className="text-blue-600" />
                 <span>{t('media_title')}</span>
               </h2>
               <ImageGallery items={mediaItems} locale={locale} />
@@ -218,8 +218,8 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
           {/* Video & Documents Section */}
           {(videos.length > 0 || pdfs.length > 0 || pptxFiles.length > 0 || linkedinEmbeds.length > 0) && (
-            <Reveal className="glass-panel p-8 rounded-3xl border border-white/10 space-y-8">
-              <h2 className="text-xl font-extrabold text-white flex items-center gap-2.5 border-b border-white/10 pb-4">
+            <Reveal className="glass-panel p-8 rounded-3xl border border-slate-200 space-y-8">
+              <h2 className="text-xl font-extrabold text-slate-900 flex items-center gap-2.5 border-b border-slate-200 pb-4">
                 <VideoIcon size={20} className="text-purple-400" />
                 <span>{t('documents_title')}</span>
               </h2>
@@ -227,8 +227,8 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {/* Native Videos */}
               {videos.map((v) => (
                 <div key={v.url} className="space-y-3">
-                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
-                    <VideoIcon size={16} className="text-indigo-400" />
+                  <h3 className="text-sm font-semibold text-slate-600 flex items-center gap-2">
+                    <VideoIcon size={16} className="text-blue-600" />
                     <span>{t('video_title')} — {v.caption[locale]}</span>
                   </h3>
                   <VideoPlayer src={v.url} title={v.caption[locale]} unsupportedText={t('video_unsupported')} />
@@ -238,15 +238,15 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {/* LinkedIn Embeds */}
               {linkedinEmbeds.map((embed) => (
                 <div key={embed.url} className="space-y-3">
-                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-slate-600 flex items-center gap-2">
                     <LinkedinIcon size={16} />
                     <span>{t('linkedin_embed')}</span>
                   </h3>
-                  <div className="rounded-2xl overflow-hidden border border-white/10">
+                  <div className="rounded-2xl overflow-hidden border border-slate-200">
                     <iframe
                       src={embed.url}
                       height="400"
-                      className="w-full border-0 bg-slate-900"
+                      className="w-full border-0 bg-slate-100"
                       allowFullScreen
                       title={embed.caption[locale]}
                     />
@@ -257,8 +257,8 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
               {/* PDFs */}
               {pdfs.map((pdf) => (
                 <div key={pdf.url} className="space-y-3">
-                  <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
-                    <FileText size={16} className="text-indigo-400" />
+                  <h3 className="text-sm font-semibold text-slate-600 flex items-center gap-2">
+                    <FileText size={16} className="text-blue-600" />
                     <span>{t('pdf_view')}</span>
                   </h3>
                   <PdfViewer
@@ -299,8 +299,8 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
         >
           {/* External Links Card */}
           {event.links && event.links.length > 0 && (
-            <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="glass-panel p-6 rounded-3xl border border-slate-200 space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 {t('links')}
               </h3>
               <div className="space-y-2.5">
@@ -310,7 +310,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center space-x-3 p-3 rounded-xl bg-white/5 hover:bg-indigo-600/20 text-slate-200 hover:text-white border border-white/5 hover:border-indigo-500/30 transition-all font-semibold text-xs"
+                    className="flex items-center space-x-3 p-3 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200 hover:border-blue-300 transition-all font-semibold text-xs"
                   >
                     {renderLinkIcon(link.type)}
                     <span className="truncate">{tLinks(link.label as Parameters<typeof tLinks>[0])}</span>
@@ -322,20 +322,20 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
 
           {/* References Card */}
           {event.references && event.references.length > 0 && (
-            <div className="glass-panel p-6 rounded-3xl border border-white/10 space-y-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                <Users size={14} className="text-indigo-400" />
+            <div className="glass-panel p-6 rounded-3xl border border-slate-200 space-y-4">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                <Users size={14} className="text-blue-600" />
                 <span>{t('references')}</span>
               </h3>
               <div className="space-y-4">
                 {event.references.map((ref) => (
-                  <div key={ref.name} className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2">
-                    <p className="text-sm font-bold text-white">{ref.name}</p>
-                    <p className="text-xs text-indigo-400 font-semibold">{ref.role}</p>
+                  <div key={ref.name} className="p-4 rounded-2xl bg-slate-100 border border-slate-200 space-y-2">
+                    <p className="text-sm font-bold text-slate-900">{ref.name}</p>
+                    <p className="text-xs text-blue-600 font-semibold">{ref.role}</p>
                     {ref.contact && (
                       <a
                         href={`tel:${ref.contact.replace(/\s/g, '')}`}
-                        className="text-xs text-slate-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                        className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1.5 transition-colors"
                       >
                         <Phone size={12} />
                         <span>{ref.contact}</span>
@@ -349,7 +349,7 @@ export default function EventDetailScreen({ event, lang }: EventDetailScreenProp
                             href={s.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white bg-white/10 px-2.5 py-1 rounded-md"
+                            className="inline-flex items-center gap-1 text-[11px] text-slate-600 hover:text-slate-900 bg-slate-100 px-2.5 py-1 rounded-md"
                           >
                             {renderSocialIcon(s.label)}
                             <span>{tSocials(s.label as Parameters<typeof tSocials>[0])}</span>

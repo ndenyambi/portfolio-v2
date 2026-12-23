@@ -16,9 +16,6 @@ export default function NotFoundScreen({ lang }: NotFoundScreenProps) {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-24 pb-16 relative overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-indigo-600/20 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
-
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
@@ -35,8 +32,8 @@ export default function NotFoundScreen({ lang }: NotFoundScreenProps) {
         </motion.h1>
 
         <div className="space-y-3">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">{t('title')}</h2>
-          <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">{t('title')}</h2>
+          <p className="text-slate-500 text-base sm:text-lg leading-relaxed max-w-md mx-auto">
             {t('description')}
           </p>
         </div>
@@ -45,7 +42,7 @@ export default function NotFoundScreen({ lang }: NotFoundScreenProps) {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
             <Link
               href={`/${lang}`}
-              className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-semibold shadow-md transition-all flex items-center justify-center space-x-2"
             >
               <Home size={18} />
               <span>{t('cta_home')}</span>
@@ -54,7 +51,7 @@ export default function NotFoundScreen({ lang }: NotFoundScreenProps) {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
             <Link
               href={`/${lang}/events`}
-              className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-2xl font-semibold border border-slate-200 transition-all flex items-center justify-center space-x-2"
             >
               <Search size={18} />
               <span>{t('cta_events')}</span>
@@ -64,7 +61,7 @@ export default function NotFoundScreen({ lang }: NotFoundScreenProps) {
 
         <Link
           href={`/${lang}`}
-          className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors pt-2"
+          className="inline-flex items-center space-x-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors pt-2"
         >
           <ArrowLeft size={16} />
           <span>{t('back_link')}</span>

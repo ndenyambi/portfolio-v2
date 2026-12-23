@@ -40,20 +40,20 @@ export default function Navbar({ lang }: NavbarProps) {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: EASE }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-white/5"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-panel border-b border-slate-200"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 gap-2 min-w-0">
           {/* Brand Logo */}
           <Link href={`/${lang}`} className="flex items-center space-x-2 sm:space-x-3 group min-w-0 shrink">
-            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl">
               N
             </span>
             <div className="flex flex-col min-w-0">
-              <span className="font-black text-sm sm:text-lg tracking-wider text-white group-hover:text-indigo-400 transition-colors truncate">
+              <span className="font-black text-sm sm:text-lg tracking-wider text-slate-900 group-hover:text-blue-600 transition-colors truncate">
                 NDE NYAMBI
               </span>
-              <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1 truncate">
+              <span className="text-[9px] sm:text-[10px] text-slate-500 font-medium tracking-widest uppercase -mt-1 truncate">
                 {t('slogan')}
               </span>
             </div>
@@ -67,8 +67,8 @@ export default function Navbar({ lang }: NavbarProps) {
                 href={href}
                 className={`text-sm tracking-wide font-medium transition-colors relative py-1 ${
                   isActive(href)
-                    ? 'text-indigo-400 font-semibold'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'text-blue-600 font-semibold'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {label}
@@ -76,7 +76,7 @@ export default function Navbar({ lang }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-500 rounded-full"
+                    className="absolute bottom-0 left-0 w-full h-0.5 bg-blue-600 rounded-full"
                   />
                 )}
               </Link>
@@ -86,20 +86,20 @@ export default function Navbar({ lang }: NavbarProps) {
           {/* Right Action Bar (Lang Switch + CV + Mobile Menu) */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Language Switcher */}
-            <div className="relative flex items-center gap-1 sm:gap-2 bg-slate-900/80 border border-white/10 rounded-full pl-2 pr-1 sm:pl-3 sm:pr-1.5 py-1.5 text-xs">
-              <Globe size={13} className="text-indigo-400 shrink-0 hidden sm:block" />
+            <div className="relative flex items-center gap-1 sm:gap-2 bg-slate-50 border border-slate-200 rounded-full pl-2 pr-1 sm:pl-3 sm:pr-1.5 py-1.5 text-xs">
+              <Globe size={13} className="text-blue-600 shrink-0 hidden sm:block" />
               <div className="relative flex items-center space-x-1">
                 <Link
                   href={lang === 'en' ? pathname : alternatePath}
                   className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full transition-colors font-semibold ${
-                    lang === 'en' ? 'text-white' : 'text-slate-400 hover:text-white'
+                    lang === 'en' ? 'text-white' : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   {lang === 'en' && (
                     <motion.span
                       layoutId="lang-active-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-indigo-600 shadow-sm"
+                      className="absolute inset-0 -z-10 rounded-full bg-blue-600 shadow-sm"
                     />
                   )}
                   {tCommon('lang_en')}
@@ -108,14 +108,14 @@ export default function Navbar({ lang }: NavbarProps) {
                 <Link
                   href={lang === 'fr' ? pathname : alternatePath}
                   className={`relative z-10 px-1.5 sm:px-2 py-0.5 rounded-full transition-colors font-semibold ${
-                    lang === 'fr' ? 'text-white' : 'text-slate-400 hover:text-white'
+                    lang === 'fr' ? 'text-white' : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
                   {lang === 'fr' && (
                     <motion.span
                       layoutId="lang-active-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-indigo-600 shadow-sm"
+                      className="absolute inset-0 -z-10 rounded-full bg-blue-600 shadow-sm"
                     />
                   )}
                   {tCommon('lang_fr')}
@@ -140,7 +140,7 @@ export default function Navbar({ lang }: NavbarProps) {
             {/* Mobile Menu Button */}
             <motion.button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden shrink-0 p-2 sm:p-2.5 rounded-xl bg-slate-900/80 text-slate-300 hover:text-white border border-white/10 focus:outline-none"
+              className="md:hidden shrink-0 p-2 sm:p-2.5 rounded-xl bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200 focus:outline-none"
               aria-label={t('toggle_navigation')}
               whileTap={{ scale: 0.9 }}
             >
@@ -169,7 +169,7 @@ export default function Navbar({ lang }: NavbarProps) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="md:hidden overflow-hidden border-t border-white/10 bg-slate-950/95 backdrop-blur-xl"
+            className="md:hidden overflow-hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl"
           >
             <div className="px-6 py-6 space-y-4">
               <div className="space-y-2">
@@ -185,8 +185,8 @@ export default function Navbar({ lang }: NavbarProps) {
                       onClick={() => setMobileOpen(false)}
                       className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                         isActive(href)
-                          ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
-                          : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                          ? 'bg-indigo-600/20 text-blue-600 border border-indigo-500/30'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       }`}
                     >
                       {label}
@@ -195,12 +195,12 @@ export default function Navbar({ lang }: NavbarProps) {
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-4 border-t border-slate-200">
                 <a
                   href="/resume.pdf"
                   download="Nfor_Nde_Nyambi_CV.pdf"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
+                  className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors"
                 >
                   <Download size={16} />
                   <span>{t('download_cv')}</span>

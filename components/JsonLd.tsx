@@ -13,8 +13,8 @@ export default async function JsonLd({ lang }: JsonLdProps) {
     '@type': 'Person',
     name: 'Nfor Nde Nyambi',
     alternateName: isFr
-      ? ['Nfor Nde', 'PDG de NdeTek', 'Fondateur de NdeTek']
-      : ['Nfor Nde', 'CEO of NdeTek', 'NdeTek Founder'],
+      ? ['Nfor Nde', 'Ingénieur Logiciel Senior']
+      : ['Nfor Nde', 'Senior Software Engineer'],
     jobTitle: t('job_title'),
     worksFor: {
       '@type': 'Organization',

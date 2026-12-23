@@ -15,7 +15,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
   const t = useTranslations('about');
 
   const metrics = [
-    { number: '6+', label: t('metrics.years'), icon: <Briefcase size={20} className="text-indigo-400" /> },
+    { number: '6+', label: t('metrics.years'), icon: <Briefcase size={20} className="text-blue-600" /> },
     { number: '2,500+', label: t('metrics.users'), icon: <Building2 size={20} className="text-purple-400" /> },
     { number: '7+', label: t('metrics.events'), icon: <Award size={20} className="text-amber-400" /> },
     { number: 'MTech', label: t('metrics.distinction'), icon: <GraduationCap size={20} className="text-emerald-400" /> },
@@ -26,16 +26,16 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
   return (
     <div className="pt-24 space-y-16 pb-20">
       {/* ── Page Header Banner ── */}
-      <section className="relative py-12 border-b border-white/5 bg-slate-900/40">
+      <section className="relative py-12 border-b border-slate-200 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-600 px-3.5 py-1.5 rounded-full border border-blue-200 text-xs font-semibold uppercase tracking-wider">
               <span>{t('badge')}</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-5">
               {t('heading')}
             </h1>
-            <p className="text-lg text-slate-400">{t('subheading')}</p>
+            <p className="text-lg text-slate-500">{t('subheading')}</p>
           </Reveal>
         </div>
       </section>
@@ -45,7 +45,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Text Column */}
           <StaggerGroup className="lg:col-span-7 space-y-8" staggerDelay={0.12}>
-            <StaggerItem className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+            <StaggerItem className="glass-panel p-8 rounded-3xl border border-slate-200 space-y-6 text-slate-600 leading-relaxed text-base sm:text-lg">
               <p>{t('bio_1')}</p>
               <p>{t('bio_2')}</p>
               <p>{t('bio_3')}</p>
@@ -57,20 +57,20 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                 <motion.div
                   key={m.label}
                   {...hoverLift}
-                  className="glass-panel p-5 rounded-2xl border border-white/5 space-y-2 text-center flex flex-col items-center justify-center"
+                  className="glass-panel p-5 rounded-2xl border border-slate-200 space-y-2 text-center flex flex-col items-center justify-center"
                 >
-                  <div className="p-2 rounded-xl bg-white/5 border border-white/10 mb-1">
+                  <div className="p-2 rounded-xl bg-slate-100 border border-slate-200 mb-1">
                     {m.icon}
                   </div>
-                  <span className="text-2xl sm:text-3xl font-black text-white">{m.number}</span>
-                  <span className="text-xs text-slate-400 font-medium">{m.label}</span>
+                  <span className="text-2xl sm:text-3xl font-black text-slate-900">{m.number}</span>
+                  <span className="text-xs text-slate-500 font-medium">{m.label}</span>
                 </motion.div>
               ))}
             </StaggerItem>
 
             {/* Highlights List */}
-            <StaggerItem className="glass-panel p-8 rounded-3xl border border-white/10 space-y-6">
-              <h2 className="text-2xl font-bold text-white tracking-tight">{t('highlights_title')}</h2>
+            <StaggerItem className="glass-panel p-8 rounded-3xl border border-slate-200 space-y-6">
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">{t('highlights_title')}</h2>
               <div className="space-y-4">
                 {highlights.map((item, idx) => (
                   <motion.div
@@ -79,9 +79,9 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.5 }}
                     transition={{ duration: 0.4, delay: idx * 0.06, ease: EASE }}
-                    className="flex items-start space-x-3 text-slate-300 text-sm sm:text-base"
+                    className="flex items-start space-x-3 text-slate-600 text-sm sm:text-base"
                   >
-                    <CheckCircle2 size={20} className="text-indigo-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={20} className="text-blue-600 shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </motion.div>
                 ))}
@@ -93,7 +93,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/events`}
-                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
                   <span>{t('cta_events')}</span>
                   <ArrowRight size={18} />
@@ -102,7 +102,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/contact`}
-                  className="w-full sm:w-auto text-center px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all block"
+                  className="w-full sm:w-auto text-center px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-2xl font-semibold border border-slate-200 transition-all block"
                 >
                   {t('cta_contact')}
                 </Link>
@@ -119,7 +119,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             className="lg:col-span-5"
           >
             <div className="sticky top-28 space-y-6">
-              <div className="rounded-2xl border border-white/10 overflow-hidden">
+              <div className="rounded-2xl border border-slate-200 overflow-hidden">
                 <Image
                   src="/images/me/work-01-at-desk-office.jpg"
                   alt={t('photo_alt')}
@@ -130,12 +130,12 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
                 />
               </div>
 
-              <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 text-center">
-                <h3 className="text-lg font-bold text-white">Nfor Nde Nyambi</h3>
-                <p className="text-xs text-indigo-400 font-semibold uppercase tracking-wider">
+              <div className="glass-panel p-6 rounded-2xl border border-slate-200 space-y-3 text-center">
+                <h3 className="text-lg font-bold text-slate-900">Nfor Nde Nyambi</h3>
+                <p className="text-xs text-blue-600 font-semibold uppercase tracking-wider">
                   {t('card_slogan')}
                 </p>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-500 leading-relaxed">
                   {t('card_bio')}
                 </p>
               </div>
@@ -147,8 +147,8 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
       {/* ── Photo Strip: Snapshots from the work ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl space-y-3 mb-8">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t('gallery_title')}</h2>
-          <p className="text-slate-400 text-sm sm:text-base">{t('gallery_subtitle')}</p>
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">{t('gallery_title')}</h2>
+          <p className="text-slate-500 text-sm sm:text-base">{t('gallery_subtitle')}</p>
         </Reveal>
         <StaggerGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" staggerDelay={0.06}>
           {[
@@ -157,7 +157,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             { src: '/images/me/event-03-odc-cohort-formal.jpg', alt: t('gallery_alt_3') },
             { src: '/images/me/event-01-odc-engage-for-change.jpg', alt: t('gallery_alt_4') },
           ].map((img) => (
-            <StaggerItem key={img.src} className="rounded-xl overflow-hidden border border-white/10">
+            <StaggerItem key={img.src} className="rounded-xl overflow-hidden border border-slate-200">
               <Image
                 src={img.src}
                 alt={img.alt}

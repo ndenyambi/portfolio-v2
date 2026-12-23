@@ -52,10 +52,10 @@ interface HomeScreenProps {
 }
 
 const categoryColors: Record<string, { bg: string; text: string; border: string }> = {
-  research: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
-  mentorship: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
-  interviews: { bg: 'bg-amber-500/10', text: 'text-amber-400', border: 'border-amber-500/20' },
-  jury: { bg: 'bg-sky-500/10', text: 'text-sky-400', border: 'border-sky-500/20' },
+  research: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-200' },
+  mentorship: { bg: 'bg-emerald-50', text: 'text-emerald-700', border: 'border-emerald-200' },
+  interviews: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200' },
+  jury: { bg: 'bg-sky-50', text: 'text-sky-700', border: 'border-sky-200' },
 };
 
 export default function HomeScreen({ lang }: HomeScreenProps) {
@@ -70,12 +70,12 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
   const skills = skillsRaw;
 
   const serviceIcons = [
-    { icon: Code2, color: 'text-indigo-400', bg: 'bg-indigo-500/10 border-indigo-500/20' },
+    { icon: Code2, color: 'text-blue-600', bg: 'bg-blue-50 border-blue-200' },
     { icon: Smartphone, color: 'text-sky-400', bg: 'bg-sky-500/10 border-sky-500/20' },
-    { icon: BrainCircuit, color: 'text-purple-400', bg: 'bg-purple-500/10 border-purple-500/20' },
-    { icon: ShieldCheck, color: 'text-rose-400', bg: 'bg-rose-500/10 border-rose-500/20' },
-    { icon: Handshake, color: 'text-amber-400', bg: 'bg-amber-500/10 border-amber-500/20' },
-    { icon: Users, color: 'text-emerald-400', bg: 'bg-emerald-500/10 border-emerald-500/20' },
+    { icon: BrainCircuit, color: 'text-purple-700', bg: 'bg-purple-50 border-purple-200' },
+    { icon: ShieldCheck, color: 'text-rose-700', bg: 'bg-rose-50 border-rose-200' },
+    { icon: Handshake, color: 'text-amber-700', bg: 'bg-amber-50 border-amber-200' },
+    { icon: Users, color: 'text-emerald-700', bg: 'bg-emerald-50 border-emerald-200' },
   ];
 
   const servicesRaw = t.raw('services.items') as { title: string; description: string }[];
@@ -112,38 +112,38 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           <StaggerGroup className="lg:col-span-7 space-y-6 text-center lg:text-left" staggerDelay={0.12}>
             {/* Name */}
             <StaggerItem>
-              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-white leading-none">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-none">
                 {t('hero.greeting')} <span className="gradient-text">{t('hero.name')}</span>
               </h1>
             </StaggerItem>
 
             {/* Title */}
             <StaggerItem>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-300">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-600">
                 {t('hero.title')}
               </h2>
             </StaggerItem>
 
             {/* Bio */}
             <StaggerItem>
-              <p className="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mx-auto lg:mx-0">
+              <p className="text-base sm:text-lg text-slate-500 max-w-2xl leading-relaxed mx-auto lg:mx-0">
                 {t.rich('hero.bio', {
-                  strong: (chunks) => <strong className="text-indigo-400 font-semibold">{chunks}</strong>,
+                  strong: (chunks) => <strong className="text-blue-600 font-semibold">{chunks}</strong>,
                 })}
               </p>
             </StaggerItem>
 
             {/* Badges */}
             <StaggerItem className="flex flex-wrap gap-3 justify-center lg:justify-start pt-2">
-              <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
-                <Briefcase size={14} className="text-indigo-400" />
+              <div className="inline-flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-600">
+                <Briefcase size={14} className="text-blue-600" />
                 <span>{t('hero.badge_experience')}</span>
               </div>
-              <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
+              <div className="inline-flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-600">
                 <GraduationCap size={14} className="text-purple-400" />
                 <span>{t('hero.badge_mtech')}</span>
               </div>
-              <div className="inline-flex items-center space-x-2 bg-slate-900/80 border border-white/10 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300">
+              <div className="inline-flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-600">
                 <Award size={14} className="text-amber-400" />
                 <span>{t('hero.badge_ceo')}</span>
               </div>
@@ -154,7 +154,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/contact`}
-                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
                   <span>{t('hero.cta_contact')}</span>
                   <ArrowRight size={18} />
@@ -163,7 +163,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/events`}
-                  className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-xl font-semibold border border-white/10 transition-colors text-center block"
+                  className="w-full sm:w-auto px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl font-semibold border border-slate-200 transition-colors text-center block"
                 >
                   {t('hero.cta_events')}
                 </Link>
@@ -178,7 +178,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="rounded-2xl border border-white/10 overflow-hidden">
+            <div className="rounded-2xl border border-slate-200 overflow-hidden">
               <Image
                 src="/images/me/headshot-03-office-seated.jpg"
                 alt={t('hero.photo_alt')}
@@ -193,31 +193,31 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       </section>
 
       {/* ── 2. Technical Expertise / Skills Section ── */}
-      <section className="py-16 bg-slate-900/40 border-y border-white/5 relative">
+      <section className="py-16 bg-slate-50 border-y border-slate-200 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl mx-auto text-center mb-12 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               {t('skills.title_prefix')} <span className="gradient-text">{t('skills.title_highlight')}</span>
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-500">
               {t('skills.subtitle')}
             </p>
           </Reveal>
 
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto" staggerDelay={0.08}>
             {skills.map((skill) => (
-              <StaggerItem key={skill.name} className="glass-panel p-6 rounded-2xl border border-white/5 space-y-3">
+              <StaggerItem key={skill.name} className="glass-panel p-6 rounded-2xl border border-slate-200 space-y-3">
                 <div className="flex justify-between items-center text-sm font-semibold">
                   <span className="text-slate-200">{skill.name}</span>
-                  <span className="text-indigo-400 font-bold">{skill.level}%</span>
+                  <span className="text-blue-600 font-bold">{skill.level}%</span>
                 </div>
-                <div className="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden border border-white/5">
+                <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200">
                   <motion.div
                     initial={{ width: 0 }}
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true, amount: 0.6 }}
                     transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-                    className="bg-indigo-500 h-2.5 rounded-full"
+                    className="bg-blue-600 h-2.5 rounded-full"
                   />
                 </div>
               </StaggerItem>
@@ -229,10 +229,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       {/* ── 3. Services / What I Deliver Section ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t('services.title_prefix')} <span className="gradient-text">{t('services.title_highlight')}</span>
           </h2>
-          <p className="text-slate-400">
+          <p className="text-slate-500">
             {t('services.subtitle')}
           </p>
         </Reveal>
@@ -244,14 +244,14 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <StaggerItem
                 key={idx}
                 {...hoverLift}
-                className="glass-panel p-8 rounded-2xl border border-white/5 glass-card-hover flex flex-col justify-between"
+                className="glass-panel p-8 rounded-2xl border border-slate-200 glass-card-hover flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center ${service.bg}`}>
                     <ServiceIcon className={service.color} size={26} />
                   </div>
-                  <h3 className="text-xl font-bold text-white leading-snug">{service.title}</h3>
-                  <p className="text-slate-400 text-sm leading-relaxed">{service.description}</p>
+                  <h3 className="text-xl font-bold text-slate-900 leading-snug">{service.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed">{service.description}</p>
                 </div>
               </StaggerItem>
             );
@@ -262,10 +262,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       {/* ── 3b. Tools I Work With ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="max-w-3xl mx-auto text-center mb-10 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t('techstack.title')}
           </h2>
-          <p className="text-slate-400">
+          <p className="text-slate-500">
             {t('techstack.subtitle')}
           </p>
         </Reveal>
@@ -274,7 +274,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           {techStack.map(({ name, Icon, color }) => (
             <div
               key={name}
-              className="glass-panel flex items-center gap-2.5 rounded-xl border border-white/5 px-4 py-2.5"
+              className="glass-panel flex items-center gap-2.5 rounded-xl border border-slate-200 px-4 py-2.5"
             >
               <Icon size={18} color={color} />
               <span className="text-sm font-medium text-slate-200 whitespace-nowrap">{name}</span>
@@ -284,13 +284,13 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       </section>
 
       {/* ── 4. Professional Work Experience Section ── */}
-      <section className="py-20 bg-slate-900/40 border-y border-white/5">
+      <section className="py-20 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               {t('journey.title_prefix')} <span className="gradient-text">{t('journey.title_highlight')}</span>
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-500">
               {t('journey.subtitle')}
             </p>
           </Reveal>
@@ -314,27 +314,27 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                   className={`relative flex flex-col items-stretch md:flex-row ${idx === 1 ? 'md:flex-row-reverse' : ''}`}
                 >
                   <div className="w-full md:w-1/2 hidden md:block px-8"></div>
-                  <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-indigo-500 border-4 border-slate-950 rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
+                  <div className="absolute left-4 md:left-1/2 w-4 h-4 bg-blue-600 border-4 border-white rounded-full transform -translate-x-1/2 top-8 z-10 hidden md:block"></div>
                   <div className="w-full md:w-1/2 md:px-8">
-                    <div className="glass-panel p-8 rounded-2xl border border-white/10 hover:border-indigo-500/40 transition-all duration-300 space-y-4 shadow-xl">
+                    <div className="glass-panel p-8 rounded-2xl border border-slate-200 hover:border-blue-300 transition-all duration-300 space-y-4 shadow-xl">
                       <div className="flex justify-between items-start flex-wrap gap-2">
-                        <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-400 font-semibold bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
+                        <span className="inline-flex items-center space-x-1.5 text-xs text-blue-600 font-semibold bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
                           <Calendar size={12} className="mr-1" /> {job.period}
                         </span>
-                        <span className="text-xs text-slate-400 flex items-center gap-1">
+                        <span className="text-xs text-slate-500 flex items-center gap-1">
                           <Building2 size={12} /> {job.location}
                         </span>
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-white">{job.role}</h3>
-                        <p className="text-indigo-400 font-semibold text-sm">{job.company}</p>
+                        <h3 className="text-xl font-bold text-slate-900">{job.role}</h3>
+                        <p className="text-blue-600 font-semibold text-sm">{job.company}</p>
                       </div>
-                      <p className="text-slate-300 text-sm leading-relaxed">
+                      <p className="text-slate-600 text-sm leading-relaxed">
                         {job.description}
                       </p>
                       <div className="flex flex-wrap gap-2 pt-2">
                         {job.skills.map((tag) => (
-                          <span key={tag} className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 rounded-md text-slate-300">
+                          <span key={tag} className="text-[11px] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md text-slate-600">
                             {tag}
                           </span>
                         ))}
@@ -349,7 +349,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
             <Reveal className="text-center mt-12">
               <Link
                 href={`/${lang}/experience`}
-                className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+                className="inline-flex items-center space-x-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
               >
                 <span>{t('journey.view_full_history')}</span>
                 <ArrowRight size={16} />
@@ -361,27 +361,27 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
       {/* ── 5. Education & MTech Research Spotlight ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal variant="scale" className="glass-panel p-8 sm:p-12 rounded-2xl border border-white/10 relative overflow-hidden">
+        <Reveal variant="scale" className="glass-panel p-8 sm:p-12 rounded-2xl border border-slate-200 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-8 space-y-4">
-              <div className="inline-flex items-center space-x-2 bg-purple-500/10 text-purple-400 px-3.5 py-1.5 rounded-full border border-purple-500/20 text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center space-x-2 bg-purple-50 text-purple-700 px-3.5 py-1.5 rounded-full border border-purple-200 text-xs font-semibold uppercase tracking-wider">
                 <GraduationCap size={15} />
                 <span>{t('thesis_spotlight.eyebrow')}</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-white">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900">
                 {t('thesis_spotlight.title')}
               </h2>
-              <p className="text-purple-300 font-semibold text-sm sm:text-base">
+              <p className="text-purple-700 font-semibold text-sm sm:text-base">
                 {t('thesis_spotlight.defended_line')}
               </p>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                {t('thesis_spotlight.thesis_label')} <em className="text-white font-medium">&ldquo;{t('thesis_spotlight.thesis_title_text')}&rdquo;</em> {t('thesis_spotlight.thesis_platform_note')}
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                {t('thesis_spotlight.thesis_label')} <em className="text-slate-900 font-medium">&ldquo;{t('thesis_spotlight.thesis_title_text')}&rdquo;</em> {t('thesis_spotlight.thesis_platform_note')}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-300">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-slate-600">
                 {(t.raw('thesis_spotlight.points') as string[]).map((point) => (
                   <div key={point} className="flex items-center space-x-2">
-                    <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                     <span>{point}</span>
                   </div>
                 ))}
@@ -407,17 +407,17 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal className="flex flex-wrap items-end justify-between gap-4 mb-12">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
               {t('featured.title_prefix')} <span className="gradient-text">{t('featured.title_highlight')}</span>
             </h2>
-            <p className="text-slate-400 mt-1">
+            <p className="text-slate-500 mt-1">
               {t('featured.subtitle')}
             </p>
           </div>
 
           <Link
             href={`/${lang}/events`}
-            className="inline-flex items-center space-x-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+            className="inline-flex items-center space-x-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors"
           >
             <span>{t('featured.view_all_count', { count: portfolioEvents.length })}</span>
             <ArrowRight size={16} />
@@ -431,10 +431,10 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <StaggerItem key={event.id} {...hoverLift}>
               <Link
                 href={`/${lang}/events/${event.id}`}
-                className="glass-panel rounded-2xl border border-white/5 overflow-hidden glass-card-hover flex flex-col group h-full"
+                className="glass-panel rounded-2xl border border-slate-200 overflow-hidden glass-card-hover flex flex-col group h-full"
               >
                 {/* Cover Media */}
-                <div className="relative h-48 sm:h-52 w-full bg-slate-900 overflow-hidden">
+                <div className="relative h-48 sm:h-52 w-full bg-slate-100 overflow-hidden">
                   {event.featuredImage ? (
                     <Image
                       src={
@@ -448,7 +448,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                       className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-slate-900 text-slate-500 font-bold uppercase tracking-wider text-xs">
+                    <div className="w-full h-full flex items-center justify-center bg-slate-100 text-slate-400 font-bold uppercase tracking-wider text-xs">
                       {tEvents(`filter_${event.category}`)}
                     </div>
                   )}
@@ -466,16 +466,16 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 {/* Content */}
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-2">
-                    <p className="text-xs text-slate-400 font-medium">{event.date}</p>
-                    <h3 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors line-clamp-2 leading-snug">
+                    <p className="text-xs text-slate-500 font-medium">{event.date}</p>
+                    <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
                       {event.title[lang as 'en' | 'fr']}
                     </h3>
-                    <p className="text-slate-400 text-xs sm:text-sm line-clamp-3 leading-relaxed">
+                    <p className="text-slate-500 text-xs sm:text-sm line-clamp-3 leading-relaxed">
                       {event.summary[lang as 'en' | 'fr']}
                     </p>
                   </div>
 
-                  <div className="pt-2 flex items-center text-xs font-semibold text-indigo-400 group-hover:text-indigo-300">
+                  <div className="pt-2 flex items-center text-xs font-semibold text-blue-600 group-hover:text-indigo-300">
                     <span>{t('featured.read_more')}</span>
                     <ArrowRight size={14} className="ml-1 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -489,12 +489,12 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
       {/* ── 7. Call To Action (CTA) Banner ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal variant="scale" className="relative glass-panel rounded-2xl p-10 sm:p-16 border border-white/10 overflow-hidden text-center">
+        <Reveal variant="scale" className="relative glass-panel rounded-2xl p-10 sm:p-16 border border-slate-200 overflow-hidden text-center">
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
               {t('final_cta.title')}
             </h2>
-            <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
               {t('final_cta.subtitle')}
             </p>
 
@@ -502,7 +502,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/contact`}
-                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition-colors text-center block"
+                  className="w-full sm:w-auto px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors text-center block"
                 >
                   {t('final_cta.contact_now')}
                 </Link>
@@ -511,7 +511,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                 href="https://wa.me/237675874066"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 font-semibold rounded-2xl transition-all text-center"
+                className="w-full sm:w-auto px-8 py-4 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold rounded-2xl transition-all text-center"
                 {...hoverPress}
               >
                 {t('final_cta.whatsapp')}

@@ -55,7 +55,7 @@ const channels = [
   },
   {
     key: 'email',
-    icon: <Mail size={22} className="text-indigo-400" />,
+    icon: <Mail size={22} className="text-blue-600" />,
     labelKey: 'email_label',
     value: 'nfornde8@gmail.com',
     href: 'mailto:nfornde8@gmail.com',
@@ -117,16 +117,16 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
   return (
     <div className="pt-24 space-y-16 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Banner Header */}
-      <section className="relative py-12 border-b border-white/5 bg-slate-900/40 rounded-3xl">
+      <section className="relative py-12 border-b border-slate-200 bg-slate-50 rounded-3xl">
         <Reveal className="max-w-3xl space-y-3 px-6 sm:px-8">
-          <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-600 px-3.5 py-1.5 rounded-full border border-blue-200 text-xs font-semibold uppercase tracking-wider">
             <MessageSquare size={14} />
             <span>{t('badge')}</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-5">
             {t('heading')}
           </h1>
-          <p className="text-lg text-slate-400 leading-relaxed">{t('subheading')}</p>
+          <p className="text-lg text-slate-500 leading-relaxed">{t('subheading')}</p>
         </Reveal>
       </section>
 
@@ -138,14 +138,14 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
             <StaggerItem
               key={ch.key}
               {...hoverLift}
-              className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover flex flex-col justify-between space-y-6"
+              className="glass-panel p-8 rounded-3xl border border-slate-200 glass-card-hover flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-200">
+                <div className="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-200">
                   {ch.icon}
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                     {t(ch.labelKey as Parameters<typeof t>[0])}
                   </p>
                   {ch.href ? (
@@ -153,12 +153,12 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
                       href={ch.href}
                       target={ch.href.startsWith('http') ? '_blank' : undefined}
                       rel={ch.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="text-lg font-bold text-white hover:text-indigo-400 transition-colors block mt-1 break-all"
+                      className="text-lg font-bold text-slate-900 hover:text-blue-600 transition-colors block mt-1 break-all"
                     >
                       {value}
                     </a>
                   ) : (
-                    <p className="text-lg font-bold text-white mt-1">{value}</p>
+                    <p className="text-lg font-bold text-slate-900 mt-1">{value}</p>
                   )}
                 </div>
               </div>
@@ -169,7 +169,7 @@ export default function ContactScreen({ lang: _lang }: ContactScreenProps) {
                     href={ch.cta.href}
                     target={ch.cta.href.startsWith('http') ? '_blank' : undefined}
                     rel={ch.cta.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-indigo-400 hover:text-indigo-300 transition-colors"
+                    className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-blue-600 hover:text-blue-700 transition-colors"
                   >
                     <span>{t(ch.cta.label as Parameters<typeof t>[0])}</span>
                     <ArrowRight size={14} />

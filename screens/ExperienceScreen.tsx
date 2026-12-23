@@ -32,16 +32,16 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
   return (
     <div className="pt-24 space-y-16 pb-20">
       {/* Page Banner Header */}
-      <section className="relative py-12 border-b border-white/5 bg-slate-900/40">
+      <section className="relative py-12 border-b border-slate-200 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center space-x-2 bg-indigo-500/10 text-indigo-400 px-3.5 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 bg-blue-50 text-blue-600 px-3.5 py-1.5 rounded-full border border-blue-200 text-xs font-semibold uppercase tracking-wider">
               <span>{t('badge')}</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight mt-5">
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mt-5">
               {t('heading')}
             </h1>
-            <p className="text-lg text-slate-400 max-w-2xl">{t('subheading')}</p>
+            <p className="text-lg text-slate-500 max-w-2xl">{t('subheading')}</p>
           </Reveal>
         </div>
       </section>
@@ -49,13 +49,13 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
         {/* Work Experience Section */}
         <section className="space-y-10">
-          <Reveal className="flex items-center space-x-3 border-b border-white/10 pb-4">
-            <div className="p-3 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400">
+          <Reveal className="flex items-center space-x-3 border-b border-slate-200 pb-4">
+            <div className="p-3 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 text-blue-600">
               <Briefcase size={24} />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('work_title')}</h2>
-              <p className="text-xs text-slate-400">{t('work_subtitle')}</p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{t('work_title')}</h2>
+              <p className="text-xs text-slate-500">{t('work_subtitle')}</p>
             </div>
           </Reveal>
 
@@ -64,35 +64,35 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
               <StaggerItem
                 key={idx}
                 {...hoverLift}
-                className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover space-y-5"
+                className="glass-panel p-8 rounded-3xl border border-slate-200 glass-card-hover space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-bold text-white">{exp.role}</h3>
-                    <div className="flex items-center space-x-2 text-sm font-semibold text-indigo-400">
+                    <h3 className="text-xl font-bold text-slate-900">{exp.role}</h3>
+                    <div className="flex items-center space-x-2 text-sm font-semibold text-blue-600">
                       <span>{exp.company}</span>
                       <span className="text-slate-600">•</span>
-                      <span className="text-slate-400 font-normal flex items-center gap-1 text-xs">
+                      <span className="text-slate-500 font-normal flex items-center gap-1 text-xs">
                         <MapPin size={12} /> {exp.location}
                       </span>
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-300 font-semibold bg-indigo-500/10 px-3.5 py-1.5 rounded-full border border-indigo-500/20 shrink-0">
+                  <span className="inline-flex items-center space-x-1.5 text-xs text-indigo-300 font-semibold bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200 shrink-0">
                     <Calendar size={13} />
                     <span>{exp.period}</span>
                   </span>
                 </div>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   {exp.description}
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
+                <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-200">
                   {exp.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-xs bg-white/5 hover:bg-white/10 border border-white/10 px-3 py-1 rounded-lg text-slate-300 transition-colors"
+                      className="text-xs bg-slate-100 hover:bg-slate-200 border border-slate-200 px-3 py-1 rounded-lg text-slate-600 transition-colors"
                     >
                       {skill}
                     </span>
@@ -105,13 +105,13 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
 
         {/* Education Timeline Section */}
         <section className="space-y-10">
-          <Reveal className="flex items-center space-x-3 border-b border-white/10 pb-4">
+          <Reveal className="flex items-center space-x-3 border-b border-slate-200 pb-4">
             <div className="p-3 rounded-2xl bg-purple-600/20 border border-purple-500/30 text-purple-400">
               <GraduationCap size={24} />
             </div>
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">{t('edu_title')}</h2>
-              <p className="text-xs text-slate-400">{t('edu_subtitle')}</p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{t('edu_title')}</h2>
+              <p className="text-xs text-slate-500">{t('edu_subtitle')}</p>
             </div>
           </Reveal>
 
@@ -120,27 +120,27 @@ export default function ExperienceScreen({ lang: _lang }: ExperienceScreenProps)
               <StaggerItem
                 key={idx}
                 {...hoverLift}
-                className="glass-panel p-8 rounded-3xl border border-white/10 glass-card-hover space-y-5"
+                className="glass-panel p-8 rounded-3xl border border-slate-200 glass-card-hover space-y-5"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="space-y-1">
-                    <h3 className="text-xl font-bold text-white">{edu.degree}</h3>
+                    <h3 className="text-xl font-bold text-slate-900">{edu.degree}</h3>
                     <div className="flex items-center space-x-2 text-sm font-semibold text-purple-400">
                       <span>{edu.institution}</span>
                       <span className="text-slate-600">•</span>
-                      <span className="text-slate-400 font-normal flex items-center gap-1 text-xs">
+                      <span className="text-slate-500 font-normal flex items-center gap-1 text-xs">
                         <MapPin size={12} /> {edu.location}
                       </span>
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center space-x-1.5 text-xs text-purple-300 font-semibold bg-purple-500/10 px-3.5 py-1.5 rounded-full border border-purple-500/20 shrink-0">
+                  <span className="inline-flex items-center space-x-1.5 text-xs text-purple-700 font-semibold bg-purple-500/10 px-3.5 py-1.5 rounded-full border border-purple-500/20 shrink-0">
                     <Calendar size={13} />
                     <span>{edu.period}</span>
                   </span>
                 </div>
 
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                   {edu.description}
                 </p>
 

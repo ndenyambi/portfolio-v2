@@ -78,23 +78,23 @@ export default function Footer({ lang }: FooterProps) {
   const expertise = t.raw('expertise') as string[];
 
   return (
-    <footer className="relative border-t border-white/5 bg-[#020617] py-16 z-10 overflow-hidden text-slate-400">
+    <footer className="relative border-t border-slate-200 bg-[#020617] py-16 z-10 overflow-hidden text-slate-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal variant="fade" amount={0.1} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Branding */}
           <div className="space-y-4 lg:col-span-1">
             <Link href={`/${lang}`} className="flex items-center space-x-3">
-              <span className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-black shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shrink-0">
                 N
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="text-xl font-extrabold tracking-wider text-white">NDE NYAMBI</span>
+                <span className="text-xl font-extrabold tracking-wider text-slate-900">NDE NYAMBI</span>
                 <span className="text-[10px] text-slate-500 font-medium tracking-widest uppercase">
                   {t('slogan')}
                 </span>
               </span>
             </Link>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-slate-500 max-w-sm leading-relaxed">
               {t('blurb')}
             </p>
           </div>
@@ -107,7 +107,7 @@ export default function Footer({ lang }: FooterProps) {
             <ul className="space-y-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-slate-400 hover:text-white transition-colors">
+                  <Link href={link.href} className="text-sm text-slate-500 hover:text-slate-900 transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -124,7 +124,7 @@ export default function Footer({ lang }: FooterProps) {
               {expertise.map((item) => (
                 <span
                   key={item}
-                  className="text-[11px] font-medium text-slate-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-lg"
+                  className="text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg"
                 >
                   {item}
                 </span>
@@ -144,7 +144,7 @@ export default function Footer({ lang }: FooterProps) {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 shrink-0 rounded-xl bg-white/5 hover:bg-indigo-600/30 hover:text-indigo-400 border border-white/10 flex items-center justify-center text-slate-400 transition-colors duration-300"
+                  className="w-10 h-10 shrink-0 rounded-xl bg-slate-100 hover:bg-indigo-600/30 hover:text-blue-600 border border-slate-200 flex items-center justify-center text-slate-500 transition-colors duration-300"
                   aria-label={label}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   whileTap={{ scale: 0.9 }}
@@ -159,7 +159,7 @@ export default function Footer({ lang }: FooterProps) {
           </div>
         </Reveal>
 
-        <div className="border-t border-white/5 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
+        <div className="border-t border-slate-200 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
           <p>© {year} Nfor Nde Nyambi. {t('rights')}</p>
           <p className="mt-2 sm:mt-0">
             {t('powered_by')}{' '}
@@ -167,7 +167,7 @@ export default function Footer({ lang }: FooterProps) {
               href="https://ndetek.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-indigo-400 font-semibold hover:underline"
+              className="text-blue-600 font-semibold hover:underline"
             >
               NdeTek
             </a>

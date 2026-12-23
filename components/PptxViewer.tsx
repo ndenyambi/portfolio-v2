@@ -26,7 +26,7 @@ export default function PptxViewer({
 
   return (
     <div
-      className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-8 text-center"
+      className="flex flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-slate-100 p-8 text-center"
       role="region"
       aria-label={title ?? 'PowerPoint Presentation'}
     >
@@ -34,15 +34,15 @@ export default function PptxViewer({
         <Presentation size={28} />
       </div>
       <div className="space-y-1.5">
-        <h4 className="font-bold text-white">{title ?? 'PowerPoint Presentation'}</h4>
-        <p className="mx-auto max-w-[420px] text-sm text-slate-400">
+        <h4 className="font-bold text-slate-900">{title ?? 'PowerPoint Presentation'}</h4>
+        <p className="mx-auto max-w-[420px] text-sm text-slate-500">
           {description}
         </p>
       </div>
       <a
         href={streamUrl}
         download
-        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-purple-500"
+        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-colors hover:bg-blue-700"
         aria-label={downloadLabel}
       >
         <Download size={16} /> {downloadLabel}
