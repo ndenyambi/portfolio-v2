@@ -20,7 +20,7 @@ const GALLERY: PhotoKey[] = [
   'panelDiscussion',
   'odcClubTeam',
   'speakingAudience',
-  'officeDesk',
+  'portraitListening',
   'odcEngageForChange',
   'portraitSmiling',
   'odcCohort',

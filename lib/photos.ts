@@ -13,11 +13,12 @@ export interface Photo {
 }
 
 export const photos = {
+  portraitDesk: { src: '/images/me/portrait-desk.jpg', width: 1280, height: 1600, position: '45% 20%' },
+  graduationPortrait: { src: '/images/me/graduation-portrait.jpg', width: 768, height: 960, position: '50% 12%' },
   portraitListening: { src: '/images/me/portrait-listening.jpg', width: 1280, height: 1600, position: '45% 15%' },
   portraitSeated: { src: '/images/me/portrait-seated.jpg', width: 1280, height: 1600, position: '50% 12%' },
   portraitSmiling: { src: '/images/me/portrait-smiling.jpg', width: 1280, height: 1600, position: '55% 15%' },
   panelDiscussion: { src: '/images/me/panel-discussion.jpg', width: 1280, height: 1435, position: '70% 25%' },
-  officeDesk: { src: '/images/me/office-desk.jpg', width: 1280, height: 1600, position: '55% 45%' },
   speakingMicrophone: { src: '/images/me/speaking-microphone.jpg', width: 1280, height: 1600, position: '55% 18%' },
   speakingAudience: { src: '/images/me/speaking-audience.jpg', width: 1600, height: 1067, position: '78% 30%' },
   graduationMtech: { src: '/images/me/graduation-mtech.jpg', width: 810, height: 1080, position: '50% 8%' },

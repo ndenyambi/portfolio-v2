@@ -68,9 +68,9 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           </div>
           <div className="mx-auto w-full max-w-md md:col-span-5 md:max-w-none">
             <Photo
-              photo={photos.portraitListening}
-              alt={alt('portraitListening')}
-              caption={caption('portraitListening')}
+              photo={photos.portraitDesk}
+              alt={alt('portraitDesk')}
+              caption={caption('portraitDesk')}
               className="aspect-[4/5]"
               sizes="(max-width: 1024px) 100vw, 420px"
               preload
@@ -256,7 +256,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               </div>
             </div>
             <div className="lg:col-span-4">
-              <Photo photo={photos.portraitSmiling} alt={alt('portraitSmiling')} className="aspect-[4/5]" sizes="(max-width: 1024px) 100vw, 360px" />
+              <Photo photo={photos.graduationPortrait} alt={alt('graduationPortrait')} className="aspect-[4/5]" sizes="(max-width: 1024px) 100vw, 360px" />
             </div>
           </div>
         </Container>

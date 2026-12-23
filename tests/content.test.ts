@@ -115,6 +115,12 @@ describe('facts are current and verifiable', () => {
     expect(JSON.stringify(en)).toMatch(/820\+/);
   });
 
+  it('uses the current Nkwa figure (80,000+), not the outdated 70,000', () => {
+    expect(all).not.toMatch(/70[,. \u202f]?000/);
+    expect(JSON.stringify(en)).toMatch(/80,000\+/);
+    expect(JSON.stringify(fr)).toMatch(/80 000/);
+  });
+
   it('does not present invented percentage skill levels', () => {
     expect(all).not.toMatch(/"level":/);
   });

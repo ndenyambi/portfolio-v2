@@ -24,7 +24,7 @@
     "hero": {
       "eyebrow": "Ingénieur Full-Stack Senior · Buea, Cameroun",
       "name": "Nfor Nde Nyambi",
-      "lead": "Je construis des logiciels que les gens utilisent chaque jour. Je dirige l’ingénierie de <strong>Shoracy</strong> chez NdeTek, où plus de 3 400 étudiants préparent leurs examens, et je développe <strong>Nkwa</strong>, une application d’épargne utilisée par plus de 70 000 épargnants.",
+      "lead": "Je construis des logiciels que les gens utilisent chaque jour. Je dirige l’ingénierie de <strong>Shoracy</strong> chez NdeTek, où plus de 3 400 étudiants préparent leurs examens, et je développe <strong>Nkwa</strong>, une application d’épargne utilisée par plus de 80 000 épargnants.",
       "cta_work": "Voir mes réalisations",
       "cta_cv": "Télécharger le CV",
       "cta_contact": "Me contacter",
@@ -36,7 +36,7 @@
         "label": "ans de logiciels en production"
       },
       {
-        "value": "70 000+",
+        "value": "80 000+",
         "label": "épargnants actifs sur Nkwa"
       },
       {
@@ -137,7 +137,7 @@
     "heading": "Ingénieur, chef d’équipe et formateur, basé à Buea.",
     "bio": [
       "Je suis Nfor Nde Nyambi, ingénieur full-stack camerounais. Depuis six ans, je conçois et livre des logiciels en production, surtout dans les écosystèmes JavaScript et PHP, pour des produits utilisés par des dizaines de milliers de personnes.",
-      "Aujourd’hui, je dirige chez NdeTek l’équipe qui construit Shoracy, une plateforme de préparation aux examens utilisée par plus de 3 400 étudiants, et je développe l’application d’épargne de Nkwa pour plus de 70 000 épargnants actifs. Auparavant, j’ai travaillé avec Yaakyi au Royaume-Uni (à distance), Zinger Systems et Wandaprep.",
+      "Aujourd’hui, je dirige chez NdeTek l’équipe qui construit Shoracy, une plateforme de préparation aux examens utilisée par plus de 3 400 étudiants, et je développe l’application d’épargne de Nkwa pour plus de 80 000 épargnants actifs. Auparavant, j’ai travaillé avec Yaakyi au Royaume-Uni (à distance), Zinger Systems et Wandaprep.",
       "Transmettre fait partie du métier. J’ai co-dirigé le premier stage de l’Orange Digital Center à l’Université de Buea, j’anime des formations back-end pour de jeunes développeurs, et trois stagiaires que j’ai encadrés chez NdeTek ont été recrutés six mois plus tôt que prévu.",
       "En juillet 2026, j’ai soutenu mon Master of Technology en génie logiciel à l’Université de Buea avec la meilleure note. Mon mémoire portait sur un chatbot CRM propulsé par l’IA avec des recommandations personnalisées."
     ],
@@ -182,7 +182,7 @@
         "company": "Nkwa Tech Ltd",
         "location": "Buea, Cameroun",
         "period": "Août 2026 – Présent",
-        "description": "Développement de nouvelles fonctionnalités pour l'application d'épargne et d'inclusion financière de Nkwa, en utilisant React Native et TypeScript pour offrir des expériences prêtes pour la production à plus de 70 000 épargnants actifs. Conception et développement d'API backend en NestJS et MySQL pour les nouvelles fonctionnalités d'épargne, de transaction et de compte, en étroite collaboration avec les équipes produit et mobile. Maintien de la qualité des livraisons grâce à des workflows GitHub structurés — branches, pull requests et revues de code.",
+        "description": "Développement de nouvelles fonctionnalités pour l'application d'épargne et d'inclusion financière de Nkwa, en utilisant React Native et TypeScript pour offrir des expériences prêtes pour la production à plus de 80 000 épargnants actifs. Conception et développement d'API backend en NestJS et MySQL pour les nouvelles fonctionnalités d'épargne, de transaction et de compte, en étroite collaboration avec les équipes produit et mobile. Maintien de la qualité des livraisons grâce à des workflows GitHub structurés — branches, pull requests et revues de code.",
         "skills": [
           "React Native",
           "TypeScript",
@@ -524,11 +524,11 @@
         "company": "Nkwa Tech Ltd",
         "role": "Ingénieur Full-Stack",
         "period": "2026 – aujourd’hui",
-        "metric": "70 000+ épargnants actifs",
+        "metric": "80 000+ épargnants actifs",
         "summary": "Une application d’épargne et d’inclusion financière qui aide les Camerounais à épargner seuls ou en groupe.",
         "details": "Nkwa aide chacun à prendre l’habitude d’épargner, individuellement ou en groupe. Je développe des fonctionnalités dans l’application mobile React Native et TypeScript et je construis les API NestJS et MySQL des nouvelles fonctions d’épargne, de transaction et de compte, de la spécification jusqu’à la mise en production avec les équipes produit et mobile. Chaque changement suit un flux GitHub structuré (branches, pull requests, revue de code) pour livrer régulièrement et sans surprise.",
         "highlights": [
-          "Utilisée par plus de 70 000 épargnants actifs",
+          "Utilisée par plus de 80 000 épargnants actifs",
           "Fonctionnalités mobiles en React Native et TypeScript",
           "API NestJS et MySQL pour l’épargne, les transactions et les comptes"
         ],
@@ -748,9 +748,17 @@
     "cta_work": "Voir mes réalisations"
   },
   "photos": {
+    "portraitDesk": {
+      "alt": "Nfor Nde Nyambi à son bureau chez NdeTek à Buea, regardant l’objectif",
+      "caption": "Au bureau de NdeTek, Buea"
+    },
+    "graduationPortrait": {
+      "alt": "Nfor Nde Nyambi en chemise et cravate, portant son étole de diplômé du MTech en génie logiciel",
+      "caption": "MTech en génie logiciel, Université de Buea, 2026"
+    },
     "portraitListening": {
       "alt": "Nfor Nde Nyambi assis, en gilet et chemise à motifs, souriant en écoutant un intervenant",
-      "caption": "Beyond Dialogue, Buea"
+      "caption": "Dans le public à Beyond Dialogue"
     },
     "portraitSmiling": {
       "alt": "Nfor Nde Nyambi assis, souriant, le regard baissé",
@@ -763,10 +771,6 @@
     "portraitSeated": {
       "alt": "Nfor Nde Nyambi assis, à l’écoute pendant un panel",
       "caption": "À l’écoute lors d’un panel"
-    },
-    "officeDesk": {
-      "alt": "Nfor Nde Nyambi travaillant à son bureau sur un ordinateur portable",
-      "caption": "L’essentiel du travail se fait ici"
     },
     "speakingMicrophone": {
       "alt": "Nfor Nde Nyambi parlant au micro",

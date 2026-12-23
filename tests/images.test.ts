@@ -108,8 +108,8 @@ describe('image references', () => {
 
   it('photos retired for being blurry or unflattering stay retired', () => {
     // portrait-office: blurry low-res source; portrait-formal: standing in front
-    // of a TV; portrait-side-profile: soft, awkward angle. Owner asked for these gone.
-    const retired = /portrait-office|portrait-formal|portrait-side-profile|portraitOffice|portraitFormal|portraitSideProfile/;
+    // of a TV; portrait-side-profile: soft, awkward angle; office-desk: low-res copy. Owner asked for these gone.
+    const retired = /office-desk|officeDesk|portrait-office|portrait-formal|portrait-side-profile|portraitOffice|portraitFormal|portraitSideProfile/;
     const meFiles = walk(path.join(pub, 'images/me')).map((f) => path.basename(f));
     for (const f of meFiles) expect(f).not.toMatch(retired);
     for (const file of sourceFiles) {
@@ -118,6 +118,6 @@ describe('image references', () => {
   });
 
   it('the home hero photo is sharp, high-resolution source material', () => {
-    expect(jpegSize(path.join(pub, 'images/me/portrait-listening.jpg'))).toEqual({ width: 1280, height: 1600 });
+    expect(jpegSize(path.join(pub, 'images/me/portrait-desk.jpg'))).toEqual({ width: 1280, height: 1600 });
   });
 });

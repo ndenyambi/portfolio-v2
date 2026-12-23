@@ -29,7 +29,7 @@ export default async function JsonLd({ lang }: { lang: string }) {
         alternateName: 'Nfor Nde',
         jobTitle: t('job_title'),
         url: `${SITE_URL}/${lang}`,
-        image: `${SITE_URL}/images/me/portrait-listening.jpg`,
+        image: `${SITE_URL}/images/me/portrait-desk.jpg`,
         email: 'mailto:nfornde8@gmail.com',
         worksFor: [
           { '@type': 'Organization', name: 'NdeTek', url: 'https://ndetek.com' },

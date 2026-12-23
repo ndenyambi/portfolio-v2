@@ -24,7 +24,7 @@
     "hero": {
       "eyebrow": "Senior Full-Stack Engineer · Buea, Cameroon",
       "name": "Nfor Nde Nyambi",
-      "lead": "I build software that people rely on every day. I lead engineering on <strong>Shoracy</strong> at NdeTek, where 3,400+ students revise for their exams, and I ship features for <strong>Nkwa</strong>, a savings app used by 70,000+ savers.",
+      "lead": "I build software that people rely on every day. I lead engineering on <strong>Shoracy</strong> at NdeTek, where 3,400+ students revise for their exams, and I ship features for <strong>Nkwa</strong>, a savings app used by 80,000+ savers.",
       "cta_work": "See selected work",
       "cta_cv": "Download résumé",
       "cta_contact": "Get in touch",
@@ -36,7 +36,7 @@
         "label": "years shipping production software"
       },
       {
-        "value": "70,000+",
+        "value": "80,000+",
         "label": "active savers on Nkwa"
       },
       {
@@ -137,7 +137,7 @@
     "heading": "Engineer, team lead and teacher, based in Buea.",
     "bio": [
       "I’m Nfor Nde Nyambi, a full-stack engineer from Cameroon. For six years I have designed and shipped production software, mostly in the JavaScript and PHP ecosystems, for products used by tens of thousands of people.",
-      "Today I lead the engineering team at NdeTek that builds Shoracy, an exam-preparation platform used by more than 3,400 students, and I ship features on Nkwa’s savings app for over 70,000 active savers. Before that I worked with Yaakyi in the UK (remotely), Zinger Systems and Wandaprep.",
+      "Today I lead the engineering team at NdeTek that builds Shoracy, an exam-preparation platform used by more than 3,400 students, and I ship features on Nkwa’s savings app for over 80,000 active savers. Before that I worked with Yaakyi in the UK (remotely), Zinger Systems and Wandaprep.",
       "Teaching is part of the job for me. I co-led the first Orange Digital Center internship at the University of Buea, run backend training for new developers, and three of the interns I mentored at NdeTek were hired full-time six months early.",
       "In July 2026 I defended my Master of Technology in Software Engineering at the University of Buea with the highest grade. My thesis designed an AI-powered CRM chatbot with personalised recommendations."
     ],
@@ -182,7 +182,7 @@
         "company": "Nkwa Tech Ltd",
         "location": "Buea, Cameroon",
         "period": "Aug 2026 – Present",
-        "description": "Ship new features for Nkwa's savings and financial-inclusion mobile app, using React Native and TypeScript to deliver production-ready experiences to 70,000+ active savers. Design and build backend APIs in NestJS and MySQL for new savings, transaction, and account functionality, working closely with product and mobile teams. Maintain release quality through structured GitHub workflows — branching, pull requests, and code review.",
+        "description": "Ship new features for Nkwa's savings and financial-inclusion mobile app, using React Native and TypeScript to deliver production-ready experiences to 80,000+ active savers. Design and build backend APIs in NestJS and MySQL for new savings, transaction, and account functionality, working closely with product and mobile teams. Maintain release quality through structured GitHub workflows — branching, pull requests, and code review.",
         "skills": [
           "React Native",
           "TypeScript",
@@ -524,11 +524,11 @@
         "company": "Nkwa Tech Ltd",
         "role": "Full-Stack Engineer",
         "period": "2026 – present",
-        "metric": "70,000+ active savers",
+        "metric": "80,000+ active savers",
         "summary": "A savings and financial-inclusion app that helps people in Cameroon save on their own or together in groups.",
         "details": "Nkwa helps people build a saving habit, individually or through group savings. I ship features in the React Native and TypeScript mobile app and build the NestJS and MySQL APIs behind new savings, transaction and account functionality, taking each feature from specification to release with the product and mobile teams. Every change goes through a structured GitHub workflow of branches, pull requests and code review, so updates reach users reliably and on a regular cadence.",
         "highlights": [
-          "Used by 70,000+ active savers",
+          "Used by 80,000+ active savers",
           "Mobile features in React Native and TypeScript",
           "NestJS and MySQL APIs for savings, transactions and accounts"
         ],
@@ -748,9 +748,17 @@
     "cta_work": "See my work"
   },
   "photos": {
+    "portraitDesk": {
+      "alt": "Nfor Nde Nyambi at his desk in the NdeTek office in Buea, looking at the camera",
+      "caption": "At the NdeTek office, Buea"
+    },
+    "graduationPortrait": {
+      "alt": "Nfor Nde Nyambi in shirt and tie wearing his MTech in Software Engineering graduation stole",
+      "caption": "MTech in Software Engineering, University of Buea, 2026"
+    },
     "portraitListening": {
       "alt": "Nfor Nde Nyambi seated in a vest and patterned shirt, smiling as he listens to a speaker",
-      "caption": "Beyond Dialogue, Buea"
+      "caption": "In the audience at Beyond Dialogue"
     },
     "portraitSmiling": {
       "alt": "Nfor Nde Nyambi seated, smiling and looking down",
@@ -763,10 +771,6 @@
     "portraitSeated": {
       "alt": "Nfor Nde Nyambi seated, listening during a panel discussion",
       "caption": "Listening in on a panel discussion"
-    },
-    "officeDesk": {
-      "alt": "Nfor Nde Nyambi working at his desk with a laptop",
-      "caption": "Most of the work happens here"
     },
     "speakingMicrophone": {
       "alt": "Nfor Nde Nyambi speaking into a microphone",
