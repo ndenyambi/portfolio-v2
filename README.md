@@ -1,6 +1,4 @@
-> **Note:** This is an earlier iteration of my portfolio site, kept here for history. See my current portfolio at https://nde.ndetek.com.
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is my personal portfolio site, live at [nde.ndetek.com](https://nde.ndetek.com). Built with [Next.js](https://nextjs.org) (App Router), next-intl for English/French, Tailwind CSS, and framer-motion.
 
 ## Getting Started
 
