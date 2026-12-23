@@ -748,21 +748,21 @@
     "cta_work": "See my work"
   },
   "photos": {
-    "portraitOffice": {
-      "alt": "Nfor Nde Nyambi seated in his office chair in Buea, Cameroon",
-      "caption": "At the office in Buea"
+    "portraitListening": {
+      "alt": "Nfor Nde Nyambi seated in a vest and patterned shirt, smiling as he listens to a speaker",
+      "caption": "Beyond Dialogue, Buea"
+    },
+    "portraitSmiling": {
+      "alt": "Nfor Nde Nyambi seated, smiling and looking down",
+      "caption": "Between sessions at Beyond Dialogue"
+    },
+    "panelDiscussion": {
+      "alt": "Nfor Nde Nyambi smiling, seated with two other panellists in a discussion circle",
+      "caption": "On the panel at Beyond Dialogue, Buea"
     },
     "portraitSeated": {
       "alt": "Nfor Nde Nyambi seated, listening during a panel discussion",
       "caption": "Listening in on a panel discussion"
-    },
-    "portraitFormal": {
-      "alt": "Nfor Nde Nyambi standing in a shirt and tie",
-      "caption": "Nfor Nde Nyambi"
-    },
-    "portraitSideProfile": {
-      "alt": "Close portrait of Nfor Nde Nyambi looking to the side",
-      "caption": "Nfor Nde Nyambi"
     },
     "officeDesk": {
       "alt": "Nfor Nde Nyambi working at his desk with a laptop",

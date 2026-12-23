@@ -748,21 +748,21 @@
     "cta_work": "Voir mes réalisations"
   },
   "photos": {
-    "portraitOffice": {
-      "alt": "Nfor Nde Nyambi assis dans son fauteuil de bureau à Buea, Cameroun",
-      "caption": "Au bureau, à Buea"
+    "portraitListening": {
+      "alt": "Nfor Nde Nyambi assis, en gilet et chemise à motifs, souriant en écoutant un intervenant",
+      "caption": "Beyond Dialogue, Buea"
+    },
+    "portraitSmiling": {
+      "alt": "Nfor Nde Nyambi assis, souriant, le regard baissé",
+      "caption": "Entre deux sessions à Beyond Dialogue"
+    },
+    "panelDiscussion": {
+      "alt": "Nfor Nde Nyambi souriant, assis avec deux autres panélistes dans un cercle de discussion",
+      "caption": "Au panel de Beyond Dialogue, Buea"
     },
     "portraitSeated": {
       "alt": "Nfor Nde Nyambi assis, à l’écoute pendant un panel",
       "caption": "À l’écoute lors d’un panel"
-    },
-    "portraitFormal": {
-      "alt": "Nfor Nde Nyambi debout, en chemise et cravate",
-      "caption": "Nfor Nde Nyambi"
-    },
-    "portraitSideProfile": {
-      "alt": "Portrait rapproché de Nfor Nde Nyambi regardant de côté",
-      "caption": "Nfor Nde Nyambi"
     },
     "officeDesk": {
       "alt": "Nfor Nde Nyambi travaillant à son bureau sur un ordinateur portable",

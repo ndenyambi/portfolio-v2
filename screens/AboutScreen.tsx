@@ -17,12 +17,12 @@ interface Degree {
 /** Shown uncropped, at each photo's own shape. */
 const GALLERY: PhotoKey[] = [
   'speakingMicrophone',
-  'portraitSideProfile',
+  'panelDiscussion',
   'odcClubTeam',
   'speakingAudience',
   'officeDesk',
   'odcEngageForChange',
-  'portraitSeated',
+  'portraitSmiling',
   'odcCohort',
 ];
 
@@ -73,8 +73,8 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <Photo
-                photo={photos.portraitFormal}
-                alt={tPhotos('portraitFormal.alt')}
+                photo={photos.portraitSeated}
+                alt={tPhotos('portraitSeated.alt')}
                 className="aspect-[4/5]"
                 sizes="(max-width: 1024px) 100vw, 440px"
                 preload

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
     title: t('title'),
     description: t('description'),
     type: 'profile',
-    image: { url: '/images/me/portrait-formal.jpg', alt: 'Nfor Nde Nyambi', width: 1280, height: 1600 },
+    image: { url: '/images/me/portrait-seated.jpg', alt: 'Nfor Nde Nyambi', width: 1280, height: 1600 },
   });
 }
 

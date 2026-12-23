@@ -13,10 +13,10 @@ export interface Photo {
 }
 
 export const photos = {
-  portraitOffice: { src: '/images/me/portrait-office.jpg', width: 800, height: 1000, position: '50% 18%' },
+  portraitListening: { src: '/images/me/portrait-listening.jpg', width: 1280, height: 1600, position: '45% 15%' },
   portraitSeated: { src: '/images/me/portrait-seated.jpg', width: 1280, height: 1600, position: '50% 12%' },
-  portraitFormal: { src: '/images/me/portrait-formal.jpg', width: 1280, height: 1600, position: '50% 8%' },
-  portraitSideProfile: { src: '/images/me/portrait-side-profile.jpg', width: 752, height: 940, position: '50% 30%' },
+  portraitSmiling: { src: '/images/me/portrait-smiling.jpg', width: 1280, height: 1600, position: '55% 15%' },
+  panelDiscussion: { src: '/images/me/panel-discussion.jpg', width: 1280, height: 1435, position: '70% 25%' },
   officeDesk: { src: '/images/me/office-desk.jpg', width: 1280, height: 1600, position: '55% 45%' },
   speakingMicrophone: { src: '/images/me/speaking-microphone.jpg', width: 1280, height: 1600, position: '55% 18%' },
   speakingAudience: { src: '/images/me/speaking-audience.jpg', width: 1600, height: 1067, position: '78% 30%' },

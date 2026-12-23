@@ -105,4 +105,19 @@ describe('image references', () => {
     const all = walk(path.join(pub, 'images')).map((f) => path.basename(f).toLowerCase());
     for (const f of all) expect(f).not.toMatch(/chatgpt|nde_2|front-facing|screenshot|id-card/);
   });
+
+  it('photos retired for being blurry or unflattering stay retired', () => {
+    // portrait-office: blurry low-res source; portrait-formal: standing in front
+    // of a TV; portrait-side-profile: soft, awkward angle. Owner asked for these gone.
+    const retired = /portrait-office|portrait-formal|portrait-side-profile|portraitOffice|portraitFormal|portraitSideProfile/;
+    const meFiles = walk(path.join(pub, 'images/me')).map((f) => path.basename(f));
+    for (const f of meFiles) expect(f).not.toMatch(retired);
+    for (const file of sourceFiles) {
+      expect(fs.readFileSync(file, 'utf-8'), path.relative(root, file)).not.toMatch(retired);
+    }
+  });
+
+  it('the home hero photo is sharp, high-resolution source material', () => {
+    expect(jpegSize(path.join(pub, 'images/me/portrait-listening.jpg'))).toEqual({ width: 1280, height: 1600 });
+  });
 });
