@@ -25,6 +25,7 @@ export default function Navbar({ lang }: NavbarProps) {
     { href: `/${lang}`, label: t('home') },
     { href: `/${lang}/about`, label: t('about') },
     { href: `/${lang}/experience`, label: t('experience') },
+    { href: `/${lang}/projects`, label: t('projects') },
     { href: `/${lang}/events`, label: t('events') },
     { href: `/${lang}/contact`, label: t('contact') },
   ];
@@ -45,7 +46,7 @@ export default function Navbar({ lang }: NavbarProps) {
         <div className="flex justify-between items-center h-20 gap-2 min-w-0">
           {/* Brand Logo */}
           <Link href={`/${lang}`} className="flex items-center space-x-2 sm:space-x-3 group min-w-0 shrink">
-            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl">
               N
             </span>
             <div className="flex flex-col min-w-0">
@@ -75,7 +76,7 @@ export default function Navbar({ lang }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active-underline"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
+                    className="absolute bottom-0 left-0 w-full h-0.5 bg-indigo-500 rounded-full"
                   />
                 )}
               </Link>
@@ -199,7 +200,7 @@ export default function Navbar({ lang }: NavbarProps) {
                   href="/resume.pdf"
                   download="Nfor_Nde_Nyambi_CV.pdf"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/20 transition-all"
+                  className="flex items-center justify-center space-x-2 w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors"
                 >
                   <Download size={16} />
                   <span>{t('download_cv')}</span>

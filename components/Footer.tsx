@@ -60,6 +60,7 @@ export default function Footer({ lang }: FooterProps) {
     { href: `/${lang}`, label: tNav('home') },
     { href: `/${lang}/about`, label: tNav('about') },
     { href: `/${lang}/experience`, label: tNav('experience') },
+    { href: `/${lang}/projects`, label: tNav('projects') },
     { href: `/${lang}/events`, label: tNav('events') },
     { href: `/${lang}/contact`, label: tNav('contact') },
   ];
@@ -83,7 +84,7 @@ export default function Footer({ lang }: FooterProps) {
           {/* Branding */}
           <div className="space-y-4 lg:col-span-1">
             <Link href={`/${lang}`} className="flex items-center space-x-3">
-              <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white font-black shadow-lg shadow-indigo-500/20 shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-black shrink-0">
                 N
               </span>
               <span className="flex flex-col leading-tight">

@@ -93,7 +93,7 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/events`}
-                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
                   <span>{t('cta_events')}</span>
                   <ArrowRight size={18} />
@@ -115,23 +115,19 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: EASE }}
+            transition={{ duration: 0.5, ease: EASE }}
             className="lg:col-span-5"
           >
             <div className="sticky top-28 space-y-6">
-              <div className="relative group">
-                <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
-
-                <div className="relative glass-panel p-3 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
-                  <Image
-                    src="/images/nde_in_office.jpeg"
-                    alt={t('photo_alt')}
-                    width={400}
-                    height={520}
-                    className="rounded-2xl w-full h-[450px] object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
-                    priority
-                  />
-                </div>
+              <div className="rounded-2xl border border-white/10 overflow-hidden">
+                <Image
+                  src="/images/me/work-01-at-desk-office.jpg"
+                  alt={t('photo_alt')}
+                  width={400}
+                  height={520}
+                  className="w-full h-[450px] object-cover object-center"
+                  priority
+                />
               </div>
 
               <div className="glass-panel p-6 rounded-2xl border border-white/10 space-y-3 text-center">
@@ -146,6 +142,32 @@ export default function AboutScreen({ lang }: AboutScreenProps) {
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* ── Photo Strip: Snapshots from the work ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-3xl space-y-3 mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t('gallery_title')}</h2>
+          <p className="text-slate-400 text-sm sm:text-base">{t('gallery_subtitle')}</p>
+        </Reveal>
+        <StaggerGroup className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4" staggerDelay={0.06}>
+          {[
+            { src: '/images/me/work-03-odc-coding-session.jpg', alt: t('gallery_alt_1') },
+            { src: '/images/me/work-04-odc-presenting.jpg', alt: t('gallery_alt_2') },
+            { src: '/images/me/event-03-odc-cohort-formal.jpg', alt: t('gallery_alt_3') },
+            { src: '/images/me/event-01-odc-engage-for-change.jpg', alt: t('gallery_alt_4') },
+          ].map((img) => (
+            <StaggerItem key={img.src} className="rounded-xl overflow-hidden border border-white/10">
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={300}
+                height={300}
+                className="w-full h-40 sm:h-48 object-cover object-center"
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </section>
     </div>
   );

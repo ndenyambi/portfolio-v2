@@ -16,6 +16,7 @@ function buildEntries(): Entry[] {
     { path: '', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/experience', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/projects', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/events', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/contact', priority: 0.6, changeFrequency: 'yearly' },
   ];

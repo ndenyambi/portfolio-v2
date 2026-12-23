@@ -154,7 +154,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/contact`}
-                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-tr from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl font-semibold shadow-xl shadow-indigo-500/25 transition-all flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-semibold transition-colors flex items-center justify-center space-x-2"
                 >
                   <span>{t('hero.cta_contact')}</span>
                   <ArrowRight size={18} />
@@ -163,7 +163,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/events`}
-                  className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-2xl font-semibold border border-white/10 transition-all text-center block"
+                  className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 text-white rounded-xl font-semibold border border-white/10 transition-colors text-center block"
                 >
                   {t('hero.cta_events')}
                 </Link>
@@ -173,26 +173,20 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
           {/* Right Profile Photo Column */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, x: 24 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.2 }}
+            initial={{ opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative group">
-              {/* Background ambient glow */}
-              <div className="absolute -inset-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-3xl blur-2xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
-
-              {/* Decorative Frame */}
-              <div className="relative glass-panel p-3 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
-                <Image
-                  src="/images/nde_in_office.jpeg"
-                  alt={t('hero.photo_alt')}
-                  width={380}
-                  height={460}
-                  className="rounded-2xl w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[420px] object-cover object-center transform group-hover:scale-[1.02] transition-transform duration-500"
-                  priority
-                />
-              </div>
+            <div className="rounded-2xl border border-white/10 overflow-hidden">
+              <Image
+                src="/images/me/headshot-03-office-seated.jpg"
+                alt={t('hero.photo_alt')}
+                width={380}
+                height={460}
+                className="w-72 h-80 sm:w-80 sm:h-96 lg:w-96 lg:h-[420px] object-cover object-center"
+                priority
+              />
             </div>
           </motion.div>
         </div>
@@ -223,7 +217,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true, amount: 0.6 }}
                     transition={{ duration: 1, ease: EASE, delay: 0.15 }}
-                    className="bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-500 h-2.5 rounded-full"
+                    className="bg-indigo-500 h-2.5 rounded-full"
                   />
                 </div>
               </StaggerItem>
@@ -265,9 +259,9 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
         </StaggerGroup>
       </section>
 
-      {/* ── 3b. Tech Stack Marquee ── */}
+      {/* ── 3b. Tools I Work With ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal className="max-w-3xl mx-auto text-center mb-12 space-y-3">
+        <Reveal className="max-w-3xl mx-auto text-center mb-10 space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             {t('techstack.title')}
           </h2>
@@ -276,18 +270,16 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
           </p>
         </Reveal>
 
-        <div className="relative overflow-hidden marquee-fade">
-          <div className="flex w-max animate-marquee gap-4 py-2">
-            {[...techStack, ...techStack].map(({ name, Icon, color }, idx) => (
-              <div
-                key={`${name}-${idx}`}
-                className="glass-panel flex items-center gap-3 rounded-2xl border border-white/5 px-6 py-4 shrink-0"
-              >
-                <Icon size={26} color={color} />
-                <span className="text-sm font-semibold text-slate-200 whitespace-nowrap">{name}</span>
-              </div>
-            ))}
-          </div>
+        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+          {techStack.map(({ name, Icon, color }) => (
+            <div
+              key={name}
+              className="glass-panel flex items-center gap-2.5 rounded-xl border border-white/5 px-4 py-2.5"
+            >
+              <Icon size={18} color={color} />
+              <span className="text-sm font-medium text-slate-200 whitespace-nowrap">{name}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -369,9 +361,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
       {/* ── 5. Education & MTech Research Spotlight ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal variant="scale" className="glass-panel p-8 sm:p-12 rounded-3xl border border-white/10 relative overflow-hidden">
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
+        <Reveal variant="scale" className="glass-panel p-8 sm:p-12 rounded-2xl border border-white/10 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             <div className="lg:col-span-8 space-y-4">
               <div className="inline-flex items-center space-x-2 bg-purple-500/10 text-purple-400 px-3.5 py-1.5 rounded-full border border-purple-500/20 text-xs font-semibold uppercase tracking-wider">
@@ -499,9 +489,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
 
       {/* ── 7. Call To Action (CTA) Banner ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Reveal variant="scale" className="relative glass-panel rounded-3xl p-10 sm:p-16 border border-white/10 overflow-hidden text-center">
-          <div className="absolute inset-0 bg-gradient-to-tr from-indigo-900/30 via-slate-950 to-purple-900/30 z-0"></div>
-
+        <Reveal variant="scale" className="relative glass-panel rounded-2xl p-10 sm:p-16 border border-white/10 overflow-hidden text-center">
           <div className="relative z-10 max-w-3xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
               {t('final_cta.title')}
@@ -514,7 +502,7 @@ export default function HomeScreen({ lang }: HomeScreenProps) {
               <motion.div {...hoverPress} className="w-full sm:w-auto">
                 <Link
                   href={`/${lang}/contact`}
-                  className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold rounded-2xl shadow-xl shadow-indigo-500/25 transition-all text-center block"
+                  className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl transition-colors text-center block"
                 >
                   {t('final_cta.contact_now')}
                 </Link>

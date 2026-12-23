@@ -6,27 +6,28 @@
     "events": "Events",
     "contact": "Contact",
     "getInTouch": "Get in Touch",
-    "slogan": "Engineer & Founder",
+    "slogan": "Full Stack Engineer",
+    "projects": "Projects",
     "download_cv": "Download CV",
     "toggle_navigation": "Toggle navigation"
   },
   "home": {
     "meta": {
-      "title": "Nfor Nde Nyambi | Senior Software Engineer & Tech Entrepreneur",
-      "description": "Official portfolio of Nfor Nde Nyambi — Senior Software Engineer with 6+ years of experience, CEO & Founder of NdeTek, and MTech graduate from the University of Buea."
+      "title": "Nfor Nde Nyambi | Senior Software Engineer",
+      "description": "Official portfolio of Nfor Nde Nyambi — Senior Full Stack Engineer with 6+ years of experience at Nkwa Tech, NdeTek, Yaakyi and more, and MTech candidate at the University of Buea."
     },
     "hero": {
       "greeting": "Hi, I'm",
       "name": "Nfor Nde Nyambi",
-      "title": "Senior Software Engineer & Tech Entrepreneur",
-      "subtitle": "CEO & Founder of NdeTek",
-      "bio": "Senior Software Engineer with 6+ years of experience across JavaScript and Python ecosystems. Founder & CEO of <strong>NdeTek</strong>. MTech in Software Engineering from the University of Buea (defended with Highest Distinction).",
+      "title": "Senior Full Stack Engineer",
+      "subtitle": "Building at Nkwa Tech & NdeTek",
+      "bio": "Senior Full Stack Engineer with 6+ years across JavaScript and PHP ecosystems. Currently shipping at <strong>Nkwa Tech</strong> and leading engineering at <strong>NdeTek</strong>. MTech in Software Engineering from the University of Buea (defended with Highest Distinction).",
       "cta_events": "Explore Work & Events",
       "cta_contact": "Get In Touch",
       "badge_experience": "6+ Years Experience",
       "badge_mtech": "MTech Software Engineering",
-      "badge_ceo": "Founder & CEO, NdeTek",
-      "photo_alt": "Nfor Nde Nyambi, Senior Software Engineer and Founder of NdeTek, in Buea, Cameroon"
+      "badge_ceo": "Lead Engineer, NdeTek",
+      "photo_alt": "Nfor Nde Nyambi, Senior Software Engineer, seated at his desk in Buea, Cameroon"
     },
     "featured": {
       "title": "Featured Career Events & Publications",
@@ -142,13 +143,13 @@
   "about": {
     "meta": {
       "title": "About Nfor Nde Nyambi | Senior Software Engineer",
-      "description": "Learn about Nfor Nde Nyambi's background, software engineering career, MTech research at University of Buea, and tech entrepreneurship with NdeTek."
+      "description": "Learn about Nfor Nde Nyambi's background, software engineering career across Nkwa Tech, NdeTek, Yaakyi and more, and his MTech research at the University of Buea."
     },
     "heading": "About Me",
-    "subheading": "Senior Software Engineer based in Buea, Cameroon",
-    "bio_1": "I am Nfor Nde Nyambi, a Senior Software Engineer and Tech Entrepreneur from Cameroon with over 6 years of hands-on experience designing and delivering high-impact software systems.",
-    "bio_2": "I am the Founder and CEO of NdeTek — a technology company I built to create digital solutions for African students and businesses. Our flagship product, NdeTek Papers, is a digital platform giving university students instant access to past examination papers, now used by 2,500+ students across four universities in Cameroon.",
-    "bio_3": "In July 2026, I defended my Master of Technology (MTech) in Software Engineering at the College of Technology, University of Buea — earning the highest possible distinction. My research focused on AI-powered CRM integration, chatbot interactions, and personalized recommendation engines (the EduPulse system).",
+    "subheading": "Senior Full Stack Engineer based in Buea, Cameroon",
+    "bio_1": "I'm Nfor Nde Nyambi, a Senior Full Stack Engineer from Cameroon with over 6 years of hands-on experience designing and shipping production software — mostly in the JavaScript and PHP ecosystems.",
+    "bio_2": "Right now I split my time between Nkwa Tech Ltd, where I build React Native features and NestJS APIs for a savings and financial-inclusion app used by 70,000+ active savers, and NdeTek, where I lead a 10-person engineering team on NdeTek Papers — a platform giving 2,500+ students across four Cameroonian universities access to past exam papers with AI-generated solutions. Before this I worked at Yaakyi (UK, remote), Zinger Systems, and Wandaprep, building client products across the full stack.",
+    "bio_3": "In July 2026, I defended my Master of Technology (MTech) in Software Engineering at the College of Technology, University of Buea, with the highest distinction, after completing my BTech there in 2023. My research focused on AI-powered CRM integration, chatbot interactions, and personalized recommendation engines (the EduPulse system).",
     "metrics": {
       "years": "Years Experience",
       "users": "Platform Users",
@@ -157,17 +158,23 @@
     },
     "highlights_title": "Key Areas",
     "highlights": [
-      "Full-Stack Engineering: Next.js, TypeScript, Python, MySQL, Prisma ORM",
+      "Full-Stack Engineering: Next.js, NestJS, Laravel, React Native, MySQL",
       "AI & Machine Learning: CRM chatbots, recommendation engines, NLP",
-      "Technical Leadership: Mentoring developers, facilitating training programs",
-      "Entrepreneurship: Founding and scaling NdeTek Papers to 2,500+ users"
+      "Technical Leadership: Leading teams, mentoring interns into full-time engineers",
+      "Shipping real products: fintech, ed-tech and civic-tech platforms used by thousands"
     ],
     "cta_events": "View Career Events",
     "cta_contact": "Contact Me",
     "badge": "Biography & Background",
-    "photo_alt": "Nfor Nde Nyambi — Senior Software Engineer and CEO of NdeTek",
-    "card_slogan": "Engineer & Founder",
-    "card_bio": "Based in Buea, South West Region, Cameroon. Founder of NdeTek & MTech Graduate from University of Buea."
+    "photo_alt": "Nfor Nde Nyambi, Senior Software Engineer, at his desk in his office in Buea, Cameroon",
+    "card_slogan": "Full Stack Engineer",
+    "card_bio": "Based in Buea, South West Region, Cameroon. Building at Nkwa Tech & NdeTek. MTech from University of Buea.",
+    "gallery_title": "A few moments from the work",
+    "gallery_subtitle": "Training developers and speaking at Orange Digital Center Buea.",
+    "gallery_alt_1": "Nfor Nde Nyambi reviewing code on a laptop during an Orange Digital Center training session",
+    "gallery_alt_2": "Nfor Nde Nyambi presenting to a small group of trainees, laptop in hand",
+    "gallery_alt_3": "Nfor Nde Nyambi with a cohort of fellow trainees at Orange Digital Center Buea",
+    "gallery_alt_4": "Nfor Nde Nyambi at an Orange Digital Center 'Engage for Change' event"
   },
   "experience": {
     "meta": {
@@ -179,6 +186,20 @@
     "work_title": "Professional Work Experience",
     "edu_title": "Education & Qualifications",
     "jobs": [
+      {
+        "role": "Full Stack Engineer",
+        "company": "Nkwa Tech Ltd",
+        "location": "Buea, Cameroon",
+        "period": "Aug 2026 – Present",
+        "description": "Ship new features for Nkwa's savings and financial-inclusion mobile app, using React Native and TypeScript to deliver production-ready experiences to 70,000+ active savers. Design and build backend APIs in NestJS and MySQL for new savings, transaction, and account functionality, working closely with product and mobile teams. Maintain release quality through structured GitHub workflows — branching, pull requests, and code review.",
+        "skills": [
+          "React Native",
+          "TypeScript",
+          "NestJS",
+          "MySQL",
+          "GitHub Workflows"
+        ]
+      },
       {
         "role": "Lead Full Stack Engineer",
         "company": "NdeTek",
@@ -259,6 +280,119 @@
     "badge": "Career History & Academics",
     "work_subtitle": "6+ Years of Commercial Engineering & Leadership",
     "edu_subtitle": "Academic Degrees & Thesis Defenses"
+  },
+  "projects": {
+    "meta": {
+      "title": "Projects | Nfor Nde Nyambi",
+      "description": "A selection of real software projects by Nfor Nde Nyambi — fintech, ed-tech, civic-tech and transit apps, built with Next.js, NestJS, Laravel and React Native."
+    },
+    "badge": "Things I've Built",
+    "heading": "Projects",
+    "subheading": "A selection of real, working software I've built — most of it open source. Several have live demos you can click through right now.",
+    "live_demo": "Live Demo",
+    "view_code": "View Code",
+    "flagship_title": "Featured Projects",
+    "other_title": "More Projects",
+    "more_on_github_prefix": "More of my work is on",
+    "more_on_github_link": "GitHub",
+    "items": [
+      {
+        "title": "Swift Bus",
+        "description": "A bus booking and transit app with seat selection, trip search, and a full checkout flow.",
+        "stack": ["Next.js", "Redux Toolkit", "TypeScript"],
+        "github": "https://github.com/ndenyambi/swift-bus",
+        "live": "https://ndenyambi.github.io/swift-bus/"
+      },
+      {
+        "title": "TransitStay",
+        "description": "A travel-inspiration feed for discovering places to stay, built on real geocoding data.",
+        "stack": ["Next.js", "TypeScript"],
+        "github": "https://github.com/ndenyambi/transitstay",
+        "live": "https://ndenyambi.github.io/transitstay/"
+      },
+      {
+        "title": "COT Buea Student Portal",
+        "description": "Student-facing portal for the College of Technology, University of Buea — part of a 3-app suite with a Laravel API.",
+        "stack": ["React", "MUI", "Laravel API"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Client",
+        "live": "https://ndenyambi.github.io/COT-Buea-Client/"
+      },
+      {
+        "title": "COT Buea Admin Dashboard",
+        "description": "Admin dashboard for managing students, courses and results across the COT Buea system.",
+        "stack": ["React", "MUI"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Admin",
+        "live": "https://ndenyambi.github.io/COT-Buea-Admin/"
+      },
+      {
+        "title": "Mansa Transfers — Payment Link",
+        "description": "A merchant payment-link and QR-code platform for accepting MTN and Orange Mobile Money in Cameroon.",
+        "stack": ["Next.js", "NestJS", "PostgreSQL"],
+        "github": "https://github.com/ndenyambi/mansa-transfers"
+      },
+      {
+        "title": "EduPulse",
+        "description": "An education platform with an AI-powered CRM chatbot and personalized recommendation engine — the subject of my MTech thesis.",
+        "stack": ["JavaScript"],
+        "github": "https://github.com/ndenyambi/EduPulse"
+      },
+      {
+        "title": "UB Exco Voting App",
+        "description": "An election system for university executive-council voting at the University of Buea.",
+        "stack": ["Laravel", "MySQL"],
+        "github": "https://github.com/ndenyambi/UB-Exco-Voting-App"
+      },
+      {
+        "title": "Student Evaluation System",
+        "description": "A tool for students to evaluate courses and teaching quality.",
+        "stack": ["TypeScript"],
+        "github": "https://github.com/ndenyambi/student-evaluation-system"
+      },
+      {
+        "title": "COT Buea Backend API",
+        "description": "The Laravel API backend powering the COT Buea student portal and admin dashboard.",
+        "stack": ["Laravel"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Server"
+      },
+      {
+        "title": "Edstock",
+        "description": "An inventory-management system with a Node.js API and a React dashboard.",
+        "stack": ["Node.js", "React"],
+        "github": "https://github.com/ndenyambi/edstock-client"
+      }
+    ],
+    "other_items": [
+      {
+        "title": "Doordash Clone",
+        "description": "An errand-running app for Cameroon, with MTN/Orange Mobile Money via MeSomb.",
+        "github": "https://github.com/ndenyambi/Doordash"
+      },
+      {
+        "title": "Restaurant App",
+        "description": "A React Native/Expo food-delivery app with a full ordering flow.",
+        "github": "https://github.com/ndenyambi/Restaurant-App"
+      },
+      {
+        "title": "PDF Cleaner",
+        "description": "A FastAPI service for cleaning up PDF documents.",
+        "github": "https://github.com/ndenyambi/pdf-cleaner"
+      },
+      {
+        "title": "Transaction Manager",
+        "description": "A point-of-sale and inventory backend.",
+        "github": "https://github.com/ndenyambi/transaction-manager"
+      },
+      {
+        "title": "Voting System",
+        "description": "A general-purpose voting system built on Laravel, Inertia and React.",
+        "github": "https://github.com/ndenyambi/voting-system"
+      },
+      {
+        "title": "Family App",
+        "description": "A family-tree and genealogy app for recording family history.",
+        "github": "https://github.com/ndenyambi/family-app"
+      }
+    ]
   },
   "events": {
     "meta": {
@@ -353,12 +487,12 @@
     "badge": "Direct Reach Out"
   },
   "footer": {
-    "tagline": "Senior Software Engineer & CEO of NdeTek",
+    "tagline": "Senior Full Stack Engineer",
     "rights": "All rights reserved.",
     "built_by": "Built by Nfor Nde Nyambi",
     "powered_by": "Powered by",
-    "slogan": "Engineer & Founder",
-    "blurb": "Senior Full Stack Engineer developing exceptional, high-performance web systems and AI-powered education solutions. Founder & CEO of NdeTek.",
+    "slogan": "Full Stack Engineer",
+    "blurb": "Senior Full Stack Engineer building at Nkwa Tech and leading engineering at NdeTek — production web systems, mobile apps, and AI-powered education solutions.",
     "nav_heading": "Navigation",
     "expertise_heading": "Core Expertise",
     "expertise": [
@@ -387,7 +521,7 @@
     "download": "Download"
   },
   "jsonld": {
-    "job_title": "Senior Software Engineer & Tech Entrepreneur",
+    "job_title": "Senior Full Stack Engineer",
     "org_description": "Tech company providing innovative software solutions, including NdeTek Papers edtech platform serving university students across Cameroon."
   },
   "not_found": {

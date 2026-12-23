@@ -6,27 +6,28 @@
     "events": "Événements",
     "contact": "Contact",
     "getInTouch": "Me Contacter",
-    "slogan": "Ingénieur & Fondateur",
+    "slogan": "Ingénieur Full Stack",
+    "projects": "Projets",
     "download_cv": "Télécharger le CV",
     "toggle_navigation": "Basculer la navigation"
   },
   "home": {
     "meta": {
-      "title": "Nfor Nde Nyambi | Ingénieur Logiciel Senior & Entrepreneur Tech",
-      "description": "Portfolio officiel de Nfor Nde Nyambi — Ingénieur Logiciel Senior avec plus de 6 ans d'expérience, PDG & Fondateur de NdeTek, et diplômé MTech de l'Université de Buea."
+      "title": "Nfor Nde Nyambi | Ingénieur Logiciel Senior",
+      "description": "Portfolio officiel de Nfor Nde Nyambi — Ingénieur Full Stack Senior avec plus de 6 ans d'expérience chez Nkwa Tech, NdeTek, Yaakyi et d'autres, candidat MTech à l'Université de Buea."
     },
     "hero": {
       "greeting": "Bonjour, je suis",
       "name": "Nfor Nde Nyambi",
-      "title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
-      "subtitle": "PDG & Fondateur de NdeTek",
-      "bio": "Ingénieur Logiciel Senior avec plus de 6 ans d'expérience dans les écosystèmes JavaScript et Python. Fondateur et PDG de <strong>NdeTek</strong>. Titulaire d'un MTech en Génie Logiciel de l'Université de Buea (soutenu avec la plus haute distinction).",
+      "title": "Ingénieur Full Stack Senior",
+      "subtitle": "Je construis chez Nkwa Tech & NdeTek",
+      "bio": "Ingénieur Full Stack Senior avec plus de 6 ans d'expérience dans les écosystèmes JavaScript et PHP. Actuellement en poste chez <strong>Nkwa Tech</strong> et à la tête de l'ingénierie chez <strong>NdeTek</strong>. Titulaire d'un MTech en Génie Logiciel de l'Université de Buea (soutenu avec la plus haute distinction).",
       "cta_events": "Emplois & Événements",
       "cta_contact": "Me Contacter",
       "badge_experience": "6+ Ans d'Expérience",
       "badge_mtech": "MTech Génie Logiciel",
-      "badge_ceo": "Fondateur & PDG, NdeTek",
-      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior et Fondateur de NdeTek, à Buea, Cameroun"
+      "badge_ceo": "Ingénieur Principal, NdeTek",
+      "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, assis à son bureau à Buea, Cameroun"
     },
     "featured": {
       "title": "Événements & Publications à la Une",
@@ -145,10 +146,10 @@
       "description": "Découvrez le parcours, la carrière en génie logiciel, la recherche MTech à l'Université de Buea, et l'entrepreneuriat tech de Nfor Nde Nyambi avec NdeTek."
     },
     "heading": "À Propos de Moi",
-    "subheading": "Ingénieur Logiciel Senior basé à Buea, Cameroun",
-    "bio_1": "Je suis Nfor Nde Nyambi, Ingénieur Logiciel Senior et Entrepreneur Tech originaire du Cameroun, avec plus de 6 ans d'expérience dans la conception et la livraison de systèmes logiciels à fort impact.",
-    "bio_2": "Je suis le Fondateur et PDG de NdeTek — une entreprise technologique que j'ai créée pour développer des solutions numériques pour les étudiants et entreprises africains. Notre produit phare, NdeTek Papers, est une plateforme numérique donnant aux étudiants universitaires un accès instantané aux épreuves d'examens, utilisée par plus de 2 400 étudiants dans quatre universités au Cameroun.",
-    "bio_3": "En juillet 2026, j'ai soutenu mon Master of Technology (MTech) en Génie Logiciel au College of Technology de l'Université de Buea — avec la plus haute distinction possible. Mes recherches ont porté sur l'intégration CRM propulsée par l'IA, les interactions par chatbot et les moteurs de recommandation personnalisés (le système EduPulse).",
+    "subheading": "Ingénieur Full Stack Senior basé à Buea, Cameroun",
+    "bio_1": "Je suis Nfor Nde Nyambi, Ingénieur Full Stack Senior originaire du Cameroun, avec plus de 6 ans d'expérience dans la conception et la livraison de logiciels en production — principalement dans les écosystèmes JavaScript et PHP.",
+    "bio_2": "Je partage actuellement mon temps entre Nkwa Tech Ltd, où je développe des fonctionnalités React Native et des API NestJS pour une application d'épargne et d'inclusion financière utilisée par plus de 70 000 épargnants actifs, et NdeTek, où je dirige une équipe de 10 ingénieurs sur NdeTek Papers — une plateforme donnant à plus de 2 500 étudiants dans quatre universités camerounaises un accès aux épreuves d'examens avec des solutions générées par IA. Auparavant, j'ai travaillé chez Yaakyi (Royaume-Uni, à distance), Zinger Systems et Wandaprep, en développant des produits clients sur toute la pile technologique.",
+    "bio_3": "En juillet 2026, j'ai soutenu mon Master of Technology (MTech) en Génie Logiciel au College of Technology de l'Université de Buea — avec la plus haute distinction, après avoir obtenu mon BTech en 2023. Mes recherches ont porté sur l'intégration CRM propulsée par l'IA, les interactions par chatbot et les moteurs de recommandation personnalisés (le système EduPulse).",
     "metrics": {
       "years": "Ans d'Expérience",
       "users": "Utilisateurs Plateforme",
@@ -157,28 +158,48 @@
     },
     "highlights_title": "Domaines Clés",
     "highlights": [
-      "Ingénierie Full-Stack : Next.js, TypeScript, Python, MySQL, Prisma ORM",
+      "Ingénierie Full-Stack : Next.js, NestJS, Laravel, React Native, MySQL",
       "IA & Machine Learning : Chatbots CRM, moteurs de recommandation, NLP",
-      "Leadership Technique : Encadrement de développeurs, animation de formations",
-      "Entrepreneuriat : Fondation et développement de NdeTek Papers à 2 400+ utilisateurs"
+      "Leadership Technique : Direction d'équipes, encadrement de stagiaires jusqu'à des postes permanents",
+      "Produits réels livrés : plateformes fintech, ed-tech et civic-tech utilisées par des milliers d'utilisateurs"
     ],
     "cta_events": "Événements Carrière",
     "cta_contact": "Me Contacter",
     "badge": "Biographie & Parcours",
-    "photo_alt": "Nfor Nde Nyambi — Ingénieur Logiciel Senior et PDG de NdeTek",
-    "card_slogan": "Ingénieur & Fondateur",
-    "card_bio": "Basé à Buea, Région du Sud-Ouest, Cameroun. Fondateur de NdeTek et diplômé MTech de l'Université de Buea."
+    "photo_alt": "Nfor Nde Nyambi, Ingénieur Logiciel Senior, à son bureau à Buea, Cameroun",
+    "card_slogan": "Ingénieur Full Stack",
+    "card_bio": "Basé à Buea, Région du Sud-Ouest, Cameroun. En poste chez Nkwa Tech & NdeTek. MTech de l'Université de Buea.",
+    "gallery_title": "Quelques moments du travail",
+    "gallery_subtitle": "Formation de développeurs et intervention à l'Orange Digital Center de Buea.",
+    "gallery_alt_1": "Nfor Nde Nyambi examinant du code sur un ordinateur portable pendant une formation à l'Orange Digital Center",
+    "gallery_alt_2": "Nfor Nde Nyambi présentant à un petit groupe de stagiaires, ordinateur portable en main",
+    "gallery_alt_3": "Nfor Nde Nyambi avec une cohorte de stagiaires à l'Orange Digital Center de Buea",
+    "gallery_alt_4": "Nfor Nde Nyambi lors d'un événement « Engage for Change » de l'Orange Digital Center"
   },
   "experience": {
     "meta": {
       "title": "Expérience Professionnelle & Éducation | Nfor Nde Nyambi",
-      "description": "Découvrez le parcours professionnel et académique de Nfor Nde Nyambi — Ingénieur Logiciel Senior, Fondateur de NdeTek et diplômé MTech de l'Université de Buea."
+      "description": "Découvrez le parcours professionnel et académique de Nfor Nde Nyambi — Ingénieur Full Stack Senior chez Nkwa Tech et NdeTek, diplômé MTech de l'Université de Buea."
     },
     "heading": "Expérience Professionnelle & Éducation",
     "subheading": "Parcours académique, postes d'ingénierie et leadership technique de Nfor Nde Nyambi.",
     "work_title": "Expérience Professionnelle",
     "edu_title": "Éducation & Diplômes",
     "jobs": [
+      {
+        "role": "Ingénieur Full Stack",
+        "company": "Nkwa Tech Ltd",
+        "location": "Buea, Cameroun",
+        "period": "Août 2026 – Présent",
+        "description": "Développement de nouvelles fonctionnalités pour l'application d'épargne et d'inclusion financière de Nkwa, en utilisant React Native et TypeScript pour offrir des expériences prêtes pour la production à plus de 70 000 épargnants actifs. Conception et développement d'API backend en NestJS et MySQL pour les nouvelles fonctionnalités d'épargne, de transaction et de compte, en étroite collaboration avec les équipes produit et mobile. Maintien de la qualité des livraisons grâce à des workflows GitHub structurés — branches, pull requests et revues de code.",
+        "skills": [
+          "React Native",
+          "TypeScript",
+          "NestJS",
+          "MySQL",
+          "Workflows GitHub"
+        ]
+      },
       {
         "role": "Lead Full Stack Engineer",
         "company": "NdeTek",
@@ -259,6 +280,119 @@
     "badge": "Parcours Professionnel & Académique",
     "work_subtitle": "6+ Ans d'Ingénierie Commerciale & de Leadership",
     "edu_subtitle": "Diplômes Académiques & Soutenances de Thèse"
+  },
+  "projects": {
+    "meta": {
+      "title": "Projets | Nfor Nde Nyambi",
+      "description": "Une sélection de projets logiciels réels de Nfor Nde Nyambi — applications fintech, ed-tech, civic-tech et transit, construites avec Next.js, NestJS, Laravel et React Native."
+    },
+    "badge": "Ce que j'ai construit",
+    "heading": "Projets",
+    "subheading": "Une sélection de logiciels réels et fonctionnels que j'ai construits — la plupart open source. Plusieurs ont des démonstrations en ligne que vous pouvez consulter dès maintenant.",
+    "live_demo": "Démo en Ligne",
+    "view_code": "Voir le Code",
+    "flagship_title": "Projets Phares",
+    "other_title": "Autres Projets",
+    "more_on_github_prefix": "Plus de mon travail est sur",
+    "more_on_github_link": "GitHub",
+    "items": [
+      {
+        "title": "Swift Bus",
+        "description": "Une application de réservation de bus avec sélection de siège, recherche de trajet et un parcours de paiement complet.",
+        "stack": ["Next.js", "Redux Toolkit", "TypeScript"],
+        "github": "https://github.com/ndenyambi/swift-bus",
+        "live": "https://ndenyambi.github.io/swift-bus/"
+      },
+      {
+        "title": "TransitStay",
+        "description": "Un fil d'inspiration voyage pour découvrir des lieux de séjour, basé sur des données de géocodage réelles.",
+        "stack": ["Next.js", "TypeScript"],
+        "github": "https://github.com/ndenyambi/transitstay",
+        "live": "https://ndenyambi.github.io/transitstay/"
+      },
+      {
+        "title": "Portail Étudiant COT Buea",
+        "description": "Portail destiné aux étudiants du College of Technology, Université de Buea — fait partie d'une suite de 3 applications avec une API Laravel.",
+        "stack": ["React", "MUI", "API Laravel"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Client",
+        "live": "https://ndenyambi.github.io/COT-Buea-Client/"
+      },
+      {
+        "title": "Tableau de Bord Admin COT Buea",
+        "description": "Tableau de bord administrateur pour gérer les étudiants, cours et résultats dans le système COT Buea.",
+        "stack": ["React", "MUI"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Admin",
+        "live": "https://ndenyambi.github.io/COT-Buea-Admin/"
+      },
+      {
+        "title": "Mansa Transfers — Payment Link",
+        "description": "Une plateforme de liens de paiement et codes QR pour accepter MTN et Orange Mobile Money au Cameroun.",
+        "stack": ["Next.js", "NestJS", "PostgreSQL"],
+        "github": "https://github.com/ndenyambi/mansa-transfers"
+      },
+      {
+        "title": "EduPulse",
+        "description": "Une plateforme éducative avec un chatbot CRM propulsé par l'IA et un moteur de recommandation personnalisé — sujet de ma thèse MTech.",
+        "stack": ["JavaScript"],
+        "github": "https://github.com/ndenyambi/EduPulse"
+      },
+      {
+        "title": "UB Exco Voting App",
+        "description": "Un système électoral pour les élections du conseil exécutif universitaire à l'Université de Buea.",
+        "stack": ["Laravel", "MySQL"],
+        "github": "https://github.com/ndenyambi/UB-Exco-Voting-App"
+      },
+      {
+        "title": "Student Evaluation System",
+        "description": "Un outil permettant aux étudiants d'évaluer les cours et la qualité de l'enseignement.",
+        "stack": ["TypeScript"],
+        "github": "https://github.com/ndenyambi/student-evaluation-system"
+      },
+      {
+        "title": "API Backend COT Buea",
+        "description": "L'API Laravel qui alimente le portail étudiant et le tableau de bord admin de COT Buea.",
+        "stack": ["Laravel"],
+        "github": "https://github.com/ndenyambi/COT-Buea-Server"
+      },
+      {
+        "title": "Edstock",
+        "description": "Un système de gestion d'inventaire avec une API Node.js et un tableau de bord React.",
+        "stack": ["Node.js", "React"],
+        "github": "https://github.com/ndenyambi/edstock-client"
+      }
+    ],
+    "other_items": [
+      {
+        "title": "Doordash Clone",
+        "description": "Une application de courses pour le Cameroun, avec MTN/Orange Mobile Money via MeSomb.",
+        "github": "https://github.com/ndenyambi/Doordash"
+      },
+      {
+        "title": "Restaurant App",
+        "description": "Une application de livraison de repas React Native/Expo avec un parcours de commande complet.",
+        "github": "https://github.com/ndenyambi/Restaurant-App"
+      },
+      {
+        "title": "PDF Cleaner",
+        "description": "Un service FastAPI pour nettoyer les documents PDF.",
+        "github": "https://github.com/ndenyambi/pdf-cleaner"
+      },
+      {
+        "title": "Transaction Manager",
+        "description": "Un backend de point de vente et de gestion d'inventaire.",
+        "github": "https://github.com/ndenyambi/transaction-manager"
+      },
+      {
+        "title": "Voting System",
+        "description": "Un système de vote généraliste construit avec Laravel, Inertia et React.",
+        "github": "https://github.com/ndenyambi/voting-system"
+      },
+      {
+        "title": "Family App",
+        "description": "Une application d'arbre généalogique pour enregistrer l'histoire familiale.",
+        "github": "https://github.com/ndenyambi/family-app"
+      }
+    ]
   },
   "events": {
     "meta": {
@@ -353,12 +487,12 @@
     "badge": "Contact Direct"
   },
   "footer": {
-    "tagline": "Ingénieur Logiciel Senior & PDG de NdeTek",
+    "tagline": "Ingénieur Full Stack Senior",
     "rights": "Tous droits réservés.",
     "built_by": "Construit par Nfor Nde Nyambi",
     "powered_by": "Propulsé par",
-    "slogan": "Ingénieur & Fondateur",
-    "blurb": "Ingénieur Full Stack Senior développant des systèmes web exceptionnels et performants ainsi que des solutions éducatives propulsées par l'IA. Fondateur et PDG de NdeTek.",
+    "slogan": "Ingénieur Full Stack",
+    "blurb": "Ingénieur Full Stack Senior, en poste chez Nkwa Tech et à la tête de l'ingénierie chez NdeTek — systèmes web en production, applications mobiles et solutions éducatives propulsées par l'IA.",
     "nav_heading": "Navigation",
     "expertise_heading": "Expertise Principale",
     "expertise": [
@@ -387,7 +521,7 @@
     "download": "Télécharger"
   },
   "jsonld": {
-    "job_title": "Ingénieur Logiciel Senior & Entrepreneur Tech",
+    "job_title": "Ingénieur Full Stack Senior",
     "org_description": "Entreprise technologique proposant des solutions logicielles innovantes, dont NdeTek Papers, une plateforme EdTech au service des étudiants universitaires camerounais."
   },
   "not_found": {
